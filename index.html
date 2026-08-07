@@ -21,7 +21,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
 
@@ -69,19 +69,9 @@
   <!-- ══ MEDIA DE FONDO ══════════════════════════════════════════ -->
   <div class="hero-media" aria-hidden="true">
     <!--
-      ┌─────────────────────────────────────────────────────────────┐
-      │  COLOCA AQUÍ TUS ARCHIVOS DE VIDEO                          │
-      │                                                             │
-      │  storysite/video/hero-armony.webm  ← formato preferido     │
-      │  storysite/video/hero-armony.mp4   ← fallback compatible   │
-      │  storysite/images/hero-poster.webp ← imagen de arranque    │
-      │                                                             │
-      │  El video es vertical (9:16). En escritorio se recortará   │
-      │  horizontalmente mediante object-fit: cover.               │
-      │  Ajusta el punto focal en CSS:                             │
-      │  --hero-video-position-desktop: center center;             │
-      │  --hero-video-position-mobile:  center center;             │
-      └─────────────────────────────────────────────────────────────┘
+      Video: assets/video/hero-armony.mp4  (2.7 MB, H.264, faststart)
+      Poster: assets/video/hero-poster.webp
+      Punto focal: --hero-video-position-desktop / --hero-video-position-mobile
     -->
     <video class="hero-video"
            autoplay
@@ -89,18 +79,10 @@
            loop
            playsinline
            preload="metadata"
-           poster="images/hero-poster.webp">
-      <source src="video/hero-armony.webm" type="video/webm">
-      <source src="video/hero-armony.mp4"  type="video/mp4">
+           poster="assets/video/hero-poster.webp"
+           aria-hidden="true">
+      <source src="assets/video/hero-armony.mp4" type="video/mp4">
     </video>
-    <!-- Poster/fallback — visible si el video no carga o prefers-reduced-motion -->
-    <div class="hero-video-fallback">
-      <img src="images/Hero.png"
-           alt=""
-           class="hero-fallback-img"
-           width="1080" height="1920"
-           fetchpriority="high">
-    </div>
   </div>
 
   <!-- ══ OVERLAY DE LEGIBILIDAD ══════════════════════════════════ -->
