@@ -21,7 +21,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 
@@ -64,43 +64,93 @@
   </div>
 </div>
 
-<section id="hero" class="hero">
-  <div class="hero-grid container">
-    <div class="hero-content">
-      <p class="hero-label"><i data-lucide="sparkles" aria-hidden="true"></i> Artesanal · Personalizado · Panameño</p>
-      <h1 class="hero-title">Cada celebración<br><em>merece una torta</em><br><span class="hero-accent">perfecta.</span></h1>
-      <p class="hero-body">Diseñamos y elaboramos tortas completamente personalizadas para tus momentos más especiales. Ingredientes de calidad, sabores únicos y un detalle que solo el amor puede dar.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" data-open-cotizador>
-          <i data-lucide="calculator" aria-hidden="true"></i> Cotizar mi torta
-        </button>
-        <a href="catalogo.html" class="btn btn-outline btn-lg">Ver catálogo</a>
-      </div>
-      <div class="hero-stats" aria-label="Estadísticas de Armony Bakery">
-        <div class="hero-stat">
-          <span class="hero-stat-num">500+</span>
-          <span class="hero-stat-label">Tortas creadas</span>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-num">8</span>
-          <span class="hero-stat-label">Colecciones</span>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-num">48 h</span>
-          <span class="hero-stat-label">Tiempo de anticipo</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero-video-wrap" aria-hidden="true">
-      <picture>
-        <img src="images/Hero.png" alt="Torta de Armony Bakery" class="hero-img" width="500" height="889" loading="eager" fetchpriority="high">
-      </picture>
-      <div class="hero-video-badge"><i data-lucide="award" aria-hidden="true"></i> 100% artesanal</div>
+<section id="hero" aria-label="Portada Armony Bakery">
+
+  <!-- ══ MEDIA DE FONDO ══════════════════════════════════════════ -->
+  <div class="hero-media" aria-hidden="true">
+    <!--
+      ┌─────────────────────────────────────────────────────────────┐
+      │  COLOCA AQUÍ TUS ARCHIVOS DE VIDEO                          │
+      │                                                             │
+      │  storysite/video/hero-armony.webm  ← formato preferido     │
+      │  storysite/video/hero-armony.mp4   ← fallback compatible   │
+      │  storysite/images/hero-poster.webp ← imagen de arranque    │
+      │                                                             │
+      │  El video es vertical (9:16). En escritorio se recortará   │
+      │  horizontalmente mediante object-fit: cover.               │
+      │  Ajusta el punto focal en CSS:                             │
+      │  --hero-video-position-desktop: center center;             │
+      │  --hero-video-position-mobile:  center center;             │
+      └─────────────────────────────────────────────────────────────┘
+    -->
+    <video class="hero-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="metadata"
+           poster="images/hero-poster.webp">
+      <source src="video/hero-armony.webm" type="video/webm">
+      <source src="video/hero-armony.mp4"  type="video/mp4">
+    </video>
+    <!-- Poster/fallback — visible si el video no carga o prefers-reduced-motion -->
+    <div class="hero-video-fallback">
+      <img src="images/Hero.png"
+           alt=""
+           class="hero-fallback-img"
+           width="1080" height="1920"
+           fetchpriority="high">
     </div>
   </div>
-  <a href="#colecciones" class="hero-scroll-hint" aria-label="Ver más"><i data-lucide="chevron-down" aria-hidden="true"></i></a>
+
+  <!-- ══ OVERLAY DE LEGIBILIDAD ══════════════════════════════════ -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- ══ CONTENIDO ═══════════════════════════════════════════════ -->
+  <div class="hero-copy">
+    <div class="container">
+      <div class="hero-copy-inner">
+
+        <p class="hero-label">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          Artesanal · Personalizado · Panameño
+        </p>
+
+        <h1 class="hero-title">
+          Cada celebración<br>
+          merece una torta<br>
+          <em class="hero-title-em">perfecta.</em>
+        </h1>
+
+        <p class="hero-body">
+          Diseñamos y elaboramos tortas completamente personalizadas<br class="hero-br-desk">
+          para tus momentos más especiales.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-open-cotizador>
+            <i data-lucide="calculator" aria-hidden="true"></i>
+            Cotizar mi torta
+          </button>
+          <a href="catalogo.html" class="btn btn-outline-hero btn-lg">
+            Ver catálogo
+          </a>
+        </div>
+
+        <p class="hero-craft">
+          <i data-lucide="award" aria-hidden="true"></i>
+          100% artesanal
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ INDICADOR DE SCROLL ══════════════════════════════════════ -->
+  <a href="#colecciones" class="hero-scroll-hint" aria-label="Explorar colecciones">
+    <i data-lucide="chevron-down" aria-hidden="true"></i>
+  </a>
+
 </section>
 
 <section id="colecciones" class="colecciones section">
