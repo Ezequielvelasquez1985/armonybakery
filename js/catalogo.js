@@ -1,0 +1,424 @@
+/* ═══════════════════════════════════════════════════════════════
+   ARMONY BAKERY — catalogo.js
+   Catálogo dinámico: fetch productos.json, filtros, búsqueda,
+   modal de producto con selección de variante
+   ═══════════════════════════════════════════════════════════════ */
+
+'use strict';
+
+const WA_NUMBER = '50760602689';
+
+let CATALOG = null;        // datos cargados
+let filteredProducts = []; // resultado filtrado actual
+
+/* ── FILTROS ACTIVOS ────────────────────────────────────────────── */
+const filters = {
+  categoria: '',
+  coleccion: '',
+  forma:     '',
+  pisos:     '',
+  busqueda:  '',
+  precioMax: 9999,
+  orden:     'default',
+};
+
+/* ── INIT ─────────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', async () => {
+  // El catálogo puede estar en index.html (sección mini) o en catalogo.html (completo)
+  const grid = document.querySelector('[data-catalog-grid]');
+  if (!grid) return;
+
+  CATALOG = await loadCatalog();
+  if (!CATALOG) {
+    grid.innerHTML = '<p class="catalog-empty">No se pudo cargar el catálogo.</p>';
+    return;
+  }
+
+  initFilters();
+  applyFilters();
+  initProductModal();
+});
+
+/* ── CARGA DE DATOS ──────────────────────────────────────────────── */
+async function loadCatalog() {
+  try {
+    const res = await fetch('data/productos.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error('[Catálogo] Error al cargar productos.json:', err);
+    return null;
+  }
+}
+
+/* ── INICIALIZAR FILTROS ─────────────────────────────────────────── */
+function initFilters() {
+  if (!CATALOG) return;
+
+  // Poblar selects dinámicamente
+  populateSelect('filter-categoria', [...new Set(CATALOG.productos.map(p => p.categoria).filter(Boolean))]);
+  populateSelect('filter-coleccion', CATALOG.colecciones?.map(c => c.id) || []);
+  populateSelect('filter-forma',     [...new Set(CATALOG.productos.map(p => p.forma).filter(Boolean))]);
+  populateSelect('filter-pisos',     [...new Set(CATALOG.productos.map(p => p.pisos).filter(Boolean))]);
+
+  // Event listeners
+  bindFilter('filter-categoria', v => { filters.categoria = v; });
+  bindFilter('filter-coleccion', v => { filters.coleccion = v; });
+  bindFilter('filter-forma',     v => { filters.forma = v; });
+  bindFilter('filter-pisos',     v => { filters.pisos = String(v); });
+  bindFilter('filter-orden',     v => { filters.orden = v; });
+
+  const searchInput = document.getElementById('catalog-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', debounce(e => {
+      filters.busqueda = e.target.value.trim().toLowerCase();
+      applyFilters();
+    }, 220));
+  }
+
+  const resetBtn = document.getElementById('catalog-reset');
+  if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+
+  // Rango de precio
+  const priceRange = document.getElementById('filter-precio');
+  const priceLabel = document.getElementById('filter-precio-label');
+  if (priceRange) {
+    priceRange.addEventListener('input', () => {
+      filters.precioMax = parseInt(priceRange.value, 10);
+      if (priceLabel) priceLabel.textContent = `Hasta $${filters.precioMax}`;
+      applyFilters();
+    });
+  }
+}
+
+function populateSelect(id, options) {
+  const sel = document.getElementById(id);
+  if (!sel) return;
+  options.forEach(val => {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = formatLabel(val);
+    sel.appendChild(opt);
+  });
+}
+
+function bindFilter(id, setter) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('change', () => {
+    setter(el.value);
+    applyFilters();
+  });
+}
+
+function resetFilters() {
+  filters.categoria = '';
+  filters.coleccion = '';
+  filters.forma     = '';
+  filters.pisos     = '';
+  filters.busqueda  = '';
+  filters.precioMax = 9999;
+  filters.orden     = 'default';
+
+  ['filter-categoria','filter-coleccion','filter-forma','filter-pisos','filter-orden'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const searchInput = document.getElementById('catalog-search');
+  if (searchInput) searchInput.value = '';
+  const priceRange = document.getElementById('filter-precio');
+  if (priceRange) priceRange.value = priceRange.max;
+  const priceLabel = document.getElementById('filter-precio-label');
+  if (priceLabel) priceLabel.textContent = `Hasta $${priceRange?.max || 9999}`;
+
+  applyFilters();
+}
+
+/* ── FILTRAR Y ORDENAR ───────────────────────────────────────────── */
+function applyFilters() {
+  if (!CATALOG) return;
+
+  let productos = CATALOG.productos.filter(p => p.publicado !== false);
+
+  if (filters.categoria) productos = productos.filter(p => p.categoria === filters.categoria);
+  if (filters.coleccion) productos = productos.filter(p => p.coleccion === filters.coleccion);
+  if (filters.forma)     productos = productos.filter(p => p.forma === filters.forma);
+  if (filters.pisos)     productos = productos.filter(p => String(p.pisos) === filters.pisos);
+  if (filters.busqueda) {
+    const q = filters.busqueda;
+    productos = productos.filter(p =>
+      p.nombre?.toLowerCase().includes(q) ||
+      p.descripcion?.toLowerCase().includes(q) ||
+      p.etiquetas?.some(t => t.toLowerCase().includes(q)) ||
+      p.coleccion?.toLowerCase().includes(q)
+    );
+  }
+
+  // Precio máximo (primer precio de variante)
+  if (filters.precioMax < 9999) {
+    productos = productos.filter(p => {
+      const minPrice = getMinPrice(p);
+      return minPrice === null || minPrice <= filters.precioMax;
+    });
+  }
+
+  // Ordenar
+  switch (filters.orden) {
+    case 'precio-asc':  productos.sort((a,b) => (getMinPrice(a)||0) - (getMinPrice(b)||0)); break;
+    case 'precio-desc': productos.sort((a,b) => (getMinPrice(b)||0) - (getMinPrice(a)||0)); break;
+    case 'nombre':      productos.sort((a,b) => a.nombre.localeCompare(b.nombre, 'es')); break;
+    default: break; // orden JSON
+  }
+
+  filteredProducts = productos;
+  renderGrid(productos);
+  updateResultCount(productos.length);
+}
+
+function getMinPrice(producto) {
+  const variantes = producto.variantes || [];
+  if (!variantes.length) return null;
+  const prices = variantes.map(v => v.precio).filter(p => typeof p === 'number');
+  return prices.length ? Math.min(...prices) : null;
+}
+
+/* ── RENDERIZAR GRID ─────────────────────────────────────────────── */
+function renderGrid(productos) {
+  const grid = document.querySelector('[data-catalog-grid]');
+  if (!grid) return;
+
+  if (!productos.length) {
+    grid.innerHTML = `
+      <div class="catalog-empty">
+        <p>No encontramos tortas con esos filtros.</p>
+        <button class="btn btn-outline" onclick="document.getElementById('catalog-reset').click()">Limpiar filtros</button>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = productos.map(p => renderProductCard(p)).join('');
+
+  // Event listeners para abrir modal
+  grid.querySelectorAll('[data-product-id]').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = parseInt(card.dataset.productId, 10);
+      const producto = CATALOG.productos.find(p => p.id === id);
+      if (producto) openProductModal(producto);
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+  });
+}
+
+function renderProductCard(p) {
+  const minPrice = getMinPrice(p);
+  const priceStr = minPrice !== null ? `Desde $${minPrice}` : 'Consultar precio';
+  const imgSrc   = p.imagen ? `images/${p.imagen}` : 'images/placeholder.jpg';
+  const isHighlight = p.destacado ? 'producto-card--highlight' : '';
+  const tag = p.etiquetas?.[0] || '';
+
+  return `
+    <article class="producto-card ${isHighlight}" role="button" tabindex="0"
+             data-product-id="${p.id}" aria-label="Ver detalles de ${p.nombre}">
+      <div class="producto-card__img-wrap">
+        <img src="${imgSrc}" alt="${p.nombre}" loading="lazy" width="400" height="400"
+             onerror="this.src='images/placeholder.jpg'">
+        ${tag ? `<span class="producto-card__tag">${formatLabel(tag)}</span>` : ''}
+        ${p.destacado ? '<span class="producto-card__badge">Destacado</span>' : ''}
+      </div>
+      <div class="producto-card__body">
+        <h3 class="producto-card__name">${p.nombre}</h3>
+        ${p.descripcion ? `<p class="producto-card__desc">${p.descripcion}</p>` : ''}
+        <div class="producto-card__footer">
+          <span class="producto-card__price">${priceStr}</span>
+          <button class="btn btn-sm btn-primary" aria-label="Cotizar ${p.nombre}">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </button>
+        </div>
+      </div>
+    </article>`;
+}
+
+function updateResultCount(count) {
+  const el = document.getElementById('catalog-count');
+  if (el) el.textContent = `${count} ${count === 1 ? 'torta' : 'tortas'}`;
+}
+
+/* ── MODAL DE PRODUCTO ───────────────────────────────────────────── */
+function initProductModal() {
+  const overlay = document.getElementById('product-modal-overlay');
+  const closeBtn = document.getElementById('product-modal-close');
+  if (!overlay) return;
+
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeProductModal(); });
+  if (closeBtn) closeBtn.addEventListener('click', closeProductModal);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeProductModal();
+  });
+}
+
+function openProductModal(producto) {
+  const overlay = document.getElementById('product-modal-overlay');
+  if (!overlay) return;
+
+  // Rellenar contenido del modal
+  fillModal(producto);
+
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  if (window.AB_analytics) {
+    window.AB_analytics.event('product_view', { product_name: producto.nombre, product_id: producto.id });
+  }
+}
+
+function closeProductModal() {
+  const overlay = document.getElementById('product-modal-overlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function fillModal(producto) {
+  const modal = document.getElementById('product-modal');
+  if (!modal) return;
+
+  const imgSrc = producto.imagen ? `images/${producto.imagen}` : 'images/placeholder.jpg';
+  const minPrice = getMinPrice(producto);
+
+  // Imagen
+  const img = modal.querySelector('.modal-img');
+  if (img) {
+    img.src = imgSrc;
+    img.alt = producto.nombre;
+    img.onerror = () => { img.src = 'images/placeholder.jpg'; };
+  }
+
+  // Nombre
+  const nameEl = modal.querySelector('.modal-name');
+  if (nameEl) nameEl.textContent = producto.nombre;
+
+  // Descripción
+  const descEl = modal.querySelector('.modal-desc');
+  if (descEl) descEl.textContent = producto.descripcion || '';
+
+  // Precio base
+  const priceEl = modal.querySelector('.modal-price');
+  if (priceEl) priceEl.textContent = minPrice !== null ? `Desde $${minPrice}` : 'Consultar precio';
+
+  // Porciones / detalles
+  const detailEl = modal.querySelector('.modal-details');
+  if (detailEl) {
+    const rows = [];
+    if (producto.forma)     rows.push(`<span><strong>Forma:</strong> ${formatLabel(producto.forma)}</span>`);
+    if (producto.pisos)     rows.push(`<span><strong>Pisos:</strong> ${producto.pisos}</span>`);
+    if (producto.tiempoAnticipacion) rows.push(`<span><strong>Anticipación:</strong> ${producto.tiempoAnticipacion}</span>`);
+    detailEl.innerHTML = rows.join('');
+  }
+
+  // Variantes
+  renderVariantes(modal, producto);
+
+  // Botón WhatsApp
+  const waBtn = modal.querySelector('[data-modal-wa]');
+  if (waBtn) {
+    waBtn.onclick = () => sendProductWhatsApp(producto, getSelectedVariant(modal));
+  }
+
+  // Botón Cotizador
+  const cotBtn = modal.querySelector('[data-open-cotizador]');
+  if (cotBtn) {
+    cotBtn.onclick = () => {
+      closeProductModal();
+      if (window.openCotizador) window.openCotizador();
+    };
+  }
+}
+
+/* ── VARIANTES ────────────────────────────────────────────────────── */
+function renderVariantes(modal, producto) {
+  const container = modal.querySelector('.modal-variantes');
+  if (!container) return;
+
+  const variantes = producto.variantes || [];
+  if (!variantes.length) {
+    container.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = `
+    <label class="modal-variante-label">Tamaño / variante</label>
+    <div class="modal-variante-grid">
+      ${variantes.map((v, i) => `
+        <button class="modal-variante-btn ${i === 0 ? 'selected' : ''}"
+                data-variante-idx="${i}"
+                data-price="${v.precio || ''}"
+                aria-pressed="${i === 0}">
+          <span class="var-size">${v.tamano || v.nombre || v.tamanoKey || ''}</span>
+          ${v.porciones ? `<span class="var-porciones">${v.porciones}</span>` : ''}
+          ${v.precio ? `<span class="var-price">$${v.precio}</span>` : ''}
+        </button>
+      `).join('')}
+    </div>`;
+
+  // Actualizar precio al seleccionar variante
+  container.querySelectorAll('.modal-variante-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      container.querySelectorAll('.modal-variante-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('selected');
+      btn.setAttribute('aria-pressed', 'true');
+
+      const price = btn.dataset.price;
+      const priceEl = modal.querySelector('.modal-price');
+      if (priceEl && price) priceEl.textContent = `$${price}`;
+    });
+  });
+}
+
+function getSelectedVariant(modal) {
+  const btn = modal.querySelector('.modal-variante-btn.selected');
+  if (!btn) return null;
+  return {
+    idx:   parseInt(btn.dataset.varianteIdx, 10),
+    price: btn.dataset.price,
+    size:  btn.querySelector('.var-size')?.textContent || '',
+  };
+}
+
+/* ── WHATSAPP PRODUCTO ────────────────────────────────────────────── */
+function sendProductWhatsApp(producto, variant) {
+  const varStr = variant?.size ? ` (${variant.size})` : '';
+  const priceStr = variant?.price ? ` — $${variant.price}` : '';
+  const msg = [
+    `🎂 *Hola Armony Bakery!* Me interesa este producto:`,
+    '',
+    `*${producto.nombre}*${varStr}${priceStr}`,
+    producto.descripcion || '',
+    '',
+    '¿Pueden confirmarme disponibilidad y precio? ¡Gracias! 😊',
+  ].filter(Boolean).join('\n');
+
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+
+  if (window.AB_analytics) {
+    window.AB_analytics.event('product_whatsapp', { product_name: producto.nombre });
+  }
+}
+
+/* ── HELPERS ─────────────────────────────────────────────────────── */
+function formatLabel(str) {
+  if (!str) return '';
+  return str.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
+}

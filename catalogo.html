@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de tortas — Armony Bakery</title>
+  <meta name="description" content="Explora nuestro catálogo completo de tortas artesanales personalizadas. Filtra por colección, forma, porciones y precio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://armonybakery.com/catalogo.html">
+  <meta property="og:title" content="Catálogo — Armony Bakery">
+  <meta property="og:description" content="Tortas artesanales personalizadas en Panamá. Encuentra la tuya.">
+  <meta property="og:image" content="https://armonybakery.com/images/Hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-catalogo">
+
+<div id="progress-bar" class="progress-bar" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="navbar scrolled" aria-label="Navegación principal">
+  <div class="navbar-inner container">
+    <a href="index.html" class="navbar-logo" aria-label="Armony Bakery — Inicio">
+      <img src="images/Armony Logo.png" alt="Armony Bakery" class="navbar-logo-img" width="120" height="40">
+    </a>
+    <ul class="navbar-links" role="list">
+      <li><a href="index.html#colecciones" class="navbar-link">Colecciones</a></li>
+      <li><a href="catalogo.html" class="navbar-link active" aria-current="page">Catálogo</a></li>
+      <li><a href="index.html#postres" class="navbar-link">Postres</a></li>
+      <li><a href="index.html#historia" class="navbar-link">Nosotras</a></li>
+      <li><a href="index.html#faq" class="navbar-link">FAQ</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="btn btn-primary btn-sm" data-open-cotizador aria-label="Abrir cotizador">Cotizar torta</button>
+    </div>
+    <button id="nav-hamburger" class="hamburger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Menú móvil -->
+<div id="mobile-menu" class="mobile-menu" aria-label="Menú móvil">
+  <ul role="list">
+    <li><a href="index.html#colecciones">Colecciones</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="index.html#postres">Postres</a></li>
+    <li><a href="index.html#historia">Nosotras</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+  </ul>
+  <button class="btn btn-primary" data-open-cotizador>Cotizar mi torta</button>
+  <div class="mobile-menu-social">
+    <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
+    <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+    <a href="https://wa.me/50760602689" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+  </div>
+</div>
+
+<!-- HERO MINI CATÁLOGO -->
+<header class="catalog-hero">
+  <div class="container catalog-hero-inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a>
+        <i data-lucide="chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">Catálogo</span>
+      </nav>
+      <h1 class="catalog-hero-title">Nuestras tortas</h1>
+      <p class="catalog-hero-sub">Diseños únicos para celebraciones únicas. Todas las tortas son 100% artesanales y personalizables.</p>
+    </div>
+    <div class="catalog-hero-search">
+      <label for="catalog-search" class="sr-only">Buscar tortas</label>
+      <div class="search-wrap">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input type="search" id="catalog-search" class="search-input"
+               placeholder="Buscar por nombre, sabor, ocasión…" autocomplete="off">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="catalog-layout container">
+
+  <!-- SIDEBAR FILTROS -->
+  <aside class="catalog-sidebar" aria-label="Filtros">
+    <div class="catalog-sidebar-header">
+      <h2 class="catalog-sidebar-title">
+        <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+        Filtrar
+      </h2>
+      <button id="catalog-reset" class="catalog-reset-btn" aria-label="Limpiar todos los filtros">
+        Limpiar
+      </button>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label" for="filter-categoria">Categoría</label>
+      <select id="filter-categoria" class="filter-select" aria-label="Filtrar por categoría">
+        <option value="">Todas</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label" for="filter-coleccion">Colección</label>
+      <select id="filter-coleccion" class="filter-select" aria-label="Filtrar por colección">
+        <option value="">Todas</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label" for="filter-forma">Forma</label>
+      <select id="filter-forma" class="filter-select" aria-label="Filtrar por forma">
+        <option value="">Todas</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label" for="filter-pisos">Pisos</label>
+      <select id="filter-pisos" class="filter-select" aria-label="Filtrar por número de pisos">
+        <option value="">Todos</option>
+        <option value="1">1 piso</option>
+        <option value="2">2 pisos</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label" for="filter-precio">
+        Precio máximo: <strong id="filter-precio-label">$9999</strong>
+      </label>
+      <input type="range" id="filter-precio" class="filter-range"
+             min="20" max="150" step="5" value="150"
+             aria-label="Precio máximo">
+      <div class="filter-range-labels">
+        <span>$20</span>
+        <span>$150+</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label" for="filter-orden">Ordenar por</label>
+      <select id="filter-orden" class="filter-select" aria-label="Ordenar resultados">
+        <option value="default">Por defecto</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+        <option value="nombre">Nombre A–Z</option>
+      </select>
+    </div>
+
+    <!-- Cotizador CTA en sidebar -->
+    <div class="sidebar-cta">
+      <p>¿No encuentras lo que buscas?</p>
+      <button class="btn btn-primary btn-sm" data-open-cotizador>Cotizar diseño propio</button>
+    </div>
+  </aside>
+
+  <!-- GRID DE PRODUCTOS -->
+  <main class="catalog-main" id="catalog-main" aria-label="Catálogo de tortas">
+    <div class="catalog-toolbar">
+      <p class="catalog-count-wrap">
+        <span id="catalog-count" aria-live="polite" aria-atomic="true">Cargando…</span>
+      </p>
+    </div>
+
+    <!-- El JS renderiza aquí -->
+    <div data-catalog-grid class="productos-grid catalog-grid" aria-live="polite">
+      <p class="catalog-loading">
+        <i data-lucide="loader-circle" aria-hidden="true"></i>
+        Cargando catálogo…
+      </p>
+    </div>
+
+    <!-- CTA al final -->
+    <div class="catalog-bottom-cta">
+      <p>¿No ves exactamente lo que buscas?</p>
+      <p>Todos nuestros diseños son personalizables. Cuéntanos tu idea.</p>
+      <a href="https://wa.me/50760602689?text=Hola%20Armony!%20Quisiera%20un%20dise%C3%B1o%20personalizado." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+        <i data-lucide="message-circle" aria-hidden="true"></i>
+        Pedir diseño personalizado
+      </a>
+    </div>
+  </main>
+
+</div><!-- /catalog-layout -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <img src="images/Armony Logo.png" alt="Armony Bakery" class="footer-logo" width="120" height="40" loading="lazy">
+      <p class="footer-tagline">Tortas artesanales que cuentan historias.</p>
+      <div class="footer-social" aria-label="Redes sociales">
+        <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+        <a href="https://wa.me/50760602689" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="Navegación del footer">
+      <h4 class="footer-nav-title">Explorar</h4>
+      <ul role="list">
+        <li><a href="index.html#colecciones">Colecciones</a></li>
+        <li><a href="catalogo.html">Catálogo completo</a></li>
+        <li><a href="index.html#postres">Postres</a></li>
+        <li><a href="index.html#historia">Nuestra historia</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="footer-contact">
+      <h4 class="footer-nav-title">Contacto</h4>
+      <ul role="list">
+        <li><a href="https://wa.me/50760602689" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> +507 6060-2689</a></li>
+        <li><a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener"><i data-lucide="instagram" aria-hidden="true"></i> @armonybakery</a></li>
+        <li><i data-lucide="map-pin" aria-hidden="true"></i> Panamá</li>
+      </ul>
+      <button class="btn btn-primary footer-cta" data-open-cotizador>Cotizar ahora</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Armony Bakery. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- MODAL PRODUCTO -->
+<div id="product-modal-overlay" class="modal-overlay" aria-hidden="true" role="dialog"
+     aria-modal="true" aria-label="Detalle del producto">
+  <div id="product-modal" class="modal product-modal">
+    <button id="product-modal-close" class="modal-close" aria-label="Cerrar">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <div class="product-modal-grid">
+      <div class="modal-img-col">
+        <img class="modal-img" src="" alt="" loading="lazy" width="480" height="480">
+      </div>
+      <div class="modal-info-col">
+        <h2 class="modal-name"></h2>
+        <p class="modal-price"></p>
+        <p class="modal-desc"></p>
+        <div class="modal-details"></div>
+        <div class="modal-variantes"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-lg" data-modal-wa>
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            Cotizar por WhatsApp
+          </button>
+          <button class="btn btn-outline" data-open-cotizador>
+            <i data-lucide="calculator" aria-hidden="true"></i>
+            Usar cotizador
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COTIZADOR MODAL -->
+<div id="cotizador-overlay" class="modal-overlay" aria-hidden="true" role="dialog"
+     aria-modal="true" aria-label="Cotizador de tortas">
+  <div id="cotizador-modal" class="modal cotizador-modal">
+    <button id="cotizador-close" class="modal-close" aria-label="Cerrar cotizador">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <div class="cotizador-header">
+      <h2 class="cotizador-title">Cotiza tu torta</h2>
+      <p class="cotizador-subtitle">Guía de precios. El precio final se confirma por WhatsApp.</p>
+      <div class="cot-steps" aria-label="Pasos del cotizador">
+        <div class="cot-step-indicator pending" aria-label="Paso 1: Bizcocho"></div>
+        <div class="cot-step-indicator pending" aria-label="Paso 2: Relleno"></div>
+        <div class="cot-step-indicator pending" aria-label="Paso 3: Cobertura"></div>
+        <div class="cot-step-indicator pending" aria-label="Paso 4: Tamaño"></div>
+        <div class="cot-step-indicator pending" aria-label="Paso 5: Resumen"></div>
+      </div>
+      <p id="cot-step-label" class="cot-step-label" aria-live="polite">Paso 1 de 5 — Bizcocho</p>
+    </div>
+    <div id="cot-body" class="cotizador-body"></div>
+    <div class="cotizador-nav">
+      <button id="cot-prev" class="btn btn-outline" disabled>
+        <i data-lucide="chevron-left" aria-hidden="true"></i> Anterior
+      </button>
+      <button id="cot-next" class="btn btn-primary">
+        Siguiente <i data-lucide="chevron-right" aria-hidden="true"></i>
+      </button>
+      <button id="cot-whatsapp" class="btn btn-primary" style="display:none">
+        <i data-lucide="message-circle" aria-hidden="true"></i> Enviar por WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/50760602689" class="whatsapp-fab" target="_blank" rel="noopener"
+   aria-label="Contactar por WhatsApp">
+  <i data-lucide="message-circle" aria-hidden="true"></i>
+</a>
+
+<script src="js/main.js" defer></script>
+<script src="js/cotizador.js" defer></script>
+<script src="js/catalogo.js" defer></script>
+
+<!-- Leer parámetros de URL y pre-aplicar filtro de colección -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const col = params.get('coleccion');
+    if (col) {
+      // esperar a que el select se pueble
+      const check = setInterval(() => {
+        const sel = document.getElementById('filter-coleccion');
+        if (sel && sel.options.length > 1) {
+          sel.value = col;
+          sel.dispatchEvent(new Event('change'));
+          clearInterval(check);
+        }
+      }, 80);
+    }
+  });
+</script>
+</body>
+</html>
