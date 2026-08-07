@@ -289,14 +289,13 @@ ul, ol { list-style: none; }
   top: 0; left: 0; right: 0;
   z-index: 800;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.5rem var(--gutter);
-  transition: background .4s var(--ease), padding .4s var(--ease), box-shadow .4s;
+  align-items: stretch;
+  /* padding horizontal lo gestiona .navbar-inner vía --page-gutter */
+  padding: 0;
+  transition: background .4s var(--ease), box-shadow .4s;
 }
 #navbar.scrolled {
-  background: rgba(248,245,239,.97); /* marfil cálido #F8F5EF */
-  padding: 1rem var(--gutter);
+  background: rgba(248,245,239,.97);
   box-shadow: 0 1px 0 var(--border);
   backdrop-filter: blur(12px);
 }
@@ -420,6 +419,7 @@ ul, ol { list-style: none; }
    El video es 9:16 (vertical); en desktop se recorta para fill 16:9.
 */
 :root {
+  --page-gutter:                 clamp(24px, 4vw, 80px);
   --hero-video-position-desktop: center center;
   --hero-video-position-mobile:  center center;
 }
@@ -431,8 +431,6 @@ ul, ol { list-style: none; }
   height: 100dvh;
   min-height: 600px;
   overflow: hidden;
-  display: flex;
-  align-items: flex-end; /* contenido anclado al tercio inferior */
   margin: 0;
   padding: 0;
   background: var(--ivory); /* visible solo si video Y poster fallan */
@@ -461,10 +459,9 @@ ul, ol { list-style: none; }
 }
 
 /* ── Overlay de legibilidad ──
-   Tres capas sutiles:
-   1) Superior → protege área del navbar sobre frames claros
-   2) Lateral izquierdo → contraste para el texto
-   3) Inferior → refuerzo de legibilidad de botones       */
+   Superior: protege el navbar sobre frames claros.
+   Lateral:  contraste detrás del texto (izquierda → transparente).
+   No oscurece el video en la zona derecha.                         */
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -474,19 +471,15 @@ ul, ol { list-style: none; }
     linear-gradient(
       to bottom,
       rgba(45,31,27,.45) 0%,
-      rgba(45,31,27,.12) 14%,
+      rgba(45,31,27,.10) 14%,
       transparent        26%
     ),
     linear-gradient(
       90deg,
-      rgba(45,31,27,.50) 0%,
-      rgba(45,31,27,.22) 40%,
-      rgba(45,31,27,0)   72%
-    ),
-    linear-gradient(
-      to top,
       rgba(45,31,27,.42) 0%,
-      transparent        36%
+      rgba(45,31,27,.22) 30%,
+      rgba(45,31,27,.06) 52%,
+      rgba(45,31,27,0)   70%
     );
 }
 
@@ -494,16 +487,21 @@ ul, ol { list-style: none; }
 .hero-copy {
   position: relative;
   z-index: 2;
-  width: 100%;
-  padding-bottom: 5.5rem;
-  /* deja espacio al navbar fijo en la parte superior */
-  padding-top: 7rem;
+  /* Posición izquierda alineada con --page-gutter */
+  position: absolute;
+  left: var(--page-gutter);
+  right: auto;
+  top: 50%;
+  transform: translateY(-42%);
+  width: min(620px, calc(100vw - var(--page-gutter) * 2));
+  margin: 0;
+  padding: 0;
 }
 .hero-copy-inner {
-  max-width: 530px;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+  text-align: left;
 }
 
 /* Label eyebrow */
@@ -1914,29 +1912,41 @@ footer.footer {
 .btn-sm  { padding: .55rem 1.25rem; font-size: .72rem; }
 .btn-lg  { padding: 1.05rem 2.5rem; font-size: .82rem; }
 
-/* ── NAVBAR (nueva estructura) ──────────────────────────────────── */
+/* ── NAVBAR ──────────────────────────────────────────────────────── */
+/* Grid: logo (izq) | menú (centro absoluto) | CTA (der) */
 .navbar-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "logo links actions";
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 1.25rem var(--page-gutter);
+}
+.navbar-logo {
+  grid-area: logo;
+  justify-self: start;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  width: 100%;
 }
-.navbar-logo { display: flex; align-items: center; }
+/* Logo recortado: usa width en lugar de height para conservar proporciones */
 .navbar-logo-img {
-  height: 54px;        /* era 40px — aumentado para mejor visibilidad */
-  width: auto;
+  width: clamp(125px, 8vw, 150px);
+  height: auto;
   object-fit: contain;
   transition: filter .35s var(--ease);
 }
-/* Hero es video oscuro → logo en blanco; scrolled → logo original */
+/* Hero oscuro → logo blanco; scrolled → logo original */
 #navbar.nav-hero .navbar-logo-img { filter: brightness(0) invert(1); }
-#navbar.scrolled .navbar-logo-img { filter: none; }
+#navbar.scrolled .navbar-logo-img  { filter: none; }
 
 .navbar-links {
+  grid-area: links;
+  justify-self: center;
   display: flex;
   align-items: center;
   gap: 2.25rem;
-  margin-left: auto;
+  margin: 0;
 }
 .navbar-link {
   font-family: var(--sans);
@@ -1953,7 +1963,13 @@ footer.footer {
 .navbar-link.active { font-weight: 500; }
 #navbar.nav-hero .navbar-link { color: rgba(255,255,255,.82); }
 
-.navbar-actions { display: flex; align-items: center; gap: 1rem; }
+.navbar-actions {
+  grid-area: actions;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 
 /* Hamburger (usa <span> sin clase) */
 .hamburger {
@@ -2024,38 +2040,58 @@ footer.footer {
 }
 .mobile-menu-social a:hover { color: var(--forest); }
 
-/* ── HERO — responsive ──────────────────────────────────────────── */
+/* ── HERO + NAVBAR — responsive ─────────────────────────────────── */
 @media (max-width: 768px) {
-  .hero-video {
-    object-position: var(--hero-video-position-mobile);
+  :root { --page-gutter: 22px; }
+
+  /* ── Navbar móvil: flex simple, hamburger a la derecha ── */
+  .navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem var(--page-gutter);
+    grid-template-areas: none;
   }
-  /* En móvil: superior para navbar + inferior para texto */
+  .navbar-logo  { grid-area: unset; justify-self: unset; }
+  .navbar-links, .navbar-actions { display: none !important; }
+  .hamburger    { display: flex !important; margin-left: 0; }
+  .navbar-logo-img { width: 108px; }
+
+  /* ── Video punto focal móvil ── */
+  .hero-video { object-position: var(--hero-video-position-mobile); }
+
+  /* ── Overlay móvil: superior + inferior (sin laterales) ── */
   .hero-overlay {
     background:
       linear-gradient(
         to bottom,
-        rgba(45,31,27,.48) 0%,
-        rgba(45,31,27,.10) 16%,
-        transparent        28%
+        rgba(45,31,27,.50) 0%,
+        rgba(45,31,27,.12) 18%,
+        transparent        30%
       ),
       linear-gradient(
         to top,
-        rgba(45,31,27,.52) 0%,
-        rgba(45,31,27,.20) 40%,
-        transparent        62%
+        rgba(45,31,27,.55) 0%,
+        rgba(45,31,27,.22) 38%,
+        transparent        60%
       );
   }
+
+  /* ── Hero content móvil: anclado abajo a la izquierda ── */
   .hero-copy {
-    padding-bottom: 3.5rem;
-    padding-top: 5.5rem;
+    position: absolute;
+    left: var(--page-gutter);
+    right: var(--page-gutter);
+    width: auto;
+    top: auto;
+    bottom: clamp(54px, 9vh, 90px);
+    transform: none;
   }
   .hero-copy-inner { max-width: 100%; }
-  .hero-title {
-    font-size: clamp(2.2rem, 7.5vw, 3.25rem);
-  }
-  .hero-br-desk { display: none; }
-  .hero-body { max-width: 100%; font-size: .9rem; }
-  .hero-actions { gap: .75rem; }
+  .hero-title      { font-size: clamp(2.2rem, 7.5vw, 3.25rem); }
+  .hero-br-desk    { display: none; }
+  .hero-body       { max-width: 100%; font-size: .9rem; }
+  .hero-actions    { gap: .75rem; }
 }
 
 /* ── SECTION HEADER (nuevas clases utilitarias) ─────────────────── */
