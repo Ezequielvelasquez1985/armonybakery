@@ -1923,7 +1923,7 @@ footer.footer {
   align-items: center;
   width: 100%;
   max-width: none;
-  padding: 1.25rem var(--page-gutter);
+  padding: 0.875rem var(--page-gutter);
 }
 .navbar-logo {
   grid-area: logo;
@@ -1931,16 +1931,26 @@ footer.footer {
   display: flex;
   align-items: center;
 }
-/* Logo recortado (443×265 px, ratio 1.67:1) — sin espacio transparente */
+/* Logo SVG (armony-bakery-logo.svg) — colores originales: ARMONY blanco + Bakery coral */
+/* viewBox optimizado: 0 0 375 244 (eliminado espacio vacío inferior) */
 .navbar-logo-img {
-  width: clamp(170px, 10vw, 190px);
+  display: block;
+  width: clamp(110px, 9vw, 125px);
   height: auto;
+  max-width: none;
   object-fit: contain;
+  /* Sombra sutil: hace legible el ARMONY blanco sobre el navbar #FEFEFE al hacer scroll */
+  filter: drop-shadow(0 2px 6px rgba(30, 20, 16, 0.28));
   transition: filter .35s var(--ease);
 }
-/* Hero oscuro → logo blanco; scrolled → logo original */
-#navbar.nav-hero .navbar-logo-img { filter: brightness(0) invert(1); }
-#navbar.scrolled .navbar-logo-img  { filter: none; }
+/* Hero: la sombra ya es suficiente — sin filtros adicionales */
+#navbar.nav-hero .navbar-logo-img {
+  filter: drop-shadow(0 2px 8px rgba(30, 20, 16, 0.18));
+}
+/* Scrolled: sombra ligeramente más intensa para leer el blanco sobre #FEFEFE */
+#navbar.scrolled .navbar-logo-img {
+  filter: drop-shadow(0 1px 4px rgba(30, 20, 16, 0.40));
+}
 
 .navbar-links {
   grid-area: links;
@@ -2057,7 +2067,7 @@ footer.footer {
   .navbar-logo  { grid-area: unset; justify-self: unset; }
   .navbar-links, .navbar-actions { display: none !important; }
   .hamburger    { display: flex !important; margin-left: 0; }
-  .navbar-logo-img { width: clamp(125px, 34vw, 140px); }
+  .navbar-logo-img { width: clamp(82px, 22vw, 98px); }
 
   /* ── Video punto focal móvil ── */
   .hero-video { object-position: var(--hero-video-position-mobile); }
@@ -3075,6 +3085,10 @@ footer.footer {
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .historia-inner { gap: 3rem; }
   .productos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Logo tablet (769–1024 px) — regla separada para no sobreescribir el breakpoint móvil */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navbar-logo-img { width: 100px; }
 }
 @media (max-width: 768px) {
   /* Navbar */
