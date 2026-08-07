@@ -1,4 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════
+﻿/* ═══════════════════════════════════════════════════════════════
    ARMONY BAKERY — catalogo.js
    Catálogo dinámico: fetch productos.json, filtros, búsqueda,
    modal de producto con selección de variante
@@ -190,7 +190,7 @@ function renderGrid(productos) {
   if (!productos.length) {
     grid.innerHTML = `
       <div class="catalog-empty">
-        <p>No encontramos tortas con esos filtros.</p>
+        <p>No encontramos pasteles con esos filtros.</p>
         <button class="btn btn-outline" onclick="document.getElementById('catalog-reset').click()">Limpiar filtros</button>
       </div>`;
     return;
@@ -242,7 +242,7 @@ function renderProductCard(p) {
 
 function updateResultCount(count) {
   const el = document.getElementById('catalog-count');
-  if (el) el.textContent = `${count} ${count === 1 ? 'torta' : 'tortas'}`;
+  if (el) el.textContent = `${count} ${count === 1 ? 'pastel' : 'pasteles'}`;
 }
 
 /* ── MODAL DE PRODUCTO ───────────────────────────────────────────── */

@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de tortas — Armony Bakery</title>
-  <meta name="description" content="Explora nuestro catálogo completo de tortas artesanales personalizadas. Filtra por colección, forma, porciones y precio.">
+  <title>Catálogo de pasteles — Armony Bakery</title>
+  <meta name="description" content="Explora nuestro catálogo completo de pasteles artesanales personalizados. Filtra por colección, forma, porciones y precio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://armonybakery.com/catalogo.html">
   <meta property="og:title" content="Catálogo — Armony Bakery">
-  <meta property="og:description" content="Tortas artesanales personalizadas en Panamá. Encuentra la tuya.">
+  <meta property="og:description" content="Pasteles artesanales personalizados en Panamá. Encuentra la tuya.">
   <meta property="og:image" content="https://armonybakery.com/images/Hero.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
 <nav id="navbar" class="navbar scrolled" aria-label="Navegación principal">
   <div class="navbar-inner container">
     <a href="index.html" class="navbar-logo" aria-label="Armony Bakery — Inicio">
-      <img src="images/Armony Logo.png" alt="Armony Bakery" class="navbar-logo-img" width="120" height="40">
+      <img src="assets/images/logo-armony-navbar.png" alt="Armony Bakery" class="navbar-logo-img" width="443" height="265">
     </a>
     <ul class="navbar-links" role="list">
       <li><a href="index.html#colecciones" class="navbar-link">Colecciones</a></li>
@@ -36,7 +36,7 @@
       <li><a href="index.html#faq" class="navbar-link">FAQ</a></li>
     </ul>
     <div class="navbar-actions">
-      <button class="btn btn-primary btn-sm" data-open-cotizador aria-label="Abrir cotizador">Cotizar torta</button>
+      <button class="btn btn-primary btn-sm" data-open-cotizador aria-label="Abrir cotizador">Cotizar pastel</button>
     </div>
     <button id="nav-hamburger" class="hamburger" aria-label="Menú" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -53,7 +53,7 @@
     <li><a href="index.html#historia">Nosotras</a></li>
     <li><a href="index.html#faq">FAQ</a></li>
   </ul>
-  <button class="btn btn-primary" data-open-cotizador>Cotizar mi torta</button>
+  <button class="btn btn-primary" data-open-cotizador>Cotizar mi pastel</button>
   <div class="mobile-menu-social">
     <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
     <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
@@ -70,11 +70,11 @@
         <i data-lucide="chevron-right" aria-hidden="true"></i>
         <span aria-current="page">Catálogo</span>
       </nav>
-      <h1 class="catalog-hero-title">Nuestras tortas</h1>
-      <p class="catalog-hero-sub">Diseños únicos para celebraciones únicas. Todas las tortas son 100% artesanales y personalizables.</p>
+      <h1 class="catalog-hero-title">Nuestros pasteles</h1>
+      <p class="catalog-hero-sub">Diseños únicos para celebraciones únicas. Todos los pasteles son 100% artesanales y personalizables.</p>
     </div>
     <div class="catalog-hero-search">
-      <label for="catalog-search" class="sr-only">Buscar tortas</label>
+      <label for="catalog-search" class="sr-only">Buscar pasteles</label>
       <div class="search-wrap">
         <i data-lucide="search" aria-hidden="true"></i>
         <input type="search" id="catalog-search" class="search-input"
@@ -160,7 +160,7 @@
   </aside>
 
   <!-- GRID DE PRODUCTOS -->
-  <main class="catalog-main" id="catalog-main" aria-label="Catálogo de tortas">
+  <main class="catalog-main" id="catalog-main" aria-label="Catálogo de pasteles">
     <div class="catalog-toolbar">
       <p class="catalog-count-wrap">
         <span id="catalog-count" aria-live="polite" aria-atomic="true">Cargando…</span>
@@ -193,7 +193,7 @@
   <div class="footer-inner container">
     <div class="footer-brand">
       <img src="images/Armony Logo.png" alt="Armony Bakery" class="footer-logo" width="120" height="40" loading="lazy">
-      <p class="footer-tagline">Tortas artesanales que cuentan historias.</p>
+      <p class="footer-tagline">Pasteles artesanales que cuentan historias.</p>
       <div class="footer-social" aria-label="Redes sociales">
         <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
         <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
@@ -259,13 +259,13 @@
 
 <!-- COTIZADOR MODAL -->
 <div id="cotizador-overlay" class="modal-overlay" aria-hidden="true" role="dialog"
-     aria-modal="true" aria-label="Cotizador de tortas">
+     aria-modal="true" aria-label="Cotizador de pasteles">
   <div id="cotizador-modal" class="modal cotizador-modal">
     <button id="cotizador-close" class="modal-close" aria-label="Cerrar cotizador">
       <i data-lucide="x" aria-hidden="true"></i>
     </button>
     <div class="cotizador-header">
-      <h2 class="cotizador-title">Cotiza tu torta</h2>
+      <h2 class="cotizador-title">Cotiza tu pastel</h2>
       <p class="cotizador-subtitle">Guía de precios. El precio final se confirma por WhatsApp.</p>
       <div class="cot-steps" aria-label="Pasos del cotizador">
         <div class="cot-step-indicator pending" aria-label="Paso 1: Bizcocho"></div>

@@ -1929,9 +1929,9 @@ footer.footer {
   display: flex;
   align-items: center;
 }
-/* Logo recortado: usa width en lugar de height para conservar proporciones */
+/* Logo recortado (443×265 px, ratio 1.67:1) — sin espacio transparente */
 .navbar-logo-img {
-  width: clamp(125px, 8vw, 150px);
+  width: clamp(170px, 10vw, 190px);
   height: auto;
   object-fit: contain;
   transition: filter .35s var(--ease);
@@ -2055,7 +2055,7 @@ footer.footer {
   .navbar-logo  { grid-area: unset; justify-self: unset; }
   .navbar-links, .navbar-actions { display: none !important; }
   .hamburger    { display: flex !important; margin-left: 0; }
-  .navbar-logo-img { width: 108px; }
+  .navbar-logo-img { width: clamp(125px, 34vw, 140px); }
 
   /* ── Video punto focal móvil ── */
   .hero-video { object-position: var(--hero-video-position-mobile); }

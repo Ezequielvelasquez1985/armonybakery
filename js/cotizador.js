@@ -1,6 +1,6 @@
-/* ═══════════════════════════════════════════════════════════════
+﻿/* ═══════════════════════════════════════════════════════════════
    ARMONY BAKERY — cotizador.js
-   Cotizador de tortas personalizado
+   Cotizador de pasteles personalizado
    Precios: M_DATA extraído del sitio existente
    ═══════════════════════════════════════════════════════════════ */
 
@@ -328,7 +328,7 @@ function renderResumen(body) {
   body.innerHTML = `
     <div class="cot-resumen">
       <div class="cot-resumen-icon">🎂</div>
-      <h3 class="cot-resumen-title">Tu torta personalizada</h3>
+      <h3 class="cot-resumen-title">Tu pastel personalizado</h3>
       <dl class="cot-resumen-list">
         <div class="cot-resumen-row">
           <dt>Bizcocho</dt><dd>${state.bizcocho}</dd>
@@ -369,7 +369,7 @@ function renderResumen(body) {
 function sendWhatsApp() {
   const tam = M_TAM[state.tamano] || { label: state.tamano, porciones: '' };
   const msg = [
-    '🎂 *Hola Armony Bakery!* Me gustaría cotizar una torta:',
+    '🎂 *Hola Armony Bakery!* Me gustaría cotizar un pastel:',
     '',
     `*Bizcocho:* ${state.bizcocho}`,
     `*Relleno:* ${state.relleno}`,
