@@ -21,7 +21,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 <body>
 
@@ -259,28 +259,165 @@
     <header class="section-header reveal">
       <span class="section-eyebrow">Más que pasteles</span>
       <h2 class="section-title">Postres artesanales</h2>
-      <p class="section-subtitle">Complementa tu celebración con nuestros postres individuales, perfectos para mesas de dulces.</p>
+      <p class="section-subtitle">Complementa tu celebración con postres elaborados artesanalmente. Disponibles en tres presentaciones.</p>
     </header>
     <div class="postres-grid">
+
+      <!-- ABP-001 Pie de Limón — fotografía pendiente -->
       <article class="postre-card reveal-scale">
-        <div class="postre-card__img"><img src="images/Postres 1.png" alt="Postres individuales" loading="lazy" width="360" height="280"></div>
-        <div class="postre-card__body"><h3 class="postre-card__name">Postres individuales</h3><p class="postre-card__desc">Perfectos para mesas de dulces y eventos.</p></div>
+        <div class="postre-card__img postre-card__img--pending" aria-label="Fotografía próximamente">
+          <i data-lucide="image" aria-hidden="true"></i>
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-001</p>
+          <h3 class="postre-card__name">Pie de Limón</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$25</strong></span>
+            <span>8&quot; — <strong>$35</strong></span>
+            <span>10&quot; — <strong>$42</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Pie%20de%20Lim%C3%B3n%20(ABP-001)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
       </article>
+
+      <!-- ABP-002 Pie de Maracuyá -->
       <article class="postre-card reveal-scale">
-        <div class="postre-card__img"><img src="images/Postres 2.png" alt="Cupcakes decorados" loading="lazy" width="360" height="280"></div>
-        <div class="postre-card__body"><h3 class="postre-card__name">Cupcakes decorados</h3><p class="postre-card__desc">Diseño personalizado a combinar con tu pastel.</p></div>
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-002-pie-maracuya.webp" alt="Pie de Maracuyá artesanal Armony Bakery" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-002</p>
+          <h3 class="postre-card__name">Pie de Maracuyá</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$25</strong></span>
+            <span>8&quot; — <strong>$35</strong></span>
+            <span>10&quot; — <strong>$42</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Pie%20de%20Maracu%C3%AD%C3%A1%20(ABP-002)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
       </article>
+
+      <!-- ABP-003 Pie de Manzana -->
       <article class="postre-card reveal-scale">
-        <div class="postre-card__img"><img src="images/Postres 3.png" alt="Galletas decoradas" loading="lazy" width="360" height="280"></div>
-        <div class="postre-card__body"><h3 class="postre-card__name">Galletas decoradas</h3><p class="postre-card__desc">Con royal icing y diseños a medida.</p></div>
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-003-pie-manzana.webp" alt="Pie de Manzana artesanal Armony Bakery" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-003</p>
+          <h3 class="postre-card__name">Pie de Manzana</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$25</strong></span>
+            <span>8&quot; — <strong>$35</strong></span>
+            <span>10&quot; — <strong>$42</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Pie%20de%20Manzana%20(ABP-003)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
       </article>
+
+      <!-- ABP-004 Flan Caramelizado -->
       <article class="postre-card reveal-scale">
-        <div class="postre-card__img"><img src="images/Postres 4.png" alt="Cheesecakes" loading="lazy" width="360" height="280"></div>
-        <div class="postre-card__body"><h3 class="postre-card__name">Cheesecakes</h3><p class="postre-card__desc">Cremosos y disponibles en varios sabores.</p></div>
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-004-flan-caramelizado.webp" alt="Flan Caramelizado artesanal Armony Bakery" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-004</p>
+          <h3 class="postre-card__name">Flan Caramelizado</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$20</strong></span>
+            <span>8&quot; — <strong>$28</strong></span>
+            <span>10&quot; — <strong>$35</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Flan%20Caramelizado%20(ABP-004)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
       </article>
+
+      <!-- ABP-005 Cake de Limón con Bluberries -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-005-cake-limon-bluberries.webp" alt="Cake de Limón con Bluberries Armony Bakery" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-005</p>
+          <h3 class="postre-card__name">Cake de Limón con Bluberries</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$30</strong></span>
+            <span>8&quot; — <strong>$42</strong></span>
+            <span>10&quot; — <strong>$55</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Cake%20de%20Lim%C3%B3n%20con%20Bluberries%20(ABP-005)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
+      </article>
+
+      <!-- ABP-006 Cheesecake de frutos rojos -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-006-cheesecake-frutos-rojos.webp" alt="Cheesecake de frutos rojos Armony Bakery" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-006</p>
+          <h3 class="postre-card__name">Cheesecake de frutos rojos</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$30</strong></span>
+            <span>8&quot; — <strong>$42</strong></span>
+            <span>10&quot; — <strong>$55</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Cheesecake%20de%20frutos%20rojos%20(ABP-006)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
+      </article>
+
+      <!-- ABP-007 Cheesecake de maracuyá -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-007-cheesecake-maracuya.webp" alt="Cheesecake de maracuyá Armony Bakery" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-007</p>
+          <h3 class="postre-card__name">Cheesecake de maracuyá</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$30</strong></span>
+            <span>8&quot; — <strong>$42</strong></span>
+            <span>10&quot; — <strong>$55</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Cheesecake%20de%20maracu%C3%AD%C3%A1%20(ABP-007)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
+      </article>
+
+      <!-- ABP-008 Cake de zanahoria -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-008-cake-zanahoria.webp" alt="Cake de zanahoria Armony Bakery" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-008</p>
+          <h3 class="postre-card__name">Cake de zanahoria</h3>
+          <div class="postre-card__precios">
+            <span>6&quot; — <strong>$30</strong></span>
+            <span>8&quot; — <strong>$42</strong></span>
+            <span>10&quot; — <strong>$55</strong></span>
+          </div>
+          <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20Cake%20de%20zanahoria%20(ABP-008)." class="btn btn-sm btn-primary postre-card__cta" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" aria-hidden="true"></i> Cotizar
+          </a>
+        </div>
+      </article>
+
     </div>
     <div class="section-cta reveal">
-      <a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20interesan%20sus%20postres." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+      <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
         <i data-lucide="message-circle" aria-hidden="true"></i> Preguntar por postres
       </a>
     </div>

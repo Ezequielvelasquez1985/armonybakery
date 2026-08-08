@@ -2355,33 +2355,84 @@ footer.footer {
 
 /* ── POSTRE CARDS (BEM) ─────────────────────────────────────────── */
 .postre-card__img {
-  aspect-ratio: 4/3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #FEFEFE;
+  background: #F4F0EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .postre-card__img img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center top;
   transition: transform .4s var(--ease);
 }
 .postre-card:hover .postre-card__img img { transform: scale(1.04); }
+
+/* Placeholder cuando falta la foto */
+.postre-card__img--pending {
+  color: var(--muted, #9a9a8e);
+  flex-direction: column;
+  gap: .5rem;
+  font-size: .7rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.postre-card__img--pending i { width: 36px; height: 36px; opacity: .35; }
+
 .postre-card__body {
   padding: 1rem 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.postre-card__code {
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
 }
 .postre-card__name {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1rem;
   color: var(--forest);
-  margin-bottom: .25rem;
+  margin: 0;
+  line-height: 1.3;
 }
-.postre-card__desc {
+
+/* Precios en tres tiers */
+.postre-card__precios {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  margin-top: .2rem;
+}
+.postre-card__precios span {
   font-size: .78rem;
-  color: var(--muted);
-  line-height: 1.5;
+  color: var(--forest);
+  opacity: .75;
 }
+.postre-card__precios strong {
+  color: var(--forest);
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Botón Cotizar dentro de la tarjeta */
+.postre-card__cta {
+  align-self: flex-start;
+  margin-top: .55rem;
+  font-size: .78rem;
+  padding: .4rem .85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+.postre-card__cta i { width: 14px; height: 14px; }
 
 /* ── HISTORIA (nuevas clases BEM) ───────────────────────────────── */
 .historia-inner {
