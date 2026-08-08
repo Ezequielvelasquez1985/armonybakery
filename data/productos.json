@@ -1195,7 +1195,7 @@
         "hombres"
       ],
       "destacado": false,
-      "publicado": false,
+      "publicado": true,
       "forma": "redondo",
       "pisos": 1,
       "personalizable": true,
@@ -1318,7 +1318,7 @@
         "rectangulares"
       ],
       "destacado": false,
-      "publicado": false,
+      "publicado": true,
       "forma": "rectangular",
       "pisos": 1,
       "personalizable": true,
@@ -1931,7 +1931,7 @@
         "cumpleanos"
       ],
       "destacado": false,
-      "publicado": false,
+      "publicado": true,
       "forma": "redondo",
       "pisos": 1,
       "personalizable": true,
@@ -2102,7 +2102,7 @@
         "cumpleanos"
       ],
       "destacado": false,
-      "publicado": false,
+      "publicado": true,
       "forma": "redondo",
       "pisos": 1,
       "personalizable": true,
@@ -2339,7 +2339,7 @@
         "infantiles"
       ],
       "destacado": false,
-      "publicado": false,
+      "publicado": true,
       "forma": "redondo",
       "pisos": 1,
       "personalizable": true,
