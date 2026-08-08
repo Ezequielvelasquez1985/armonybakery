@@ -13,7 +13,7 @@
       "id": "vintage",
       "nombre": "Vintage & ClÃ¡sicos",
       "descripcion": "DiseÃ±os atemporales con decoraciÃ³n delicada.",
-      "imagen": "assets/images/catalogo/cake-003.png"
+      "imagen": "assets/images/catalogo/cake-035.png"
     },
     {
       "id": "infantiles",
@@ -31,7 +31,7 @@
       "id": "hombres",
       "nombre": "DiseÃ±os para Ã©l",
       "descripcion": "TemÃ¡ticas deportivas, musicales, profesionales y personalizadas.",
-      "imagen": "assets/images/catalogo/cake-021.png"
+      "imagen": "assets/images/catalogo/cake-004.png"
     },
     {
       "id": "dos-pisos",
@@ -125,13 +125,12 @@
       "nombre": "Pastel Talavera Cítrico",
       "slug": "pastel-floral-rosado",
       "categoria": "cumpleanos",
-      "coleccion": "vintage",
+      "coleccion": "cumpleanos",
       "descripcion": "Un pastel delicado con flores de azÃºcar elaboradas a mano, perfecto para celebraciones especiales.",
       "imagen": "assets/images/catalogo/cake-001.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage"
+        "cumpleanos"
       ],
       "destacado": true,
       "publicado": true,
@@ -192,14 +191,12 @@
       "nombre": "Pastel Ondas de Fresa",
       "slug": "pastel-vintage-crema",
       "categoria": "cumpleanos",
-      "coleccion": "florales",
+      "coleccion": "cumpleanos",
       "descripcion": "DiseÃ±o atemporal con acabado en crema y detalles delicados.",
       "imagen": "assets/images/catalogo/cake-002.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
-        "florales"
+        "cumpleanos"
       ],
       "destacado": true,
       "publicado": true,
@@ -296,13 +293,12 @@
       "nombre": "Pastel Lazo Dorado",
       "slug": "pastel-cumpleanos-03",
       "categoria": "cumpleanos",
-      "coleccion": "vintage",
+      "coleccion": "cumpleanos",
       "descripcion": "Un pastel festivo y personalizado para tu dÃ­a especial.",
       "imagen": "assets/images/catalogo/cake-003.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -341,7 +337,6 @@
       "imagen": "assets/images/catalogo/cake-004.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "hombres"
       ],
       "destacado": true,
@@ -371,14 +366,12 @@
       "nombre": "Pastel Béisbol",
       "slug": "pastel-cumpleanos-05",
       "categoria": "cumpleanos",
-      "coleccion": "hombres",
+      "coleccion": "infantiles",
       "descripcion": "Elaborado desde cero con bizcocho hÃºmedo y decoraciÃ³n artesanal.",
       "imagen": "assets/images/catalogo/cake-005.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles",
-        "hombres"
+        "infantiles"
       ],
       "destacado": false,
       "publicado": true,
@@ -412,14 +405,11 @@
       "nombre": "Pastel Jardín Floral",
       "slug": "pastel-para-el-06",
       "categoria": "cumpleanos",
-      "coleccion": "dos-pisos",
+      "coleccion": "rectangulares",
       "descripcion": "DiseÃ±o moderno y personalizado para celebrar el cumpleaÃ±os de Ã©l.",
       "imagen": "assets/images/catalogo/cake-006.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "florales",
-        "dos-pisos",
         "rectangulares"
       ],
       "destacado": false,
@@ -453,7 +443,6 @@
       "imagen": "assets/images/catalogo/cake-007.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "florales"
       ],
       "destacado": false,
@@ -493,7 +482,6 @@
       "imagen": "assets/images/catalogo/cake-008.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "infantiles"
       ],
       "destacado": true,
@@ -535,13 +523,12 @@
       "nombre": "Pastel Glam Rosas Rojas",
       "slug": "pastel-cumpleanos-09",
       "categoria": "cumpleanos",
-      "coleccion": "florales",
+      "coleccion": "cumpleanos",
       "descripcion": "Personalizado con tus colores y tema preferido.",
       "imagen": "assets/images/catalogo/cake-009.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "florales"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -580,9 +567,7 @@
       "imagen": "assets/images/catalogo/cake-010.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles",
-        "florales"
+        "infantiles"
       ],
       "destacado": false,
       "publicado": true,
@@ -622,14 +607,12 @@
       "nombre": "Pastel Rectangular Vintage Rosa",
       "slug": "pastel-elegante-11",
       "categoria": "cumpleanos",
-      "coleccion": "rectangulares",
+      "coleccion": "cumpleanos",
       "descripcion": "DiseÃ±o refinado para ocasiones formales y celebraciones memorables.",
       "imagen": "assets/images/catalogo/cake-011.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
-        "rectangulares"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -663,14 +646,12 @@
       "nombre": "Pastel Cancha de Fútbol",
       "slug": "pastel-cumpleanos-12",
       "categoria": "cumpleanos",
-      "coleccion": "rectangulares",
+      "coleccion": "infantiles",
       "descripcion": "Hecho con amor para tu celebraciÃ³n especial.",
       "imagen": "assets/images/catalogo/cake-012.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles",
-        "rectangulares"
+        "infantiles"
       ],
       "destacado": false,
       "publicado": true,
@@ -709,8 +690,6 @@
       "imagen": "assets/images/catalogo/cake-013.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
         "florales"
       ],
       "destacado": false,
@@ -769,13 +748,12 @@
       "nombre": "Pastel Cielo Estrellado",
       "slug": "pastel-cumpleanos-14",
       "categoria": "cumpleanos",
-      "coleccion": "hombres",
+      "coleccion": "cumpleanos",
       "descripcion": "Un pastel Ãºnico para un momento Ãºnico.",
       "imagen": "assets/images/catalogo/cake-014.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "hombres"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -838,8 +816,6 @@
       "imagen": "assets/images/catalogo/cake-015.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
         "rectangulares"
       ],
       "destacado": false,
@@ -936,7 +912,6 @@
       "imagen": "assets/images/catalogo/cake-017.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "rectangulares"
       ],
       "destacado": false,
@@ -977,13 +952,12 @@
       "nombre": "Pastel Corazón Conchas de Mar",
       "slug": "pastel-infantil-colorido",
       "categoria": "cumpleanos",
-      "coleccion": "florales",
+      "coleccion": "vintage",
       "descripcion": "Colores vibrantes y diseÃ±o alegre para los cumpleaÃ±os mÃ¡s divertidos.",
       "imagen": "assets/images/catalogo/cake-018.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "florales"
+        "vintage"
       ],
       "destacado": false,
       "publicado": true,
@@ -1046,8 +1020,6 @@
       "imagen": "assets/images/catalogo/cake-019.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
         "florales"
       ],
       "destacado": true,
@@ -1176,13 +1148,12 @@
       "nombre": "Pastel Gótico Rojo y Negro",
       "slug": "pastel-artesanal-21",
       "categoria": "artesanal",
-      "coleccion": "hombres",
+      "coleccion": "vintage",
       "descripcion": "Textura perfecta y sabor inconfundible en cada porciÃ³n.",
       "imagen": "assets/images/catalogo/cake-021.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "hombres"
+        "vintage"
       ],
       "destacado": false,
       "publicado": true,
@@ -1216,14 +1187,12 @@
       "nombre": "Pastel Carreras Personalizado",
       "slug": "pastel-artesanal-22",
       "categoria": "artesanal",
-      "coleccion": "hombres",
+      "coleccion": "infantiles",
       "descripcion": "Hecho a mano con los mejores ingredientes disponibles en PanamÃ¡.",
       "imagen": "assets/images/catalogo/cake-022.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles",
-        "hombres"
+        "infantiles"
       ],
       "destacado": false,
       "publicado": true,
@@ -1269,13 +1238,12 @@
       "nombre": "Pastel Happy Birthday Cursiva Dorada",
       "slug": "pastel-artesanal-decorado-23",
       "categoria": "artesanal",
-      "coleccion": "vintage",
+      "coleccion": "cumpleanos",
       "descripcion": "DecoraciÃ³n artesanal Ãºnica para cada ocasiÃ³n.",
       "imagen": "assets/images/catalogo/cake-023.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -1309,13 +1277,12 @@
       "nombre": "Pastel Ilustrado de Cumpleaños",
       "slug": "pastel-artesanal-24",
       "categoria": "artesanal",
-      "coleccion": "infantiles",
+      "coleccion": "cumpleanos",
       "descripcion": "DiseÃ±o versÃ¡til para cualquier tipo de celebraciÃ³n.",
       "imagen": "assets/images/catalogo/cake-024.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -1348,8 +1315,6 @@
       "imagen": "assets/images/catalogo/cake-025.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "florales",
         "rectangulares"
       ],
       "destacado": false,
@@ -1469,13 +1434,12 @@
       "nombre": "Pastel Rosas y Baby's Breath",
       "slug": "pastel-artesanal-29",
       "categoria": "artesanal",
-      "coleccion": "florales",
+      "coleccion": "cumpleanos",
       "descripcion": "ArtesanÃ­a y sabor en cada porciÃ³n.",
       "imagen": "assets/images/catalogo/cake-029.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "florales"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -1526,9 +1490,6 @@
       "imagen": "assets/images/catalogo/cake-030.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
-        "florales",
         "dos-pisos"
       ],
       "destacado": true,
@@ -1580,8 +1541,6 @@
       "imagen": "assets/images/catalogo/cake-031.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
         "florales"
       ],
       "destacado": false,
@@ -1640,12 +1599,12 @@
       "nombre": "Pastel Realeza Roja",
       "slug": "pastel-realeza-roja",
       "categoria": "artesanal",
-      "coleccion": "cumpleanos",
+      "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-032.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos"
+        "vintage"
       ],
       "destacado": false,
       "publicado": true,
@@ -1684,7 +1643,6 @@
       "imagen": "assets/images/catalogo/cake-033.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "florales"
       ],
       "destacado": false,
@@ -1724,7 +1682,6 @@
       "imagen": "assets/images/catalogo/cake-034.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "florales"
       ],
       "destacado": false,
@@ -1800,7 +1757,6 @@
       "imagen": "assets/images/catalogo/cake-035.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "vintage"
       ],
       "destacado": false,
@@ -1883,13 +1839,12 @@
       "nombre": "Pastel Blanco Confeti Pastel",
       "slug": "pastel-blanco-confeti-pastel",
       "categoria": "artesanal",
-      "coleccion": "infantiles",
+      "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-036.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles"
+        "vintage"
       ],
       "destacado": false,
       "publicado": true,
@@ -1923,13 +1878,12 @@
       "nombre": "Pastel Negro Happy Birthday Frutos Rojos",
       "slug": "pastel-negro-happy-birthday-frutos-rojos",
       "categoria": "artesanal",
-      "coleccion": "hombres",
+      "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-037.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "hombres"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -2073,8 +2027,6 @@
       "imagen": "assets/images/catalogo/cake-039.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage",
         "florales"
       ],
       "destacado": false,
@@ -2103,13 +2055,12 @@
       "nombre": "Pastel Corona Negra Realeza",
       "slug": "pastel-corona-negra-realeza",
       "categoria": "artesanal",
-      "coleccion": "hombres",
+      "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-040.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "hombres"
+        "vintage"
       ],
       "destacado": false,
       "publicado": true,
@@ -2218,13 +2169,12 @@
       "nombre": "Pastel Lazos Rosados",
       "slug": "pastel-lazos-rosados",
       "categoria": "artesanal",
-      "coleccion": "vintage",
+      "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-042.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage"
+        "florales"
       ],
       "destacado": false,
       "publicado": true,
@@ -2300,13 +2250,12 @@
       "nombre": "Pastel Mostaza con Perlas",
       "slug": "pastel-mostaza-con-perlas",
       "categoria": "artesanal",
-      "coleccion": "vintage",
+      "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-043.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "vintage"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -2382,12 +2331,12 @@
       "nombre": "Pastel Personaje Licenciado",
       "slug": "pastel-personaje-licenciado",
       "categoria": "artesanal",
-      "coleccion": "infantiles",
+      "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-044.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "infantiles"
+        "cumpleanos"
       ],
       "destacado": false,
       "publicado": true,
@@ -2462,7 +2411,6 @@
       "imagen": "assets/images/catalogo/cake-045.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "florales"
       ],
       "destacado": false,
@@ -2526,8 +2474,6 @@
       "imagen": "assets/images/catalogo/cake-046.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "florales",
         "dos-pisos"
       ],
       "destacado": false,
@@ -2574,13 +2520,12 @@
       "nombre": "Pastel Rosa Corona de Princesa",
       "slug": "pastel-rosa-corona-de-princesa",
       "categoria": "artesanal",
-      "coleccion": "infantiles",
+      "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
       "imagen": "assets/images/catalogo/cake-047.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles"
+        "vintage"
       ],
       "destacado": false,
       "publicado": true,
@@ -2619,7 +2564,6 @@
       "imagen": "assets/images/catalogo/cake-048.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "florales"
       ],
       "destacado": false,
@@ -2695,7 +2639,6 @@
       "imagen": "assets/images/catalogo/cake-049.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
         "dos-pisos"
       ],
       "destacado": false,
@@ -2747,8 +2690,6 @@
       "imagen": "assets/images/catalogo/cake-050.png",
       "imagenesAdicionales": [],
       "etiquetas": [
-        "cumpleanos",
-        "infantiles",
         "dos-pisos"
       ],
       "destacado": false,
