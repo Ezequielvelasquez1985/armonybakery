@@ -2405,35 +2405,34 @@ footer.footer {
   line-height: 1.3;
 }
 
-/* Precios en tres tiers */
-.postre-card__precios {
+/* Pills de tamaño con enlace directo a WhatsApp */
+.postre-card__tallas {
   display: flex;
   flex-direction: column;
-  gap: .15rem;
-  margin-top: .2rem;
+  gap: .3rem;
+  margin-top: .4rem;
 }
-.postre-card__precios span {
-  font-size: .78rem;
-  color: var(--forest);
-  opacity: .75;
-}
-.postre-card__precios strong {
-  color: var(--forest);
-  opacity: 1;
-  font-weight: 600;
-}
-
-/* Botón Cotizar dentro de la tarjeta */
-.postre-card__cta {
-  align-self: flex-start;
-  margin-top: .55rem;
-  font-size: .78rem;
-  padding: .4rem .85rem;
-  display: inline-flex;
+.postre-talla {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: .35rem;
+  padding: .4rem .7rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  color: var(--forest);
+  font-size: .8rem;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
-.postre-card__cta i { width: 14px; height: 14px; }
+.postre-talla span { opacity: .8; }
+.postre-talla strong { font-weight: 600; }
+.postre-talla:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+.postre-talla:hover span,
+.postre-talla:hover strong { opacity: 1; color: #fff; }
 
 /* ── HISTORIA (nuevas clases BEM) ───────────────────────────────── */
 .historia-inner {
