@@ -21,7 +21,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body>
 
@@ -223,8 +223,8 @@
 <section id="personalizado" class="personalizado section">
   <div class="personalizado-inner container">
     <div class="personalizado-text reveal-left">
-      <span class="section-eyebrow section-eyebrow--light">A tu medida</span>
-      <h2 class="section-title section-title--light">Tu idea, <em>nuestra creación</em></h2>
+      <span class="section-eyebrow">A tu medida</span>
+      <h2 class="section-title">Tu idea, <em>nuestra creación</em></h2>
       <p class="personalizado-body">¿Tienes una visión en mente? Cuéntanosla. Trabajamos contigo para dar vida al diseño que siempre imaginaste: colores, figuras, personajes, flores, texturas y más.</p>
       <ul class="personalizado-features" aria-label="Qué incluye">
         <li><i data-lucide="check-circle" aria-hidden="true"></i> Consulta de diseño incluida</li>
@@ -237,12 +237,19 @@
         <i data-lucide="message-circle" aria-hidden="true"></i> Consultar mi diseño
       </a>
     </div>
-    <div class="personalizado-gallery reveal-right" aria-hidden="true">
-      <div class="pers-grid">
-        <img src="images/Proceso 1.png" alt="" loading="lazy" class="pers-img pers-img--tall">
-        <img src="images/Proceso 2.png" alt="" loading="lazy" class="pers-img">
-        <img src="images/Proceso 3.png" alt="" loading="lazy" class="pers-img">
-      </div>
+    <div class="personalizado-video reveal-right">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/video/pastel-a-tu-medida-poster.webp"
+        aria-label="Proceso artesanal de elaboración y decoración de un pastel Armony Bakery"
+        data-atm-video
+      >
+        <source src="assets/video/pastel-a-tu-medida.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
@@ -435,5 +442,24 @@
 
 <script src="js/main.js" defer></script>
 <script src="js/cotizador.js" defer></script>
+
+<!-- Video "A tu medida": play al entrar en viewport, pausa al salir, respeta reduced-motion -->
+<script>
+(function () {
+  var vid = document.querySelector('[data-atm-video]');
+  if (!vid) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vid.removeAttribute('autoplay');
+    vid.pause();
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { vid.play(); } else { vid.pause(); }
+    });
+  }, { threshold: 0.25 });
+  io.observe(vid);
+}());
+</script>
 </body>
 </html>

@@ -3120,3 +3120,51 @@ footer.footer {
   .catalog-hero-inner { flex-direction: column; align-items: flex-start; }
   .footer-inner { gap: 2rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PERSONALIZADO — REDISEÑO EDITORIAL (v2)
+   Fondo #FEFEFE · texto oscuro · video 9:16 a la derecha
+   ═══════════════════════════════════════════════════════════════ */
+#personalizado {
+  background: #FEFEFE;
+}
+
+/* Eyebrow y título: recuperar colores de sección clara */
+#personalizado .section-eyebrow       { color: var(--gold); }
+#personalizado .section-title         { color: var(--forest); }
+#personalizado .section-title em      { color: var(--forest); }
+
+/* Cuerpo y lista: texto oscuro en lugar de blanco */
+#personalizado .personalizado-body    { color: var(--forest); opacity: .72; }
+#personalizado .personalizado-features li { color: var(--forest); opacity: .82; }
+#personalizado .personalizado-features i  { color: var(--gold); opacity: 1; }
+
+/* Columna del video */
+.personalizado-video {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.personalizado-video video {
+  width: clamp(300px, 100%, 480px);
+  aspect-ratio: 9 / 16;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+  background: #f0ece8; /* placeholder mientras carga el poster */
+}
+
+/* Móvil: texto arriba, video abajo */
+@media (max-width: 768px) {
+  #personalizado .personalizado-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  #personalizado .personalizado-text  { order: 1; }
+  #personalizado .personalizado-video { order: 2; }
+  .personalizado-video video {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
