@@ -214,7 +214,7 @@ function renderGrid(productos) {
 function renderProductCard(p) {
   const minPrice = getMinPrice(p);
   const priceStr = minPrice !== null ? `Desde $${minPrice}` : 'Consultar precio';
-  const imgSrc   = p.imagen ? `images/${p.imagen}` : 'images/placeholder.jpg';
+  const imgSrc   = p.imagen || 'images/placeholder.jpg';
   const isHighlight = p.destacado ? 'producto-card--highlight' : '';
   const tag = p.etiquetas?.[0] || '';
 
@@ -286,7 +286,7 @@ function fillModal(producto) {
   const modal = document.getElementById('product-modal');
   if (!modal) return;
 
-  const imgSrc = producto.imagen ? `images/${producto.imagen}` : 'images/placeholder.jpg';
+  const imgSrc = producto.imagen || 'images/placeholder.jpg';
   const minPrice = getMinPrice(producto);
 
   // Imagen
