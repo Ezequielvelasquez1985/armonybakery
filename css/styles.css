@@ -3121,6 +3121,25 @@ footer.footer {
   .footer-inner { gap: 2rem; }
 }
 
+/* ── NUESTRA HISTORIA — foto punto focal ────────────────────────── */
+:root {
+  --history-image-position-desktop: center 30%;
+  --history-image-position-mobile:  center 25%;
+}
+.historia-img-main {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--history-image-position-desktop);
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 768px) {
+  .historia-img-main {
+    object-position: var(--history-image-position-mobile);
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════════
    PERSONALIZADO — REDISEÑO EDITORIAL (v2)
    Fondo #FEFEFE · texto oscuro · video 9:16 a la derecha
