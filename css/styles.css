@@ -2174,6 +2174,13 @@ footer.footer {
   color: #fff;
   line-height: 1.2;
 }
+.coleccion-card__desde {
+  display: block;
+  font-size: .78rem;
+  color: rgba(255,255,255,.75);
+  letter-spacing: .04em;
+  margin-bottom: .5rem;
+}
 .coleccion-card__link {
   display: inline-flex;
   align-items: center;
