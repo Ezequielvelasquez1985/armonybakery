@@ -6,14 +6,13 @@
 
 'use strict';
 
-const WA_NUMBER = '50760602689';
+// WA_NUMBER definido en cotizador.js (cargado antes)
 
 let CATALOG = null;        // datos cargados
 let filteredProducts = []; // resultado filtrado actual
 
 /* ── FILTROS ACTIVOS ────────────────────────────────────────────── */
 const filters = {
-  categoria: '',
   coleccion: '',
   forma:     '',
   pisos:     '',
@@ -41,6 +40,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 /* ── CARGA DE DATOS ──────────────────────────────────────────────── */
 async function loadCatalog() {
+  // Fallback para file:// (Chrome bloquea fetch en ese protocolo)
+  if (window.ARMONY_PRODUCTOS) return window.ARMONY_PRODUCTOS;
   try {
     const res = await fetch('data/productos.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -56,13 +57,11 @@ function initFilters() {
   if (!CATALOG) return;
 
   // Poblar selects dinámicamente
-  populateSelect('filter-categoria', [...new Set(CATALOG.productos.map(p => p.categoria).filter(Boolean))]);
   populateSelect('filter-coleccion', CATALOG.colecciones?.map(c => c.id) || []);
   populateSelect('filter-forma',     [...new Set(CATALOG.productos.map(p => p.forma).filter(Boolean))]);
   populateSelect('filter-pisos',     [...new Set(CATALOG.productos.map(p => p.pisos).filter(Boolean))]);
 
   // Event listeners
-  bindFilter('filter-categoria', v => { filters.categoria = v; });
   bindFilter('filter-coleccion', v => { filters.coleccion = v; });
   bindFilter('filter-forma',     v => { filters.forma = v; });
   bindFilter('filter-pisos',     v => { filters.pisos = String(v); });
@@ -112,7 +111,6 @@ function bindFilter(id, setter) {
 }
 
 function resetFilters() {
-  filters.categoria = '';
   filters.coleccion = '';
   filters.forma     = '';
   filters.pisos     = '';
@@ -120,7 +118,7 @@ function resetFilters() {
   filters.precioMax = 9999;
   filters.orden     = 'default';
 
-  ['filter-categoria','filter-coleccion','filter-forma','filter-pisos','filter-orden'].forEach(id => {
+  ['filter-coleccion','filter-forma','filter-pisos','filter-orden'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -140,7 +138,6 @@ function applyFilters() {
 
   let productos = CATALOG.productos.filter(p => p.publicado !== false);
 
-  if (filters.categoria) productos = productos.filter(p => p.categoria === filters.categoria);
   if (filters.coleccion) productos = productos.filter(p => p.coleccion === filters.coleccion);
   if (filters.forma)     productos = productos.filter(p => p.forma === filters.forma);
   if (filters.pisos)     productos = productos.filter(p => String(p.pisos) === filters.pisos);
@@ -269,8 +266,13 @@ function openProductModal(producto) {
   overlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 
-  if (window.AB_analytics) {
-    window.AB_analytics.event('product_view', { product_name: producto.nombre, product_id: producto.id });
+  // ── Analítica: product_opened ─────────────────────────────────
+  if (typeof window.AB_track === 'function') {
+    window.AB_track('product_opened', {
+      product_code:    producto.codigo || null,
+      product_name:    producto.nombre || null,
+      collection_name: producto.coleccion || null,
+    });
   }
 }
 
@@ -328,12 +330,15 @@ function fillModal(producto) {
     waBtn.onclick = () => sendProductWhatsApp(producto, getSelectedVariant(modal));
   }
 
-  // Botón Cotizador
+  // Botón Cotizador — pasa producto y variante seleccionada al cotizador
   const cotBtn = modal.querySelector('[data-open-cotizador]');
   if (cotBtn) {
     cotBtn.onclick = () => {
+      const variant = getSelectedVariant(modal);
       closeProductModal();
-      if (window.openCotizador) window.openCotizador();
+      if (window.openCotizador) {
+        window.openCotizador({ mode: 'catalog', product: producto, variant });
+      }
     };
   }
 }
@@ -377,6 +382,20 @@ function renderVariantes(modal, producto) {
       const price = btn.dataset.price;
       const priceEl = modal.querySelector('.modal-price');
       if (priceEl && price) priceEl.textContent = `$${price}`;
+
+      // ── Analítica: variant_selected ───────────────────────────
+      if (typeof window.AB_track === 'function') {
+        const sizeText = btn.querySelector('.var-size')?.textContent?.trim() || '';
+        window.AB_track('variant_selected', {
+          product_code: producto.codigo || null,
+          product_name: producto.nombre || null,
+          variant_key:  sizeText,
+          metadata: {
+            base_price:  price ? parseFloat(price) : null,
+            coverage:    (producto.variantes || [])[parseInt(btn.dataset.varianteIdx, 10)]?.cobertura || null,
+          },
+        });
+      }
     });
   });
 }
@@ -404,18 +423,29 @@ function sendProductWhatsApp(producto, variant) {
     '¿Pueden confirmarme disponibilidad y precio? ¡Gracias! 😊',
   ].filter(Boolean).join('\n');
 
+  // ── Analítica: whatsapp_clicked (modal de producto) ───────────
+  // keepalive: true — el fetch debe completarse aunque la página navegue.
+  if (typeof window.AB_track === 'function') {
+    window.AB_track('whatsapp_clicked', {
+      product_code: producto.codigo || null,
+      product_name: producto.nombre || null,
+      variant_key:  variant?.size || null,
+      metadata: {
+        estimated_total: variant?.price ? parseFloat(variant.price) : null,
+        source:          'product_modal',
+      },
+    }, { keepalive: true });
+  }
+
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank', 'noopener,noreferrer');
-
-  if (window.AB_analytics) {
-    window.AB_analytics.event('product_whatsapp', { product_name: producto.nombre });
-  }
 }
 
 /* ── HELPERS ─────────────────────────────────────────────────────── */
 function formatLabel(str) {
-  if (!str) return '';
-  return str.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  if (str === null || str === undefined || str === '') return '';
+  const s = String(str);
+  return s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
 function debounce(fn, ms) {

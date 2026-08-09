@@ -100,13 +100,6 @@
     </div>
 
     <div class="filter-group">
-      <label class="filter-label" for="filter-categoria">Categoría</label>
-      <select id="filter-categoria" class="filter-select" aria-label="Filtrar por categoría">
-        <option value="">Todas</option>
-      </select>
-    </div>
-
-    <div class="filter-group">
       <label class="filter-label" for="filter-coleccion">Colección</label>
       <select id="filter-coleccion" class="filter-select" aria-label="Filtrar por colección">
         <option value="">Todas</option>
@@ -297,8 +290,27 @@
   <i data-lucide="message-circle" aria-hidden="true"></i>
 </a>
 
+<!-- ── Configuración de analítica ────────────────────────────────────────
+     Esta es la ÚNICA fuente de configuración del frontend.
+     (No hay config.js separado — se eliminó por ser bloqueado por ad-blockers.)
+
+     Para activar analítica tras desplegar la Edge Function:
+       1. Pon la URL real en ANALYTICS_ENDPOINT (no es un secreto).
+       2. Cambia ENV a 'production'.
+
+     URL de la Edge Function (una vez desplegada):
+       https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/track-catalog-event
+     ─────────────────────────────────────────────────────────────────── -->
+<script>
+window.AB_CONFIG = {
+  ANALYTICS_ENDPOINT: 'https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/track-catalog-event',
+  ENV: 'production',
+};
+</script>
+<script src="js/analytics.js"></script>
 <script src="js/main.js" defer></script>
 <script src="js/cotizador.js" defer></script>
+<script src="data/productos.js"></script>
 <script src="js/catalogo.js" defer></script>
 
 <!-- Leer parámetros de URL y pre-aplicar filtro de colección -->

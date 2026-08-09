@@ -1,0 +1,7 @@
+# Archivos de sistema — no versionados
+.DS_Store
+Thumbs.db
+
+# NOTA: config.js fue eliminado del proyecto (sprint 38).
+# La configuración de analítica vive como inline <script> en catalogo.html.
+# Ver storysite/config.example.js para documentación.
