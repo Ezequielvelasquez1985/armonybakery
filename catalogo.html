@@ -303,7 +303,12 @@
      ─────────────────────────────────────────────────────────────────── -->
 <script>
 window.AB_CONFIG = {
+  /* Fase 1 — analítica del catálogo */
   ANALYTICS_ENDPOINT: 'https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/track-catalog-event',
+  /* Fase 2 — cotización personalizada con fotografía (Sprint 39) */
+  CREATE_CUSTOM_QUOTE_ENDPOINT:   'https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/create-custom-quote',
+  FINALIZE_CUSTOM_QUOTE_ENDPOINT: 'https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/finalize-custom-quote',
+  SUPABASE_PUBLIC_URL: 'https://ekonqxlbmugbppzyajbz.supabase.co',
   ENV: 'production',
 };
 </script>

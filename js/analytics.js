@@ -1,11 +1,13 @@
 /* ═══════════════════════════════════════════════════════════════
-   ARMONY BAKERY — analytics.js  (Fase 1)
+   ARMONY BAKERY — analytics.js  (Fase 2 — Sprint 39)
    Registro silencioso de eventos de catálogo B2C.
    No bloquea navegación ni cotizador. Falla en silencio.
    ─────────────────────────────────────────────────────────────
-   Eventos autorizados:
-     product_opened    · variant_selected  · quote_started
-     quote_completed   · whatsapp_clicked
+   Eventos autorizados (9 total):
+     Fase 1: product_opened · variant_selected · quote_started
+             quote_completed · whatsapp_clicked
+     Fase 2: custom_quote_started · reference_selected
+             custom_quote_created · custom_whatsapp_clicked
    ═══════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -13,11 +15,17 @@
 
   /* ── Eventos autorizados ───────────────────────────────────── */
   var EVENTS = {
-    PRODUCT_OPENED:   'product_opened',
-    VARIANT_SELECTED: 'variant_selected',
-    QUOTE_STARTED:    'quote_started',
-    QUOTE_COMPLETED:  'quote_completed',
-    WHATSAPP_CLICKED: 'whatsapp_clicked',
+    /* Fase 1 — catálogo */
+    PRODUCT_OPENED:        'product_opened',
+    VARIANT_SELECTED:      'variant_selected',
+    QUOTE_STARTED:         'quote_started',
+    QUOTE_COMPLETED:       'quote_completed',
+    WHATSAPP_CLICKED:      'whatsapp_clicked',
+    /* Fase 2 — cotización personalizada (Sprint 39) */
+    CUSTOM_QUOTE_STARTED:  'custom_quote_started',
+    REFERENCE_SELECTED:    'reference_selected',
+    CUSTOM_QUOTE_CREATED:  'custom_quote_created',
+    CUSTOM_WA_CLICKED:     'custom_whatsapp_clicked',
   };
 
   var ALLOWED_EVENTS = Object.values(EVENTS);
@@ -38,7 +46,6 @@
   /* ── Deduplicación ─────────────────────────────────────────── */
 
   // product_opened: solo un registro por producto cada 2 segundos.
-  // Aperturas legítimas posteriores sí se registran.
   var _recentOpens = {}; // productCode → timestamp
 
   // quote_completed: una sola vez por quoteId (aunque el usuario
@@ -57,7 +64,7 @@
 
       /* Dedup — product_opened */
       if (eventName === EVENTS.PRODUCT_OPENED && payload && payload.product_code) {
-        var now = Date.now();
+        var now  = Date.now();
         var last = _recentOpens[payload.product_code] || 0;
         if (now - last < 2000) {
           _dev('product_opened deduplicado para', payload.product_code);
@@ -82,7 +89,9 @@
         page_path:   window.location.pathname || '/',
       };
 
-      /* Copiar campos permitidos del payload (whitelist explícita) */
+      /* Copiar campos permitidos del payload (whitelist explícita).
+         Los campos de Fase 2 (request_code, has_reference, source)
+         van dentro del campo metadata ya existente. */
       var allowed = [
         'product_code', 'product_name', 'collection_name',
         'variant_key', 'quote_id', 'metadata',

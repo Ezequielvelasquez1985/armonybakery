@@ -2830,6 +2830,113 @@ footer.footer {
   text-align: left;
 }
 
+/* Notas / advertencias dentro del cotizador */
+.cot-note {
+  font-size: .78rem;
+  color: var(--muted);
+  background: rgba(184,154,91,.08);
+  border-radius: var(--r-sm);
+  border-left: 2px solid var(--gold);
+  padding: .5rem .75rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.cot-note--warn {
+  background: rgba(255,107,74,.07);
+  border-left-color: var(--coral);
+  color: var(--forest);
+}
+
+/* Cargo por ingrediente especial (badge dentro del botón) */
+.cot-charge {
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--coral);
+  margin-left: .35rem;
+}
+.cot-option.selected .cot-charge { color: rgba(255,255,255,.9); }
+
+/* Separador entre opciones estándar y especiales */
+.cot-divider {
+  margin-top: .85rem;
+  padding-top: .85rem;
+  border-top: 1px dashed var(--border-m);
+  display: flex;
+}
+
+/* Botón de opción especial (estilo diferenciado) */
+.cot-option-special {
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  padding: .55rem 1.1rem;
+  border-radius: var(--r-sm);
+  border: 1.5px dashed var(--coral);
+  background: transparent;
+  color: var(--coral);
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.cot-option-special:hover {
+  background: rgba(255,107,74,.07);
+}
+
+/* Botón-enlace "Volver a estándar" */
+.cot-link-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: .78rem;
+  cursor: pointer;
+  margin-top: .85rem;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cot-link-btn:hover { color: var(--forest); }
+
+/* Formulario de detalles de diseño (modo custom paso 6) */
+.cot-form {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+.cot-label {
+  font-family: var(--sans);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .25rem;
+  display: block;
+}
+.cot-input {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: .85rem;
+  color: var(--forest);
+  background: var(--ivory);
+  border: 1.5px solid var(--border-m);
+  border-radius: var(--r-sm);
+  padding: .6rem .85rem;
+  transition: border-color .2s;
+  box-sizing: border-box;
+}
+.cot-input:focus {
+  outline: none;
+  border-color: var(--forest);
+}
+.cot-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
 /* ── WHATSAPP FAB ───────────────────────────────────────────────── */
 .whatsapp-fab {
   position: fixed;
@@ -3244,4 +3351,190 @@ footer.footer {
     max-width: 400px;
     margin: 0 auto;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SPRINT 39 — FOTO DE REFERENCIA (cotizador modo custom)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Zona de arrastrar y soltar ────────────────────────────────── */
+.cot-photo-zone {
+  border: 2px dashed var(--border-m);
+  border-radius: var(--r-md);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  transition: border-color .2s, background .2s;
+  cursor: pointer;
+  background: var(--ivory);
+}
+.cot-photo-zone.drag-over {
+  border-color: var(--coral);
+  background: rgba(233,123,115,.06);
+}
+
+/* ── Icono y texto del área vacía ──────────────────────────────── */
+.cot-photo-icon {
+  font-size: 2.25rem;
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+.cot-photo-hint {
+  font-family: var(--sans);
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: .75rem;
+}
+.cot-photo-hint small {
+  display: block;
+  font-size: .72rem;
+  opacity: .75;
+  margin-top: .2rem;
+}
+
+/* ── Vista previa de la imagen seleccionada ────────────────────── */
+.cot-photo-preview {
+  width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  border-radius: var(--r-sm);
+  margin-bottom: .75rem;
+  display: block;
+}
+
+/* ── Botones de acción para la foto ────────────────────────────── */
+.cot-photo-actions {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cot-btn-photo {
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: .45rem .9rem;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  border: 1.5px solid var(--coral);
+  color: var(--coral);
+  background: transparent;
+  transition: background .2s, color .2s;
+  white-space: nowrap;
+}
+.cot-btn-photo:hover   { background: var(--coral); color: #fff; }
+.cot-btn-photo:disabled {
+  opacity: .45;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Variante "eliminar" — color muted */
+.cot-btn-photo--delete           { border-color: var(--muted); color: var(--muted); }
+.cot-btn-photo--delete:hover     { background: var(--muted);   color: #fff; }
+
+/* ── Enlace "Continuar sin fotografía" ─────────────────────────── */
+.cot-skip-link {
+  font-family: var(--sans);
+  font-size: .78rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: .4rem 0;
+  display: block;
+  margin: .65rem auto 0;
+  transition: color .2s;
+}
+.cot-skip-link:hover { color: var(--forest); }
+
+/* ── Error de selección de foto ────────────────────────────────── */
+.cot-photo-error {
+  font-family: var(--sans);
+  font-size: .78rem;
+  color: var(--coral-d);
+  background: rgba(233,123,115,.07);
+  border-left: 3px solid var(--coral);
+  padding: .55rem .8rem;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  margin-top: .75rem;
+  text-align: left;
+  line-height: 1.5;
+}
+
+/* ── PREPARAR SOLICITUD — estados de carga ─────────────────────── */
+.cot-prepare-section {
+  margin-top: 1.1rem;
+  text-align: center;
+}
+.cot-prepare-status {
+  font-family: var(--sans);
+  font-size: .82rem;
+  color: var(--muted);
+  margin-bottom: .6rem;
+}
+.cot-prepare-status.loading {
+  color: var(--forest);
+  animation: cot-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes cot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .5; }
+}
+
+/* ── Estado de éxito — solicitud lista ─────────────────────────── */
+.cot-request-ready {
+  background: var(--ivory);
+  border-radius: var(--r-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  margin-top: 1.1rem;
+  border: 1.5px solid var(--border-l);
+}
+.cot-request-code {
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest);
+  letter-spacing: .06em;
+  margin: .35rem 0 .75rem;
+}
+
+/* ── Botón CONTINUAR A WHATSAPP ────────────────────────────────── */
+.cot-wa-final-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  font-family: var(--sans);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  background: var(--coral);
+  color: #fff;
+  border: none;
+  padding: .8rem 1.75rem;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background .2s;
+}
+.cot-wa-final-btn:hover { background: var(--coral-d); }
+
+/* ── Estado de error con opciones de recuperación ──────────────── */
+.cot-request-failed {
+  background: rgba(233,123,115,.06);
+  border: 1.5px solid var(--coral);
+  border-radius: var(--r-md);
+  padding: 1rem;
+  text-align: center;
+  margin-top: 1.1rem;
+}
+.cot-request-failed .cot-photo-actions {
+  margin-top: .85rem;
 }
