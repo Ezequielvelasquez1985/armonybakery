@@ -148,7 +148,8 @@
     <!-- Cotizador CTA en sidebar -->
     <div class="sidebar-cta">
       <p>¿No encuentras lo que buscas?</p>
-      <button class="btn btn-primary btn-sm" data-open-cotizador>Cotizar diseño propio</button>
+      <button class="btn btn-primary btn-sm" data-open-cotizador>Subir foto y cotizar</button>
+      <p>¿Buscas un diseño diferente? Envíanos una foto de referencia.</p>
     </div>
   </aside>
 
@@ -301,17 +302,7 @@
      URL de la Edge Function (una vez desplegada):
        https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/track-catalog-event
      ─────────────────────────────────────────────────────────────────── -->
-<script>
-window.AB_CONFIG = {
-  /* Fase 1 — analítica del catálogo */
-  ANALYTICS_ENDPOINT: 'https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/track-catalog-event',
-  /* Fase 2 — cotización personalizada con fotografía (Sprint 39) */
-  CREATE_CUSTOM_QUOTE_ENDPOINT:   'https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/create-custom-quote',
-  FINALIZE_CUSTOM_QUOTE_ENDPOINT: 'https://ekonqxlbmugbppzyajbz.supabase.co/functions/v1/finalize-custom-quote',
-  SUPABASE_PUBLIC_URL: 'https://ekonqxlbmugbppzyajbz.supabase.co',
-  ENV: 'production',
-};
-</script>
+<script src="js/setup.js"></script>
 <script src="js/analytics.js"></script>
 <script src="js/main.js" defer></script>
 <script src="js/cotizador.js" defer></script>

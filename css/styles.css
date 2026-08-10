@@ -3538,3 +3538,18 @@ footer.footer {
 .cot-request-failed .cot-photo-actions {
   margin-top: .85rem;
 }
+
+/* ── Sprint 39: CTAs de cotización personalizada ────────────────── */
+/* Contenedor de acciones en sección "A tu medida" (index.html)      */
+.personalizado-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+/* Texto de ayuda bajo botón "Subir foto y cotizar"                   */
+.personalizado-hint {
+  font-family: var(--sans);
+  font-size: .8rem;
+  color: rgba(255,255,255,.55);
+  margin: 0;
+}
