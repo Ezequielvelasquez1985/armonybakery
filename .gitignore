@@ -2,6 +2,17 @@
 .DS_Store
 Thumbs.db
 
+# Videos originales pesados — no publicar (usar la versión web optimizada)
+assets/video/hero-armony-original.mp4
+assets/video/hero-armony.mp4
+
+# Backups y temporales
+*.bak
+index.html.bak
+
+# Herramientas locales de desarrollo (Claude Code, lanzadores)
+.claude/
+
 # NOTA: config.js fue eliminado del proyecto (sprint 38).
 # La configuración de analítica vive como inline <script> en catalogo.html.
 # Ver storysite/config.example.js para documentación.
