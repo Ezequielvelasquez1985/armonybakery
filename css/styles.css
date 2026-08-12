@@ -453,10 +453,20 @@ ul, ol { list-style: none; }
   object-fit: cover;
   object-position: var(--hero-video-position-desktop);
   display: block;
+  /* Empieza invisible; fade-in cuando el video arranca (ver inline script) */
+  opacity: 0;
+  transition: opacity .9s ease;
 }
-/* prefers-reduced-motion: el poster del video actúa como fallback */
+.hero-video--playing {
+  opacity: 1;
+}
+/* prefers-reduced-motion: el poster actúa como fallback — sin transición */
 @media (prefers-reduced-motion: reduce) {
-  .hero-video { animation-play-state: paused; }
+  .hero-video {
+    animation-play-state: paused;
+    opacity: 1;          /* sin fade, mostrar el poster directamente */
+    transition: none;
+  }
 }
 
 /* ── Overlay de legibilidad ──

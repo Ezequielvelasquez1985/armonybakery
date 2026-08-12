@@ -21,7 +21,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=17">
+  <link rel="stylesheet" href="css/styles.css?v=18">
   <!-- Preload del video hero con prioridad alta — reduce latencia de inicio en móvil -->
   <link rel="preload" as="video" href="assets/videos/video-hero-web.mp4" type="video/mp4">
 </head>
@@ -118,8 +118,14 @@
             v.addEventListener('canplay', function () {
               v.play().catch(function () {});
             }, { once: true });
+            /* Fade-in al primer frame reproducido */
+            v.addEventListener('playing', function () {
+              v.classList.add('hero-video--playing');
+            }, { once: true });
           })
           .catch(function () {
+            /* Si fetch falla, mostrar el poster sin fade */
+            v.classList.add('hero-video--playing');
             v.play().catch(function () {});
           });
       }());
