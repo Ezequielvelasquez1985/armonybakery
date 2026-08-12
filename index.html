@@ -22,6 +22,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <link rel="stylesheet" href="css/styles.css?v=17">
+  <!-- Preload del video hero con prioridad alta — reduce latencia de inicio en móvil -->
+  <link rel="preload" as="video" href="assets/videos/video-hero-web.mp4" type="video/mp4">
 </head>
 <body>
 
@@ -69,7 +71,8 @@
   <!-- ══ MEDIA DE FONDO ══════════════════════════════════════════ -->
   <div class="hero-media" aria-hidden="true">
     <!--
-      Video: assets/video/hero-armony.mp4  (2.7 MB, H.264, faststart)
+      Video: assets/videos/video-hero-web.mp4  (1.1 MB, H.264 720×1280, faststart)
+      Original preservado: assets/video/hero-armony.mp4  (2.7 MB, 1080×1920)
       Poster: assets/video/hero-poster.webp
       Punto focal: --hero-video-position-desktop / --hero-video-position-mobile
     -->
@@ -78,11 +81,49 @@
            muted
            loop
            playsinline
-           preload="metadata"
+           webkit-playsinline
+           preload="auto"
            poster="assets/video/hero-poster.webp"
            aria-hidden="true">
-      <source src="assets/video/hero-armony.mp4" type="video/mp4">
+      <source src="assets/videos/video-hero-web.mp4" type="video/mp4">
     </video>
+    <script>
+      /* Hero video — autoplay en móvil.
+         Los browsers móviles ignoran preload="auto" para <video>.
+         fetch() no está sujeto a esa restricción: descarga el video en memoria
+         y lo asigna como blob URL para garantizar reproducción inmediata. */
+      (function () {
+        'use strict';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var v = document.querySelector('.hero-video');
+        if (!v) return;
+        v.muted = true;
+
+        var srcEl  = v.querySelector('source');
+        var rawSrc = srcEl ? (srcEl.getAttribute('src') || '') : (v.getAttribute('src') || '');
+        var srcUrl = rawSrc ? new URL(rawSrc, document.baseURI).href : null;
+        if (!srcUrl) return;
+
+        fetch(srcUrl)
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            var blobUrl = URL.createObjectURL(blob);
+            while (v.firstChild) v.removeChild(v.firstChild);
+            v.removeAttribute('src');
+            v.src = blobUrl;
+            v.load();
+            v.addEventListener('canplay', function () {
+              v.play().catch(function () {});
+            }, { once: true });
+          })
+          .catch(function () {
+            v.play().catch(function () {});
+          });
+      }());
+    </script>
   </div>
 
   <!-- ══ OVERLAY DE LEGIBILIDAD ══════════════════════════════════ -->
