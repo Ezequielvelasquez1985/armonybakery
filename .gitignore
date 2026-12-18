@@ -16,3 +16,9 @@ index.html.bak
 # NOTA: config.js fue eliminado del proyecto (sprint 38).
 # La configuración de analítica vive como inline <script> en catalogo.html.
 # Ver storysite/config.example.js para documentación.
+
+.vercel
+.env*
+
+# Scripts internos de mantenimiento (datos de clientes) — nunca versionar
+scripts/

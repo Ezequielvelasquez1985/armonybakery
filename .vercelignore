@@ -1,0 +1,9 @@
+# Nunca desplegar
+.env*
+.vercel
+.claude
+scripts
+*.bak
+index.html.bak
+node_modules
+tools

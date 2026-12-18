@@ -193,7 +193,7 @@ function renderGrid(productos) {
     return;
   }
 
-  grid.innerHTML = productos.map(p => renderProductCard(p)).join('');
+  grid.innerHTML = productos.map((p, i) => renderProductCard(p, i)).join('');
 
   // Event listeners para abrir modal
   grid.querySelectorAll('[data-product-id]').forEach(card => {
@@ -208,7 +208,13 @@ function renderGrid(productos) {
   });
 }
 
-function renderProductCard(p) {
+/* Derivados WebP responsivos (tools/optimize-images.mjs): x.webp -> x-480.webp / x-800.webp */
+function imgSrcset(src) {
+  const m = /^(assets\/images\/catalogo\/cake-\d+)\.webp$/.exec(src || '');
+  return m ? `${m[1]}-480.webp 480w, ${m[1]}-800.webp 800w, ${m[1]}.webp 1122w` : '';
+}
+
+function renderProductCard(p, idx = 99) {
   const minPrice = getMinPrice(p);
   const priceStr = minPrice !== null ? `Desde $${minPrice}` : 'Consultar precio';
   const imgSrc   = p.imagen || 'images/placeholder.jpg';
@@ -219,8 +225,9 @@ function renderProductCard(p) {
     <article class="producto-card ${isHighlight}" role="button" tabindex="0"
              data-product-id="${p.id}" aria-label="Ver detalles de ${p.nombre}">
       <div class="producto-card__img-wrap">
-        <img src="${imgSrc}" alt="${p.nombre}" loading="lazy" width="400" height="400"
-             onerror="this.src='images/placeholder.jpg'">
+        <img src="${imgSrc}"${imgSrcset(imgSrc) ? ` srcset="${imgSrcset(imgSrc)}" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"` : ''}
+             alt="${p.nombre}" ${idx < 4 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} width="400" height="400"
+             onerror="this.removeAttribute('srcset');this.src='images/placeholder.jpg'">
         ${tag ? `<span class="producto-card__tag">${formatLabel(tag)}</span>` : ''}
         ${p.destacado ? '<span class="producto-card__badge">Destacado</span>' : ''}
       </div>
@@ -294,9 +301,11 @@ function fillModal(producto) {
   // Imagen
   const img = modal.querySelector('.modal-img');
   if (img) {
+    const ss = imgSrcset(imgSrc);
+    if (ss) { img.srcset = ss; img.sizes = '(max-width: 640px) 100vw, 480px'; } else { img.removeAttribute('srcset'); }
     img.src = imgSrc;
     img.alt = producto.nombre;
-    img.onerror = () => { img.src = 'images/placeholder.jpg'; };
+    img.onerror = () => { img.removeAttribute('srcset'); img.src = 'images/placeholder.jpg'; };
   }
 
   // Nombre
