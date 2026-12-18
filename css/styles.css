@@ -3128,6 +3128,9 @@ footer.footer {
   align-items: center;
   gap: 1rem;
 }
+/* Reserva de espacio mientras carga el catálogo: evita que el CTA inferior salte (CLS) */
+.catalog-grid:has(.catalog-loading) { min-height: 100vh; }
+
 .catalog-bottom-cta {
   text-align: center;
   padding: 3rem;

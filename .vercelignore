@@ -7,3 +7,17 @@ scripts
 index.html.bak
 node_modules
 tools
+
+# ── Originales conservados en el repositorio pero NO desplegados ──
+# (verificado: sin referencias activas en HTML/JS/CSS/JSON/sitemap)
+assets/images/archive
+assets/images/catalogo/*.png
+assets/images/logo-armony-navbar.png
+images/Proceso*.png
+images/Sobre nosotros.png
+images/Hero 5.png
+images/Armony Logo Cropped.png
+assets/videos/video-hero-web.mp4
+assets/video/pastel-a-tu-medida.mp4
+assets/video/hero-armony*.mp4
+config.example.js
