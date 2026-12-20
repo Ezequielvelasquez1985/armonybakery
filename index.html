@@ -25,7 +25,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=18">
+  <link rel="stylesheet" href="css/styles.css?v=23">
   <!-- Preload del video hero con prioridad alta — reduce latencia de inicio en móvil -->
   <link rel="preload" as="video" href="assets/videos/video-hero-web-opt.mp4" type="video/mp4">
 </head>
@@ -38,12 +38,34 @@
     <a href="#inicio" class="navbar-logo" aria-label="Armony Bakery — Inicio">
       <img src="assets/images/armony-bakery-logo.svg?v=3" alt="Armony Bakery" class="navbar-logo-img">
     </a>
+    <!-- Navegación Fase 4A. Las secciones existentes (Colecciones, Lo más pedido, Postres, FAQ) se conservan
+         como submenú. Destinos con data-destino="pendiente": página aún no construida, sin URL inventada. -->
     <ul class="navbar-links" role="list">
-      <li><a href="#colecciones" class="navbar-link">Colecciones</a></li>
-      <li><a href="#catalogo" class="navbar-link">Lo más pedido</a></li>
-      <li><a href="#postres" class="navbar-link">Postres</a></li>
-      <li><a href="#historia" class="navbar-link">Nosotras</a></li>
-      <li><a href="#faq" class="navbar-link">FAQ</a></li>
+      <li class="has-sub">
+        <a href="#colecciones" class="navbar-link">Pasteles</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="#colecciones">Colecciones</a></li>
+          <li><a href="#catalogo">Lo más pedido</a></li>
+          <li><a href="#personalizado">A tu medida</a></li>
+          <li><a href="catalogo.html">Catálogo completo</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="#disfruta-armony" class="navbar-link">Cafetería</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="#disfruta-armony">Disfruta Armony</a></li>
+          <li><a href="#postres">Postres</a></li>
+        </ul>
+      </li>
+      <li><a href="#menu" class="navbar-link" data-destino="pendiente" title="Próximamente">Menú</a></li>
+      <li class="has-sub">
+        <a href="#historia" class="navbar-link">Nosotras</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="#historia">Nuestra historia</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </li>
+      <li><a href="#visitanos" class="navbar-link" data-destino="pendiente" title="Próximamente">Visítanos</a></li>
     </ul>
     <div class="navbar-actions">
       <button class="btn btn-primary btn-sm" data-open-cotizador aria-label="Abrir cotizador">Cotizar pastel</button>
@@ -56,11 +78,20 @@
 
 <div id="mobile-menu" class="mobile-menu" aria-label="Menú móvil">
   <ul role="list">
-    <li><a href="#colecciones">Colecciones</a></li>
-    <li><a href="#catalogo">Lo más pedido</a></li>
-    <li><a href="#postres">Postres</a></li>
-    <li><a href="#historia">Nosotras</a></li>
-    <li><a href="#faq">FAQ</a></li>
+    <li>
+      <a href="#colecciones">Pasteles</a>
+      <div class="mobile-sub"><a href="#colecciones">Colecciones</a><a href="#catalogo">Lo más pedido</a><a href="#personalizado">A tu medida</a><a href="catalogo.html">Catálogo</a></div>
+    </li>
+    <li>
+      <a href="#disfruta-armony">Cafetería</a>
+      <div class="mobile-sub"><a href="#disfruta-armony">Disfruta Armony</a><a href="#postres">Postres</a></div>
+    </li>
+    <li><a href="#menu" data-destino="pendiente" title="Próximamente">Menú</a></li>
+    <li>
+      <a href="#historia">Nosotras</a>
+      <div class="mobile-sub"><a href="#historia">Historia</a><a href="#faq">Preguntas frecuentes</a></div>
+    </li>
+    <li><a href="#visitanos" data-destino="pendiente" title="Próximamente">Visítanos</a></li>
   </ul>
   <button class="btn btn-primary" data-open-cotizador>Cotizar mi pastel</button>
   <div class="mobile-menu-social">
@@ -145,18 +176,17 @@
 
         <p class="hero-label">
           <i data-lucide="sparkles" aria-hidden="true"></i>
-          Artesanal · Personalizado · Panameño
+          Pastelería artesanal · Cafetería · Panamá
         </p>
 
         <h1 class="hero-title">
-          Cada celebración<br>
-          merece un pastel<br>
-          <em class="hero-title-em">perfecto.</em>
+          Los mejores momentos<br>
+          merecen algo<br>
+          <em class="hero-title-em">delicioso.</em>
         </h1>
 
         <p class="hero-body">
-          Diseñamos y elaboramos pasteles completamente personalizados<br class="hero-br-desk">
-          para tus momentos más especiales.
+          Desde el pastel de tus sueños hasta tu café favorito. Creamos momentos especiales para celebrar y disfrutar todos los días.
         </p>
 
         <div class="hero-actions">
@@ -164,24 +194,60 @@
             <i data-lucide="calculator" aria-hidden="true"></i>
             Cotizar mi pastel
           </button>
-          <a href="catalogo.html" class="btn btn-outline-hero btn-lg">
-            Ver catálogo
+          <a href="#disfruta-armony" class="btn btn-outline-hero btn-lg">
+            Descubre nuestra cafetería
           </a>
         </div>
 
         <p class="hero-craft">
-          <i data-lucide="award" aria-hidden="true"></i>
-          100% artesanal
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          Sunset Strip · Vía Israel · Ciudad de Panamá
         </p>
 
     </div>
   </div>
 
   <!-- ══ INDICADOR DE SCROLL ══════════════════════════════════════ -->
-  <a href="#colecciones" class="hero-scroll-hint" aria-label="Explorar colecciones">
+  <a href="#experiencias" class="hero-scroll-hint" aria-label="Descubrir Armony">
     <i data-lucide="chevron-down" aria-hidden="true"></i>
   </a>
 
+</section>
+
+<!-- ═══ DOS EXPERIENCIAS (Fase 4A) ═══════════════════════════════════
+     Celebra (pastelería) y Disfruta (cafetería) con el mismo peso.
+     Foto de pastelería: fotografía real existente (cake-001, ya publicada).
+     Foto de cafetería: ESPACIO RESERVADO hasta recibir material real aprobado por el PO
+     (sin stock ni renders). Enlaces con data-destino="pendiente": destino aún no construido. -->
+<section id="experiencias" class="experiencias" aria-label="Celebra o disfruta con Armony">
+  <div class="experiencias-grid">
+
+    <article id="celebra-armony" class="experiencia reveal">
+      <a href="#colecciones" class="experiencia-foto" tabindex="-1" aria-hidden="true">
+        <img src="assets/images/catalogo/cake-001.webp"
+             srcset="assets/images/catalogo/cake-001-480.webp 480w, assets/images/catalogo/cake-001-800.webp 800w"
+             sizes="(max-width: 768px) 92vw, 46vw"
+             alt="" loading="lazy" width="800" height="1000" style="object-position: center 18%;">
+      </a>
+      <div class="experiencia-texto">
+        <span class="section-eyebrow">Celebra con Armony</span>
+        <h2 class="experiencia-titulo">Pasteles personalizados para momentos <em>inolvidables.</em></h2>
+        <a href="#colecciones" class="experiencia-cta">Explorar pasteles <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+
+    <article id="disfruta-armony" class="experiencia reveal">
+      <div class="experiencia-foto experiencia-foto--reservada" role="img" aria-label="Espacio reservado para fotografía real de la cafetería">
+        <span class="experiencia-reservada-nota" data-destino="pendiente">Fotografía de la cafetería<br>(pendiente de aprobación)</span>
+      </div>
+      <div class="experiencia-texto">
+        <span class="section-eyebrow">Disfruta Armony</span>
+        <h2 class="experiencia-titulo">Café, desayunos y postres para disfrutar <em>todos los días.</em></h2>
+        <a href="#cafeteria" class="experiencia-cta" data-destino="pendiente">Conoce nuestra cafetería <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+
+  </div>
 </section>
 
 <section id="colecciones" class="colecciones section">

@@ -3566,3 +3566,151 @@ footer.footer {
   color: rgba(255,255,255,.55);
   margin: 0;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   FASE 4A — Navegación con submenús, hero (copy) y dos experiencias
+   Solo reglas nuevas / ajustes puntuales; identidad visual intacta.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Hero: el copy nuevo es más largo */
+.hero-copy { width: min(680px, calc(100vw - var(--page-gutter) * 2)); }
+.hero-title { font-size: clamp(2.6rem, 4.9vw, 4.75rem); }
+.hero-body  { max-width: 440px; }
+.hero-craft { color: rgba(255,255,255,.66); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Navbar escritorio: submenús discretos (sin sombras pesadas) */
+.navbar-links { gap: 2rem; }
+.navbar-links > li { position: relative; }
+.navbar-links > li.has-sub > .navbar-link::after {
+  content: ""; display: inline-block; width: 5px; height: 5px; margin-left: .45rem;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); opacity: .6;
+}
+.navbar-sub {
+  position: absolute; top: 100%; left: 50%; transform: translate(-50%, 6px);
+  min-width: 11.5rem; margin: 0; padding: .35rem 0; list-style: none;
+  background: var(--cream); border: 1px solid var(--border); border-radius: var(--r-md);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s;
+}
+/* puente invisible para no perder el hover entre el enlace y el submenú */
+.navbar-links > li.has-sub::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+.navbar-links > li.has-sub:hover > .navbar-sub,
+.navbar-links > li.has-sub:focus-within > .navbar-sub {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 10px);
+}
+.navbar-sub a {
+  display: block; padding: .55rem 1.1rem; white-space: nowrap;
+  font-family: var(--sans); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--forest); opacity: .78; transition: opacity .2s, color .2s;
+}
+.navbar-sub a:hover, .navbar-sub a:focus-visible { opacity: 1; color: var(--coral-d); }
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .navbar-links { gap: 1.25rem; }
+  .navbar-link { font-size: .7rem; letter-spacing: .05em; }
+  .navbar-actions .btn-sm { padding: .5rem .9rem; font-size: .66rem; }
+}
+
+/* Menú móvil: 5 entradas + subenlaces pequeños */
+.mobile-menu ul { gap: 1.05rem; }
+.mobile-menu > ul > li { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.mobile-menu > ul > li > a { font-size: 2rem; }
+.mobile-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem .9rem; max-width: 20rem; }
+.mobile-sub a {
+  font-family: var(--sans); font-style: normal; font-weight: 400; font-size: .7rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ── DOS EXPERIENCIAS ─────────────────────────────────────────── */
+.experiencias { background: var(--ivory); padding: var(--section-v) var(--page-gutter); }
+.experiencias-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem);
+  max-width: 78rem; margin: 0 auto; align-items: start;
+}
+.experiencia { display: flex; flex-direction: column; gap: 1.75rem; }
+.experiencia-foto {
+  position: relative; display: block; overflow: hidden; border-radius: var(--r-md);
+  aspect-ratio: 4 / 5; background: var(--beige-rose);
+}
+.experiencia-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.experiencia-foto--reservada {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  border: 1px dashed var(--border-m);
+}
+.experiencia-reservada-nota {
+  font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  line-height: 1.8; color: var(--muted);
+}
+.experiencia-texto { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+.experiencia-titulo {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(1.75rem, 2.9vw, 2.6rem); line-height: 1.12; color: var(--forest); max-width: 24ch;
+}
+.experiencia-titulo em { color: var(--coral); font-style: italic; }
+.experiencia-cta {
+  display: inline-flex; align-items: center; gap: .55rem; margin-top: 1rem; padding-bottom: .3rem;
+  font-family: var(--sans); font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--forest); border-bottom: 1.5px solid var(--coral);
+  transition: color .2s, gap .25s var(--ease);
+}
+.experiencia-cta i, .experiencia-cta svg { width: 15px; height: 15px; }
+.experiencia-cta:hover, .experiencia-cta:focus-visible { color: var(--coral-d); gap: .8rem; }
+
+@media (max-width: 768px) {
+  .experiencias { padding: var(--section-v-sm) var(--page-gutter); }
+  .experiencias-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .experiencia-foto { aspect-ratio: 4 / 4.4; }
+  .hero-copy { width: auto; }
+  .hero-copy-inner { gap: 1.25rem; }
+  .hero-body { max-width: 100%; font-size: .88rem; line-height: 1.65; }
+  .hero-actions .btn-lg { padding: .95rem 1.4rem; font-size: .76rem; flex: 1 1 100%; justify-content: center; }
+  .hero-craft { font-size: .6rem; letter-spacing: .1em; margin-top: 0; }
+}
+
+/* Legibilidad sobre fotogramas claros del video (Fase 4A) */
+.hero-overlay {
+  background:
+    linear-gradient(to bottom, rgba(45,31,27,.45) 0%, rgba(45,31,27,.10) 14%, transparent 26%),
+    linear-gradient(90deg, rgba(45,31,27,.60) 0%, rgba(45,31,27,.42) 32%, rgba(45,31,27,.16) 56%, rgba(45,31,27,0) 76%);
+}
+.hero-copy-inner > * { text-shadow: 0 1px 16px rgba(45,31,27,.38); }
+.hero-copy-inner .btn { text-shadow: none; }
+.hero-title-em { color: #F08A82; }
+.hero-body { color: rgba(255,255,255,.9); }
+.hero-label { color: rgba(255,255,255,.85); }
+.hero-craft { color: rgba(255,255,255,.82); }
+@media (max-width: 768px) {
+  .hero-overlay {
+    background:
+      linear-gradient(to bottom, rgba(45,31,27,.50) 0%, rgba(45,31,27,.12) 18%, transparent 30%),
+      linear-gradient(to top, rgba(45,31,27,.78) 0%, rgba(45,31,27,.55) 45%, rgba(45,31,27,.12) 72%, transparent 88%);
+  }
+}
+
+/* Ajuste de proporciones de las dos experiencias */
+.experiencias { padding-top: 6rem; padding-bottom: 6rem; }
+.experiencia-foto { aspect-ratio: 10 / 11; border: 1px solid var(--border); }
+.experiencia-foto--reservada { border: 1px dashed var(--border-m); }
+@media (max-width: 768px) {
+  .experiencias { padding-top: var(--section-v-sm); padding-bottom: var(--section-v-sm); }
+  .experiencia-foto { aspect-ratio: 1 / 1; }
+}
+
+/* Foto de pastelería sobre el mismo fondo beige rosado que el espacio de cafetería (equilibrio visual) */
+.experiencia-foto img { mix-blend-mode: multiply; padding: 6%; object-fit: contain; }
+
+/* Refuerzo del velo superior: menú legible sobre fotogramas claros */
+.hero-overlay {
+  background:
+    linear-gradient(to bottom, rgba(45,31,27,.58) 0%, rgba(45,31,27,.24) 16%, transparent 30%),
+    linear-gradient(90deg, rgba(45,31,27,.60) 0%, rgba(45,31,27,.42) 32%, rgba(45,31,27,.16) 56%, rgba(45,31,27,0) 76%);
+}
+#navbar.nav-hero .navbar-link { color: rgba(255,255,255,.94); text-shadow: 0 1px 10px rgba(45,31,27,.45); }
+@media (max-width: 768px) {
+  .hero-overlay {
+    background:
+      linear-gradient(to bottom, rgba(45,31,27,.58) 0%, rgba(45,31,27,.2) 18%, transparent 32%),
+      linear-gradient(to top, rgba(45,31,27,.78) 0%, rgba(45,31,27,.55) 45%, rgba(45,31,27,.12) 72%, transparent 88%);
+  }
+}
