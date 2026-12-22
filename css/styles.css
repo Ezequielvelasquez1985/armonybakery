@@ -3714,3 +3714,66 @@ footer.footer {
       linear-gradient(to top, rgba(45,31,27,.78) 0%, rgba(45,31,27,.55) 45%, rgba(45,31,27,.12) 72%, transparent 88%);
   }
 }
+
+/* ═══════════ FASE 4B — logo, experiencias, cafetería ═══════════ */
+
+/* Logo: clara sobre el video, oscura (oficial) sobre fondo blanco. Ambas en la misma celda: sin salto de altura. */
+.navbar-logo { display: grid; align-items: center; justify-items: start; }
+.navbar-logo > img { grid-area: 1 / 1; }
+#navbar .navbar-logo-img.logo-oscuro { width: clamp(102px, 8.4vw, 116px); filter: none; visibility: hidden; }
+#navbar:not(.nav-hero) .navbar-logo-img.logo-oscuro { visibility: visible; }
+#navbar:not(.nav-hero) .navbar-logo-img.logo-claro { visibility: hidden; }
+/* Menú móvil abierto (fondo claro): logo oscuro y aspa visible aunque estemos sobre el hero */
+#navbar:has(.hamburger.open) .navbar-logo-img.logo-oscuro { visibility: visible; }
+#navbar:has(.hamburger.open) .navbar-logo-img.logo-claro { visibility: hidden; }
+#navbar.nav-hero:has(.hamburger.open) .hamburger span { background: var(--forest); }
+@media (max-width: 768px) { #navbar .navbar-logo-img.logo-oscuro { width: clamp(76px, 20.5vw, 92px); } }
+
+/* Celebra / Disfruta: ~20% menos de altura, mismas proporciones */
+.experiencia { width: 80%; justify-self: center; }
+.experiencia-foto--ambiente img { padding: 0; object-fit: cover; object-position: center 6%; mix-blend-mode: normal; }
+@media (max-width: 768px) {
+  .experiencia { width: 100%; }
+  .experiencia-foto { aspect-ratio: 5 / 4; }
+  .experiencia-foto--ambiente img { object-position: center 4%; }
+}
+
+/* Cafetería: composición editorial alternada, sin tarjetas ni sombras */
+.cafeteria { background: var(--ivory); scroll-margin-top: 80px; }
+.cafe-wrap { max-width: 68rem; margin: 0 auto; padding: 2rem var(--page-gutter) 6rem; }
+.cafe-intro { max-width: 44rem; margin: 0 auto 4.5rem; text-align: center; }
+.cafe-titulo em, .menu-teaser .section-title em { color: var(--coral); }
+.cafe-desc { font-family: var(--sans); font-size: .95rem; line-height: 1.8; color: var(--muted); margin-top: 1.25rem; }
+.cafe-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 7vw, 6.5rem); row-gap: 4.5rem; align-items: start; }
+.cafe-item--mananas, .cafe-item--lugar { margin-top: 6rem; }
+.cafe-item--antojo { width: 82%; justify-self: end; }
+.cafe-foto { overflow: hidden; border-radius: var(--r-sm); background: var(--beige-rose); aspect-ratio: 4 / 5; }
+.cafe-item--mananas .cafe-foto { aspect-ratio: 1 / 1; }
+.cafe-foto img, .menu-teaser-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cafe-item--pausa img { object-position: center 48%; }
+.cafe-item--mananas img { object-position: center 58%; }
+.cafe-item--lugar img { object-position: center 62%; }
+.cafe-item-titulo { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.55rem, 2.3vw, 2.1rem); line-height: 1.15; color: var(--forest); margin: 1.4rem 0 .5rem; }
+.cafe-item-texto { font-family: var(--sans); font-size: .9rem; line-height: 1.75; color: var(--muted); max-width: 34rem; }
+
+/* Transición al menú */
+.menu-teaser { background: var(--beige-rose); scroll-margin-top: 80px; }
+.menu-teaser-inner { max-width: 62rem; margin: 0 auto; padding: 5rem var(--page-gutter); display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.menu-teaser-foto { overflow: hidden; border-radius: var(--r-sm); aspect-ratio: 4 / 5; }
+
+@media (max-width: 768px) {
+  .cafe-wrap { padding-bottom: 4rem; }
+  .cafe-intro { margin-bottom: 3rem; }
+  .cafe-grid { grid-template-columns: 1fr; row-gap: 3rem; }
+  .cafe-item--mananas, .cafe-item--lugar { margin-top: 0; }
+  .cafe-item--antojo { width: 100%; }
+  .cafe-item--pausa .cafe-foto, .cafe-item--lugar .cafe-foto { aspect-ratio: 1 / 1; }
+  .menu-teaser-inner { grid-template-columns: 1fr; padding-block: 3.5rem; text-align: center; }
+  .menu-teaser-foto { aspect-ratio: 1 / 1; }
+}
+
+/* Catálogo en móvil: corrige desbordamiento horizontal preexistente (solo maquetación) */
+@media (max-width: 768px) {
+  .catalog-layout { grid-template-columns: minmax(0, 1fr); }
+  .catalog-layout > * { min-width: 0; }
+}

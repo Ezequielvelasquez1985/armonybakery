@@ -25,7 +25,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=23">
+  <link rel="stylesheet" href="css/styles.css?v=25">
   <!-- Preload del video hero con prioridad alta — reduce latencia de inicio en móvil -->
   <link rel="preload" as="video" href="assets/videos/video-hero-web-opt.mp4" type="video/mp4">
 </head>
@@ -36,7 +36,8 @@
 <nav id="navbar" class="navbar nav-hero" aria-label="Navegación principal">
   <div class="navbar-inner">
     <a href="#inicio" class="navbar-logo" aria-label="Armony Bakery — Inicio">
-      <img src="assets/images/armony-bakery-logo.svg?v=3" alt="Armony Bakery" class="navbar-logo-img">
+      <img src="assets/images/armony-bakery-logo.svg?v=3" alt="Armony Bakery" class="navbar-logo-img logo-claro">
+      <img src="assets/images/armony-bakery-logo-oscuro.svg" alt="" aria-hidden="true" class="navbar-logo-img logo-oscuro">
     </a>
     <!-- Navegación Fase 4A. Las secciones existentes (Colecciones, Lo más pedido, Postres, FAQ) se conservan
          como submenú. Destinos con data-destino="pendiente": página aún no construida, sin URL inventada. -->
@@ -51,13 +52,13 @@
         </ul>
       </li>
       <li class="has-sub">
-        <a href="#disfruta-armony" class="navbar-link">Cafetería</a>
+        <a href="#cafeteria" class="navbar-link">Cafetería</a>
         <ul class="navbar-sub" role="list">
-          <li><a href="#disfruta-armony">Disfruta Armony</a></li>
+          <li><a href="#cafeteria">Nuestra cafetería</a></li>
           <li><a href="#postres">Postres</a></li>
         </ul>
       </li>
-      <li><a href="#menu" class="navbar-link" data-destino="pendiente" title="Próximamente">Menú</a></li>
+      <li><a href="#menu" class="navbar-link">Menú</a></li>
       <li class="has-sub">
         <a href="#historia" class="navbar-link">Nosotras</a>
         <ul class="navbar-sub" role="list">
@@ -83,10 +84,10 @@
       <div class="mobile-sub"><a href="#colecciones">Colecciones</a><a href="#catalogo">Lo más pedido</a><a href="#personalizado">A tu medida</a><a href="catalogo.html">Catálogo</a></div>
     </li>
     <li>
-      <a href="#disfruta-armony">Cafetería</a>
-      <div class="mobile-sub"><a href="#disfruta-armony">Disfruta Armony</a><a href="#postres">Postres</a></div>
+      <a href="#cafeteria">Cafetería</a>
+      <div class="mobile-sub"><a href="#cafeteria">Nuestra cafetería</a><a href="#postres">Postres</a></div>
     </li>
-    <li><a href="#menu" data-destino="pendiente" title="Próximamente">Menú</a></li>
+    <li><a href="#menu">Menú</a></li>
     <li>
       <a href="#historia">Nosotras</a>
       <div class="mobile-sub"><a href="#historia">Historia</a><a href="#faq">Preguntas frecuentes</a></div>
@@ -194,7 +195,7 @@
             <i data-lucide="calculator" aria-hidden="true"></i>
             Cotizar mi pastel
           </button>
-          <a href="#disfruta-armony" class="btn btn-outline-hero btn-lg">
+          <a href="#cafeteria" class="btn btn-outline-hero btn-lg">
             Descubre nuestra cafetería
           </a>
         </div>
@@ -217,8 +218,7 @@
 <!-- ═══ DOS EXPERIENCIAS (Fase 4A) ═══════════════════════════════════
      Celebra (pastelería) y Disfruta (cafetería) con el mismo peso.
      Foto de pastelería: fotografía real existente (cake-001, ya publicada).
-     Foto de cafetería: ESPACIO RESERVADO hasta recibir material real aprobado por el PO
-     (sin stock ni renders). Enlaces con data-destino="pendiente": destino aún no construido. -->
+     Foto de cafetería: 01-disfruta-armony (real). -->
 <section id="experiencias" class="experiencias" aria-label="Celebra o disfruta con Armony">
   <div class="experiencias-grid">
 
@@ -237,16 +237,89 @@
     </article>
 
     <article id="disfruta-armony" class="experiencia reveal">
-      <div class="experiencia-foto experiencia-foto--reservada" role="img" aria-label="Espacio reservado para fotografía real de la cafetería">
-        <span class="experiencia-reservada-nota" data-destino="pendiente">Fotografía de la cafetería<br>(pendiente de aprobación)</span>
-      </div>
+      <a href="#cafeteria" class="experiencia-foto experiencia-foto--ambiente" tabindex="-1" aria-hidden="true">
+        <!-- 01-disfruta-armony (vista previa 551x826; sustituir por el original en alta). Autorización de imagen: PENDIENTE. -->
+        <img src="assets/images/cafeteria/01-disfruta-armony-480.webp"
+             srcset="assets/images/cafeteria/01-disfruta-armony-480.webp 480w, assets/images/cafeteria/01-disfruta-armony-551.webp 551w"
+             sizes="(max-width: 768px) 92vw, 38vw"
+             alt="" loading="lazy" width="551" height="826">
+      </a>
       <div class="experiencia-texto">
         <span class="section-eyebrow">Disfruta Armony</span>
         <h2 class="experiencia-titulo">Café, desayunos y postres para disfrutar <em>todos los días.</em></h2>
-        <a href="#cafeteria" class="experiencia-cta" data-destino="pendiente">Conoce nuestra cafetería <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a href="#cafeteria" class="experiencia-cta">Conoce nuestra cafetería <i data-lucide="arrow-right" aria-hidden="true"></i></a>
       </div>
     </article>
 
+  </div>
+</section>
+
+<!-- ═══ CAFETERÍA (Fase 4B) ═══ Fotografías reales de Armony. Autorización de personas: ver informe. -->
+<section id="cafeteria" class="cafeteria" aria-labelledby="cafeteria-titulo">
+  <div class="cafe-wrap">
+    <header class="cafe-intro reveal">
+      <h2 id="cafeteria-titulo" class="section-title cafe-titulo">Los pequeños momentos también merecen <em>celebrarse.</em></h2>
+      <p class="cafe-desc">En Armony encontrarás mucho más que pasteles. Un buen café, desayunos deliciosos, postres artesanales y un espacio para disfrutar, compartir y hacer una pausa en tu día.</p>
+    </header>
+    <div class="cafe-grid">
+      <article class="cafe-item cafe-item--pausa reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/02-tu-pausa-favorita-800.webp"
+             srcset="assets/images/cafeteria/02-tu-pausa-favorita-480.webp 480w, assets/images/cafeteria/02-tu-pausa-favorita-800.webp 800w, assets/images/cafeteria/02-tu-pausa-favorita-1200.webp 1200w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="Café con arte latte y bagel de desayuno en la terraza de Armony" loading="lazy" width="800" height="1200">
+        </div>
+        <h3 class="cafe-item-titulo">Tu pausa favorita</h3>
+        <p class="cafe-item-texto">Desde el primer café de la mañana hasta una bebida refrescante por la tarde. Siempre hay una buena razón para visitarnos.</p>
+      </article>
+      <article class="cafe-item cafe-item--mananas reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/03-mananas-con-armony-800.webp"
+             srcset="assets/images/cafeteria/03-mananas-con-armony-480.webp 480w, assets/images/cafeteria/03-mananas-con-armony-800.webp 800w, assets/images/cafeteria/03-mananas-con-armony-1028.webp 1028w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="Tostadas francesas con frutos rojos y tocino" loading="lazy" width="800" height="1191">
+        </div>
+        <h3 class="cafe-item-titulo">Mañanas con Armony</h3>
+        <p class="cafe-item-texto">Comienza el día con algo delicioso y descubre nuestros desayunos especiales de fin de semana.</p>
+      </article>
+      <article class="cafe-item cafe-item--antojo reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/04-antojo-irresistible-551.webp"
+             srcset="assets/images/cafeteria/04-antojo-irresistible-480.webp 480w, assets/images/cafeteria/04-antojo-irresistible-551.webp 551w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="Cuatro manos comparten postres artesanales de Armony" loading="lazy" width="551" height="826">
+        </div>
+        <h3 class="cafe-item-titulo">Un antojo irresistible</h3>
+        <p class="cafe-item-texto">Postres artesanales, sabores que enamoran y pequeños caprichos que hacen cualquier día especial.</p>
+      </article>
+      <article class="cafe-item cafe-item--lugar reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/05-nuestro-espacio-800.webp"
+             srcset="assets/images/cafeteria/05-nuestro-espacio-480.webp 480w, assets/images/cafeteria/05-nuestro-espacio-800.webp 800w, assets/images/cafeteria/05-nuestro-espacio-1024.webp 1024w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="Terraza de Armony Bakery con mesas entre plantas" loading="lazy" width="800" height="1199">
+        </div>
+        <h3 class="cafe-item-titulo">Tu nuevo lugar favorito</h3>
+        <p class="cafe-item-texto">Para encontrarte con amigos, disfrutar de un momento para ti o simplemente dejarte consentir.</p>
+      </article>
+    </div>
+  </div>
+
+  <div id="menu" class="menu-teaser">
+    <div class="menu-teaser-inner">
+      <div class="menu-teaser-foto reveal">
+        <img src="assets/images/cafeteria/06-descubre-el-menu-800.webp"
+             srcset="assets/images/cafeteria/06-descubre-el-menu-480.webp 480w, assets/images/cafeteria/06-descubre-el-menu-800.webp 800w, assets/images/cafeteria/06-descubre-el-menu-1200.webp 1200w"
+             sizes="(max-width: 768px) 92vw, 34vw"
+             alt="Mesa con bagels, croissant salado y bebidas frías vista desde arriba" loading="lazy" width="800" height="1200">
+      </div>
+      <div class="menu-teaser-texto reveal">
+        <h2 class="section-title">¿Qué se te antoja <em>hoy?</em></h2>
+        <p class="cafe-desc">Descubre todos los sabores que tenemos para ti.</p>
+        <!-- Espacio para integrar el menú digital bilingüe existente. Sin botón hasta tener la URL definitiva. -->
+        <div id="menu-enlace" hidden></div>
+      </div>
+    </div>
   </div>
 </section>
 
