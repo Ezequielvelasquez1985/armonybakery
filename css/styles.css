@@ -3735,7 +3735,7 @@ footer.footer {
 @media (max-width: 768px) {
   .experiencia { width: 100%; }
   .experiencia-foto { aspect-ratio: 5 / 4; }
-  .experiencia-foto--ambiente img { object-position: center 4%; }
+  .experiencia-foto--ambiente img { object-position: center 22%; }
 }
 
 /* Cafetería: composición editorial alternada, sin tarjetas ni sombras */
