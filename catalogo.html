@@ -18,7 +18,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=25">
+  <link rel="stylesheet" href="css/styles.css?v=27">
 </head>
 <body class="page-catalogo">
 
@@ -32,11 +32,31 @@
       <img src="assets/images/armony-bakery-logo-oscuro.svg" alt="" aria-hidden="true" class="navbar-logo-img logo-oscuro">
     </a>
     <ul class="navbar-links" role="list">
-      <li><a href="index.html#colecciones" class="navbar-link">Colecciones</a></li>
-      <li><a href="index.html#catalogo" class="navbar-link">Lo más pedido</a></li>
-      <li><a href="index.html#postres" class="navbar-link">Postres</a></li>
-      <li><a href="index.html#historia" class="navbar-link">Nosotras</a></li>
-      <li><a href="index.html#faq" class="navbar-link">FAQ</a></li>
+      <li class="has-sub">
+        <a href="index.html#colecciones" class="navbar-link">Pasteles</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="index.html#colecciones">Colecciones</a></li>
+          <li><a href="index.html#catalogo">Lo más pedido</a></li>
+          <li><a href="index.html#personalizado">A tu medida</a></li>
+          <li><a href="catalogo.html">Catálogo completo</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="index.html#cafeteria" class="navbar-link">Cafetería</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="index.html#cafeteria">Nuestra cafetería</a></li>
+          <li><a href="index.html#postres">Postres</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#menu" class="navbar-link">Menú</a></li>
+      <li class="has-sub">
+        <a href="index.html#historia" class="navbar-link">Nosotras</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="index.html#historia">Nuestra historia</a></li>
+          <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#visitanos" class="navbar-link">Visítanos</a></li>
     </ul>
     <div class="navbar-actions">
       <button class="btn btn-primary btn-sm" data-open-cotizador aria-label="Abrir cotizador">Cotizar pastel</button>
@@ -50,16 +70,25 @@
 <!-- Menú móvil -->
 <div id="mobile-menu" class="mobile-menu" aria-label="Menú móvil">
   <ul role="list">
-    <li><a href="index.html#colecciones">Colecciones</a></li>
-    <li><a href="index.html#catalogo">Lo más pedido</a></li>
-    <li><a href="index.html#postres">Postres</a></li>
-    <li><a href="index.html#historia">Nosotras</a></li>
-    <li><a href="index.html#faq">FAQ</a></li>
+    <li>
+      <a href="index.html#colecciones">Pasteles</a>
+      <div class="mobile-sub"><a href="index.html#colecciones">Colecciones</a><a href="index.html#catalogo">Lo más pedido</a><a href="index.html#personalizado">A tu medida</a><a href="catalogo.html">Catálogo</a></div>
+    </li>
+    <li>
+      <a href="index.html#cafeteria">Cafetería</a>
+      <div class="mobile-sub"><a href="index.html#cafeteria">Nuestra cafetería</a><a href="index.html#postres">Postres</a></div>
+    </li>
+    <li><a href="index.html#menu">Menú</a></li>
+    <li>
+      <a href="index.html#historia">Nosotras</a>
+      <div class="mobile-sub"><a href="index.html#historia">Historia</a><a href="index.html#faq">Preguntas frecuentes</a></div>
+    </li>
+    <li><a href="index.html#visitanos">Visítanos</a></li>
   </ul>
   <button class="btn btn-primary" data-open-cotizador>Cotizar mi pastel</button>
   <div class="mobile-menu-social">
-    <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
-    <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+    <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
     <a href="https://wa.me/50760602689" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
   </div>
 </div>
@@ -192,8 +221,8 @@
       <img src="images/Armony Logo-240.webp" alt="Armony Bakery" class="footer-logo" width="120" height="40" loading="lazy">
       <p class="footer-tagline">Pasteles artesanales que cuentan historias.</p>
       <div class="footer-social" aria-label="Redes sociales">
-        <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
-        <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
         <a href="https://wa.me/50760602689" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
       </div>
     </div>
@@ -202,6 +231,8 @@
       <ul role="list">
         <li><a href="index.html#colecciones">Colecciones</a></li>
         <li><a href="catalogo.html">Catálogo completo</a></li>
+        <li><a href="index.html#cafeteria">Cafetería</a></li>
+        <li><a href="index.html#visitanos">Visítanos</a></li>
         <li><a href="index.html#postres">Postres</a></li>
         <li><a href="index.html#historia">Nuestra historia</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
@@ -211,8 +242,9 @@
       <h4 class="footer-nav-title">Contacto</h4>
       <ul role="list">
         <li><a href="https://wa.me/50760602689" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> +507 6060-2689</a></li>
-        <li><a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener"><i data-lucide="instagram" aria-hidden="true"></i> @armonybakery</a></li>
-        <li><i data-lucide="map-pin" aria-hidden="true"></i> Panamá</li>
+        <li><a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> @armonybakery</a></li>
+        <li class="footer-visita"><i data-lucide="map-pin" aria-hidden="true"></i><span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Armony%20Bakery%2C%20Sunset%20Strip%20Plaza%2C%20Panam%C3%A1&amp;destination_place_id=ChIJP8LgMviprI8RaMUW1yZn3BM" target="_blank" rel="noopener">Sunset Strip, Vía Israel. Planta baja, local 26.<br>Ciudad de Panamá, Panamá.</a></span></li>
+        <li class="footer-visita"><i data-lucide="clock" aria-hidden="true"></i><span>Lun a sáb: 7:00 a. m. – 8:00 p. m.<br>Domingo: 7:00 a. m. – 3:00 p. m.</span></li>
       </ul>
       <button class="btn btn-primary footer-cta" data-open-cotizador>Cotizar ahora</button>
     </div>

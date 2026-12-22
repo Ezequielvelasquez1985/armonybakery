@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Armony Bakery — Pasteles artesanales en Panamá</title>
-  <meta name="description" content="Pasteles artesanales personalizados para cada celebración. Diseños únicos, sabores irresistibles. Con sede en Panamá.">
+  <meta name="description" content="Pastelería artesanal y cafetería en Ciudad de Panamá: café, desayunos, postres y pasteles personalizados. Visítanos en Sunset Strip, Vía Israel.">
   <link rel="canonical" href="https://www.armonybakery.com/">
   <link rel="icon" href="assets/images/armony-bakery-logo.svg" type="image/svg+xml">
   <link rel="icon" href="images/Armony Logo.png" type="image/png">
@@ -25,7 +25,7 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/styles.css?v=27">
   <!-- Preload del video hero con prioridad alta — reduce latencia de inicio en móvil -->
   <link rel="preload" as="video" href="assets/videos/video-hero-web-opt.mp4" type="video/mp4">
 </head>
@@ -35,7 +35,7 @@
 
 <nav id="navbar" class="navbar nav-hero" aria-label="Navegación principal">
   <div class="navbar-inner">
-    <a href="#inicio" class="navbar-logo" aria-label="Armony Bakery — Inicio">
+    <a href="#hero" class="navbar-logo" aria-label="Armony Bakery — Inicio">
       <img src="assets/images/armony-bakery-logo.svg?v=3" alt="Armony Bakery" class="navbar-logo-img logo-claro">
       <img src="assets/images/armony-bakery-logo-oscuro.svg" alt="" aria-hidden="true" class="navbar-logo-img logo-oscuro">
     </a>
@@ -66,7 +66,7 @@
           <li><a href="#faq">Preguntas frecuentes</a></li>
         </ul>
       </li>
-      <li><a href="#visitanos" class="navbar-link" data-destino="pendiente" title="Próximamente">Visítanos</a></li>
+      <li><a href="#visitanos" class="navbar-link">Visítanos</a></li>
     </ul>
     <div class="navbar-actions">
       <button class="btn btn-primary btn-sm" data-open-cotizador aria-label="Abrir cotizador">Cotizar pastel</button>
@@ -92,7 +92,7 @@
       <a href="#historia">Nosotras</a>
       <div class="mobile-sub"><a href="#historia">Historia</a><a href="#faq">Preguntas frecuentes</a></div>
     </li>
-    <li><a href="#visitanos" data-destino="pendiente" title="Próximamente">Visítanos</a></li>
+    <li><a href="#visitanos">Visítanos</a></li>
   </ul>
   <button class="btn btn-primary" data-open-cotizador>Cotizar mi pastel</button>
   <div class="mobile-menu-social">
@@ -318,6 +318,75 @@
         <p class="cafe-desc">Descubre todos los sabores que tenemos para ti.</p>
         <!-- Espacio para integrar el menú digital bilingüe existente. Sin botón hasta tener la URL definitiva. -->
         <div id="menu-enlace" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VISÍTANOS (Fase 4C) ══════════════════════════════════════
+     data-i18n: claves para la futura versión en inglés (aún no implementada).
+     Fotos: vistas previas 551x826 (sustituir por originales en alta). Autorización de imagen: PENDIENTE. -->
+<section id="visitanos" class="visita" aria-labelledby="visita-titulo">
+  <div class="visita-wrap">
+    <div class="visita-principal">
+      <figure class="visita-foto reveal">
+        <img src="assets/images/visitanos/07-visitanos-551.webp" srcset="assets/images/visitanos/07-visitanos-480.webp 480w, assets/images/visitanos/07-visitanos-551.webp 551w"
+             sizes="(max-width: 768px) 92vw, 34vw" width="551" height="826" loading="lazy"
+             alt="Dos amigas se toman una foto con la torre F&amp;F, el Tornillo, al fondo">
+      </figure>
+      <div class="visita-info reveal">
+        <p class="visita-eyebrow" data-i18n="visit.eyebrow">Cafetería en Ciudad de Panamá</p>
+        <h2 id="visita-titulo" class="section-title" data-i18n="visit.title">Tu próxima parada deliciosa en <em>Panamá.</em></h2>
+        <p class="cafe-desc" data-i18n="visit.description">En el corazón de la ciudad, muy cerca del icónico Tornillo, te espera un espacio donde el buen café, la pastelería artesanal y los pequeños momentos se encuentran.</p>
+
+        <dl class="visita-datos">
+          <div>
+            <dt data-i18n="visit.location">Ubicación</dt>
+            <dd><address>Sunset Strip, Vía Israel.<br>Planta baja, local 26.<br>Ciudad de Panamá, Panamá.</address></dd>
+          </div>
+          <div>
+            <dt data-i18n="visit.hours">Horarios</dt>
+            <dd><span class="visita-dia" data-i18n="visit.weekdays">Lunes a sábado</span>7:00 a. m. – 8:00 p. m.</dd>
+            <dd><span class="visita-dia" data-i18n="visit.sunday">Domingo</span>7:00 a. m. – 3:00 p. m.</dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Quiero%20visitarlos." target="_blank" rel="noopener">+507 6060-2689</a></dd>
+          </div>
+        </dl>
+
+        <div class="visita-acciones">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Armony%20Bakery%2C%20Sunset%20Strip%20Plaza%2C%20Panam%C3%A1&amp;destination_place_id=ChIJP8LgMviprI8RaMUW1yZn3BM" target="_blank" rel="noopener" data-i18n="visit.directions">Cómo llegar</a>
+          <a class="btn btn-outline" href="#como-llegar" data-ver-video data-i18n="visit.watch">Mira cómo llegar</a>
+          <a class="visita-link" href="https://wa.me/50760602689?text=Hola%20Armony!%20Quiero%20visitarlos." target="_blank" rel="noopener" data-i18n="visit.write">Escríbenos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="visita-llegada">
+      <figure id="como-llegar" class="visita-video reveal">
+        <video controls playsinline preload="none" width="720" height="1280"
+               poster="assets/images/visitanos/11-como-llegar-poster-720.webp" aria-label="Video: cómo llegar a Armony Bakery por Vía Israel">
+          <source src="assets/video/11-como-llegar.mp4" type="video/mp4">
+        </video>
+        <figcaption data-i18n="visit.videoCaption">Por Vía Israel hasta Sunset Strip Plaza, en 18 segundos.</figcaption>
+      </figure>
+
+      <div class="visita-extra">
+        <figure class="visita-experiencia reveal">
+          <img src="assets/images/visitanos/08-experiencia-armony-551.webp" srcset="assets/images/visitanos/08-experiencia-armony-480.webp 480w, assets/images/visitanos/08-experiencia-armony-551.webp 551w"
+               sizes="(max-width: 768px) 92vw, 30vw" width="551" height="826" loading="lazy"
+               alt="Clientas disfrutan bebidas de Armony en una mesa de la terraza">
+        </figure>
+        <p class="visita-seo" data-i18n="visit.seo">Pastelería artesanal, café y desayunos en Panamá, a pocos pasos de la F&amp;F Tower, conocida como el Tornillo.</p>
+        <div class="visita-mapa" data-mapa="https://maps.google.com/maps?cid=1431132198111987048&amp;hl=es&amp;z=17&amp;output=embed">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <p>Armony Bakery · Sunset Strip Plaza, planta baja, local 26</p>
+          <div class="visita-mapa-acciones">
+            <button type="button" class="btn btn-outline btn-sm" data-cargar-mapa>Ver mapa</button>
+            <a class="visita-link" href="https://www.google.com/maps?cid=1431132198111987048" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -707,6 +776,8 @@
       <ul role="list">
         <li><a href="#colecciones">Colecciones</a></li>
         <li><a href="catalogo.html">Catálogo completo</a></li>
+        <li><a href="#cafeteria">Cafetería</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
         <li><a href="#postres">Postres</a></li>
         <li><a href="#historia">Nuestra historia</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -717,7 +788,8 @@
       <ul role="list">
         <li><a href="https://wa.me/50760602689" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> +507 6060-2689</a></li>
         <li><a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> @armonybakery</a></li>
-        <li><i data-lucide="map-pin" aria-hidden="true"></i> Panamá</li>
+        <li class="footer-visita"><i data-lucide="map-pin" aria-hidden="true"></i><span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Armony%20Bakery%2C%20Sunset%20Strip%20Plaza%2C%20Panam%C3%A1&amp;destination_place_id=ChIJP8LgMviprI8RaMUW1yZn3BM" target="_blank" rel="noopener">Sunset Strip, Vía Israel. Planta baja, local 26.<br>Ciudad de Panamá, Panamá.</a></span></li>
+        <li class="footer-visita"><i data-lucide="clock" aria-hidden="true"></i><span>Lun a sáb: 7:00 a. m. – 8:00 p. m.<br>Domingo: 7:00 a. m. – 3:00 p. m.</span></li>
       </ul>
       <button class="btn btn-primary footer-cta" data-open-cotizador>Cotizar ahora</button>
     </div>
@@ -759,7 +831,7 @@
 
 <script src="js/setup.js"></script>
 <script src="js/analytics.js"></script>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=27" defer></script>
 <script src="js/cotizador.js" defer></script>
 
 <!-- Video "A tu medida": play al entrar en viewport, pausa al salir, respeta reduced-motion -->
