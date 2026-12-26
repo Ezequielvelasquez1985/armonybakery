@@ -1,7 +1,6 @@
 {
   "version": "1.0.0",
   "generado": "2026-08-07",
-  "nota": "Los registros marcados con 'placeholder: true' tienen datos temporales de desarrollo. SustitÃºyelos con la informaciÃ³n real antes del lanzamiento. Los precios estÃ¡n tomados directamente de la matriz del cotizador.",
   "colecciones": [
     {
       "id": "cumpleanos",
@@ -50,72 +49,6 @@
       "nombre": "Postres Artesanales",
       "descripcion": "Beso de Ãngel, cheesecake, tres leches y mÃ¡s delicias.",
       "imagen": "images/Postres 1.png"
-    }
-  ],
-  "postres": [
-    {
-      "id": "p001",
-      "codigo": "AB-P01",
-      "nombre": "Beso de Ãngel",
-      "descripcion": "Postre cremoso y ligero, elaborado artesanalmente con ingredientes de alta calidad.",
-      "imagen": "Postres 1.png",
-      "disponible": true,
-      "placeholder": true,
-      "nota": "Confirmar descripciÃ³n y precio con Armony antes del lanzamiento."
-    },
-    {
-      "id": "p002",
-      "codigo": "AB-P02",
-      "nombre": "Tres Leches",
-      "descripcion": "Bizcocho esponjoso empapado en tres tipos de leche con crema batida.",
-      "imagen": "Postres 2.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p003",
-      "codigo": "AB-P03",
-      "nombre": "Cheesecake",
-      "descripcion": "Base crocante y relleno suave de queso crema con cobertura de frutos rojos.",
-      "imagen": "Postres 3.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p004",
-      "codigo": "AB-P04",
-      "nombre": "Flan Napolitano",
-      "descripcion": "Flan artesanal con caramelo dorado, textura sedosa y sabor inconfundible.",
-      "imagen": "Postres 4.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p005",
-      "codigo": "AB-P05",
-      "nombre": "Postre de temporada",
-      "descripcion": "SelecciÃ³n artesanal que varÃ­a segÃºn la temporada y disponibilidad.",
-      "imagen": "Postres 5.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p006",
-      "codigo": "AB-P06",
-      "nombre": "Postre artesanal",
-      "descripcion": "Elaborado desde cero con ingredientes seleccionados.",
-      "imagen": "Postres 6.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p007",
-      "codigo": "AB-P07",
-      "nombre": "Postre artesanal",
-      "descripcion": "Una experiencia dulce hecha con amor y calidad.",
-      "imagen": "Postres 7.png",
-      "disponible": true,
-      "placeholder": true
     }
   ],
   "productos": [

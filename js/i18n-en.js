@@ -66,7 +66,7 @@
     'Nuestras colecciones': 'Our collections', 'Diseñadas para cada historia': 'Designed for every story',
     'Desde cumpleaños hasta eventos especiales, cada colección tiene su propia personalidad.': 'From birthdays to special events, every collection has its own personality.',
     'Cumpleaños': 'Birthday', 'Explorar': 'Explore', 'Infantiles': 'Kids', 'Florales': 'Floral', 'Para ellos': 'For him', 'Dos pisos': 'Two tiers',
-    'Rectangulares': 'Sheet cakes', 'Ver todo el catálogo': 'See the full catalog', 'Más de 40 diseños disponibles': 'More than 40 designs available', 'Privacidad': 'Privacy', '. Todos los derechos reservados. ·': '. All rights reserved. ·', '© 2024 Armony Bakery. Todos los derechos reservados. ·': '© 2024 Armony Bakery. All rights reserved. ·',
+    'Rectangulares': 'Sheet cakes', 'Ver todo el catálogo': 'See the full catalog', 'Más de 40 diseños disponibles': 'More than 40 designs available', 'Privacidad': 'Privacy', '. Todos los derechos reservados. ·': '. All rights reserved. ·', '© 2026 Armony Bakery. Todos los derechos reservados. ·': '© 2026 Armony Bakery. All rights reserved. ·',
     'Pastel Talavera Cítrico — Colección Cumpleaños': 'Citrus Talavera Cake — Birthday collection',
     'Colección Vintage': 'Vintage collection', 'Colección Infantiles': 'Kids collection', 'Colección Florales': 'Floral collection',
     'Colección Para ellos': 'For him collection', 'Colección Dos pisos': 'Two-tier collection', 'Colección Rectangulares': 'Sheet cake collection',

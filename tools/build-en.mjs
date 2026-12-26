@@ -50,9 +50,14 @@ for (const p of PAGINAS) {
     }
     if (t.startsWith('<a class="lang-switch'))
       return t.replace(/href="[^"]*"/, `href="${p.es}"`).replace(/hreflang="en" lang="en"/, 'hreflang="es" lang="es"')
-              .replace(/aria-label="[^"]*"/, 'aria-label="Ver esta página en español"').replace(/>EN<\/a>/, '>ES</a>');
+              .replace(/aria-label="[^"]*"/, 'aria-label="ES · Ver esta página en español"').replace(/>EN<\/a>/, '>ES</a>');
     if (t.includes('application/ld+json')) {
       const json = JSON.parse(t.replace(/^<script[^>]*>|<\/script>$/g, ''));
+      if (json['@type'] === 'BreadcrumbList') {
+        json.itemListElement[1].name = 'Cake catalog';
+        json.itemListElement[1].item = 'https://www.armonybakery.com/catalogo-en.html';
+        return `<script type="application/ld+json">${JSON.stringify(json)}</script>`;
+      }
       json.description = 'Artisan bakery and café in Panama City: birthday cakes, coffee, breakfast and desserts.';
       json.servesCuisine = ['Bakery', 'Café', 'Breakfast'];
       return `<script type="application/ld+json">${JSON.stringify(json)}</script>`;
