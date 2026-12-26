@@ -5,20 +5,12 @@
 
 'use strict';
 
-/* ── ANALYTICS STUB ─────────────────────────────────────────────
-   Reemplaza GA_MEASUREMENT_ID con tu ID real de GA4.
-   Mientras no esté configurado, los eventos se registran en consola.
+/* ── ANALÍTICA ──────────────────────────────────────────────────
+   La medición comercial (GA4 / Ads / Meta) vive en js/medicion.js.
+   Este objeto se conserva porque cotizador.js lo invoca; no envía nada
+   para no contar dos veces la misma acción.
    ─────────────────────────────────────────────────────────────── */
-const GA_ID = 'G-XXXXXXXXXX'; // TODO: reemplazar con ID real
-const analytics = {
-  event(name, params = {}) {
-    if (typeof gtag === 'function') {
-      gtag('event', name, params);
-    } else {
-      // console.debug('[Analytics]', name, params);
-    }
-  }
-};
+const analytics = { event() {} };
 
 /* ── INIT ───────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initFAQ();
   initAnimations();
   initIntersectionBadges();
+  initVisita();
+  initAncla();
 });
 
 /* ── LUCIDE ICONS ───────────────────────────────────────────────── */
@@ -273,3 +267,37 @@ function initIntersectionBadges() {
 
 /* ── EXPORTAR analytics globalmente ─────────────────────────────── */
 window.AB_analytics = analytics;
+
+/* ── VISÍTANOS: el video y el mapa solo se cargan si el visitante los pide ── */
+function initVisita() {
+  const video = document.querySelector('#como-llegar video');
+  document.querySelectorAll('[data-ver-video]').forEach(btn => {
+    btn.addEventListener('click', () => { if (video) video.play().catch(() => {}); });
+  });
+
+  const boton = document.querySelector('[data-cargar-mapa]');
+  if (!boton) return;
+  boton.addEventListener('click', () => {
+    const caja = boton.closest('.visita-mapa');
+    const frame = document.createElement('iframe');
+    frame.src = caja.dataset.mapa;
+    frame.title = 'Mapa de Armony Bakery en Sunset Strip Plaza';
+    frame.referrerPolicy = 'no-referrer-when-downgrade';
+    caja.prepend(frame);
+    caja.classList.add('cargado');
+    boton.remove();
+  });
+}
+
+/* ── LLEGADA CON ANCLA (p. ej. catalogo.html → index.html#visitanos) ──
+   Las animaciones recalculan la página al cargar y podían dejarla arriba. */
+function initAncla() {
+  const destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (!destino) return;
+  const ir = () => setTimeout(() => {
+    const barra = document.getElementById('navbar');
+    const top = destino.getBoundingClientRect().top + window.scrollY - (barra ? barra.offsetHeight + 16 : 0);
+    window.scrollTo({ top, behavior: 'instant' });
+  }, 350);
+  if (document.readyState === 'complete') ir(); else window.addEventListener('load', ir, { once: true });
+}

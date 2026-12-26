@@ -1,121 +1,54 @@
 {
   "version": "1.0.0",
   "generado": "2026-08-07",
-  "nota": "Los registros marcados con 'placeholder: true' tienen datos temporales de desarrollo. SustitÃºyelos con la informaciÃ³n real antes del lanzamiento. Los precios estÃ¡n tomados directamente de la matriz del cotizador.",
   "colecciones": [
     {
       "id": "cumpleanos",
       "nombre": "CumpleaÃ±os",
       "descripcion": "Pasteles personalizados para celebrar otro aÃ±o de vida.",
-      "imagen": "assets/images/catalogo/cake-020.png"
+      "imagen": "assets/images/catalogo/cake-020.webp"
     },
     {
       "id": "vintage",
       "nombre": "Vintage & ClÃ¡sicos",
       "descripcion": "DiseÃ±os atemporales con decoraciÃ³n delicada.",
-      "imagen": "assets/images/catalogo/cake-035.png"
+      "imagen": "assets/images/catalogo/cake-035.webp"
     },
     {
       "id": "infantiles",
       "nombre": "Infantiles",
       "descripcion": "Personajes y colores vibrantes para los mÃ¡s pequeÃ±os.",
-      "imagen": "assets/images/catalogo/cake-010.png"
+      "imagen": "assets/images/catalogo/cake-010.webp"
     },
     {
       "id": "florales",
       "nombre": "Elegantes & Florales",
       "descripcion": "Flores de azÃºcar y acabados que enamoran.",
-      "imagen": "assets/images/catalogo/cake-007.png"
+      "imagen": "assets/images/catalogo/cake-007.webp"
     },
     {
       "id": "hombres",
       "nombre": "DiseÃ±os para Ã©l",
       "descripcion": "TemÃ¡ticas deportivas, musicales, profesionales y personalizadas.",
-      "imagen": "assets/images/catalogo/cake-004.png"
+      "imagen": "assets/images/catalogo/cake-004.webp"
     },
     {
       "id": "dos-pisos",
       "nombre": "Dos Pisos",
       "descripcion": "Imponentes y perfectos para celebraciones grandes.",
-      "imagen": "assets/images/catalogo/cake-046.png"
+      "imagen": "assets/images/catalogo/cake-046.webp"
     },
     {
       "id": "rectangulares",
       "nombre": "Rectangulares",
       "descripcion": "Perfectos para grupos grandes con presentaciÃ³n impecable.",
-      "imagen": "assets/images/catalogo/cake-017.png"
+      "imagen": "assets/images/catalogo/cake-017.webp"
     },
     {
       "id": "postres",
       "nombre": "Postres Artesanales",
       "descripcion": "Beso de Ãngel, cheesecake, tres leches y mÃ¡s delicias.",
       "imagen": "images/Postres 1.png"
-    }
-  ],
-  "postres": [
-    {
-      "id": "p001",
-      "codigo": "AB-P01",
-      "nombre": "Beso de Ãngel",
-      "descripcion": "Postre cremoso y ligero, elaborado artesanalmente con ingredientes de alta calidad.",
-      "imagen": "Postres 1.png",
-      "disponible": true,
-      "placeholder": true,
-      "nota": "Confirmar descripciÃ³n y precio con Armony antes del lanzamiento."
-    },
-    {
-      "id": "p002",
-      "codigo": "AB-P02",
-      "nombre": "Tres Leches",
-      "descripcion": "Bizcocho esponjoso empapado en tres tipos de leche con crema batida.",
-      "imagen": "Postres 2.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p003",
-      "codigo": "AB-P03",
-      "nombre": "Cheesecake",
-      "descripcion": "Base crocante y relleno suave de queso crema con cobertura de frutos rojos.",
-      "imagen": "Postres 3.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p004",
-      "codigo": "AB-P04",
-      "nombre": "Flan Napolitano",
-      "descripcion": "Flan artesanal con caramelo dorado, textura sedosa y sabor inconfundible.",
-      "imagen": "Postres 4.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p005",
-      "codigo": "AB-P05",
-      "nombre": "Postre de temporada",
-      "descripcion": "SelecciÃ³n artesanal que varÃ­a segÃºn la temporada y disponibilidad.",
-      "imagen": "Postres 5.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p006",
-      "codigo": "AB-P06",
-      "nombre": "Postre artesanal",
-      "descripcion": "Elaborado desde cero con ingredientes seleccionados.",
-      "imagen": "Postres 6.png",
-      "disponible": true,
-      "placeholder": true
-    },
-    {
-      "id": "p007",
-      "codigo": "AB-P07",
-      "nombre": "Postre artesanal",
-      "descripcion": "Una experiencia dulce hecha con amor y calidad.",
-      "imagen": "Postres 7.png",
-      "disponible": true,
-      "placeholder": true
     }
   ],
   "productos": [
@@ -127,7 +60,7 @@
       "categoria": "cumpleanos",
       "coleccion": "cumpleanos",
       "descripcion": "Un pastel delicado con flores de azÃºcar elaboradas a mano, perfecto para celebraciones especiales.",
-      "imagen": "assets/images/catalogo/cake-001.png",
+      "imagen": "assets/images/catalogo/cake-001.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -193,7 +126,7 @@
       "categoria": "cumpleanos",
       "coleccion": "cumpleanos",
       "descripcion": "DiseÃ±o atemporal con acabado en crema y detalles delicados.",
-      "imagen": "assets/images/catalogo/cake-002.png",
+      "imagen": "assets/images/catalogo/cake-002.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -295,7 +228,7 @@
       "categoria": "cumpleanos",
       "coleccion": "cumpleanos",
       "descripcion": "Un pastel festivo y personalizado para tu dÃ­a especial.",
-      "imagen": "assets/images/catalogo/cake-003.png",
+      "imagen": "assets/images/catalogo/cake-003.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -334,7 +267,7 @@
       "categoria": "cumpleanos",
       "coleccion": "hombres",
       "descripcion": "Alegre y colorido, diseÃ±ado para hacer memorable el cumpleaÃ±os de los mÃ¡s pequeÃ±os.",
-      "imagen": "assets/images/catalogo/cake-004.png",
+      "imagen": "assets/images/catalogo/cake-004.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "hombres"
@@ -368,7 +301,7 @@
       "categoria": "cumpleanos",
       "coleccion": "infantiles",
       "descripcion": "Elaborado desde cero con bizcocho hÃºmedo y decoraciÃ³n artesanal.",
-      "imagen": "assets/images/catalogo/cake-005.png",
+      "imagen": "assets/images/catalogo/cake-005.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "infantiles"
@@ -407,7 +340,7 @@
       "categoria": "cumpleanos",
       "coleccion": "rectangulares",
       "descripcion": "DiseÃ±o moderno y personalizado para celebrar el cumpleaÃ±os de Ã©l.",
-      "imagen": "assets/images/catalogo/cake-006.png",
+      "imagen": "assets/images/catalogo/cake-006.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "rectangulares"
@@ -440,7 +373,7 @@
       "categoria": "cumpleanos",
       "coleccion": "florales",
       "descripcion": "Celebra con un pastel hecho especialmente para ti.",
-      "imagen": "assets/images/catalogo/cake-007.png",
+      "imagen": "assets/images/catalogo/cake-007.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -479,7 +412,7 @@
       "categoria": "cumpleanos",
       "coleccion": "infantiles",
       "descripcion": "Delicado y elegante, con flores blancas de azÃºcar y acabado impecable.",
-      "imagen": "assets/images/catalogo/cake-008.png",
+      "imagen": "assets/images/catalogo/cake-008.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "infantiles"
@@ -525,7 +458,7 @@
       "categoria": "cumpleanos",
       "coleccion": "cumpleanos",
       "descripcion": "Personalizado con tus colores y tema preferido.",
-      "imagen": "assets/images/catalogo/cake-009.png",
+      "imagen": "assets/images/catalogo/cake-009.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -564,7 +497,7 @@
       "categoria": "cumpleanos",
       "coleccion": "infantiles",
       "descripcion": "Con personaje o temÃ¡tica personalizada para tu celebraciÃ³n.",
-      "imagen": "assets/images/catalogo/cake-010.png",
+      "imagen": "assets/images/catalogo/cake-010.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "infantiles"
@@ -609,7 +542,7 @@
       "categoria": "cumpleanos",
       "coleccion": "cumpleanos",
       "descripcion": "DiseÃ±o refinado para ocasiones formales y celebraciones memorables.",
-      "imagen": "assets/images/catalogo/cake-011.png",
+      "imagen": "assets/images/catalogo/cake-011.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -648,7 +581,7 @@
       "categoria": "cumpleanos",
       "coleccion": "infantiles",
       "descripcion": "Hecho con amor para tu celebraciÃ³n especial.",
-      "imagen": "assets/images/catalogo/cake-012.png",
+      "imagen": "assets/images/catalogo/cake-012.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "infantiles"
@@ -687,7 +620,7 @@
       "categoria": "cumpleanos",
       "coleccion": "florales",
       "descripcion": "DiseÃ±o masculino con temÃ¡tica deportiva, musical o profesional.",
-      "imagen": "assets/images/catalogo/cake-013.png",
+      "imagen": "assets/images/catalogo/cake-013.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -750,7 +683,7 @@
       "categoria": "cumpleanos",
       "coleccion": "cumpleanos",
       "descripcion": "Un pastel Ãºnico para un momento Ãºnico.",
-      "imagen": "assets/images/catalogo/cake-014.png",
+      "imagen": "assets/images/catalogo/cake-014.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -813,7 +746,7 @@
       "categoria": "cumpleanos",
       "coleccion": "rectangulares",
       "descripcion": "Flores de azÃºcar y tonos rosados para una celebraciÃ³n llena de delicadeza.",
-      "imagen": "assets/images/catalogo/cake-015.png",
+      "imagen": "assets/images/catalogo/cake-015.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "rectangulares"
@@ -846,7 +779,7 @@
       "categoria": "cumpleanos",
       "coleccion": "cumpleanos",
       "descripcion": "Hecho con amor y dedicaciÃ³n para tu celebraciÃ³n.",
-      "imagen": "assets/images/catalogo/cake-016.png",
+      "imagen": "assets/images/catalogo/cake-016.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -909,7 +842,7 @@
       "categoria": "cumpleanos",
       "coleccion": "rectangulares",
       "descripcion": "Un diseÃ±o personalizado pensado para tu celebraciÃ³n.",
-      "imagen": "assets/images/catalogo/cake-017.png",
+      "imagen": "assets/images/catalogo/cake-017.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "rectangulares"
@@ -954,7 +887,7 @@
       "categoria": "cumpleanos",
       "coleccion": "vintage",
       "descripcion": "Colores vibrantes y diseÃ±o alegre para los cumpleaÃ±os mÃ¡s divertidos.",
-      "imagen": "assets/images/catalogo/cake-018.png",
+      "imagen": "assets/images/catalogo/cake-018.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "vintage"
@@ -1017,7 +950,7 @@
       "categoria": "cumpleanos",
       "coleccion": "florales",
       "descripcion": "Acabado en blanco puro con detalles dorados y flores de azÃºcar.",
-      "imagen": "assets/images/catalogo/cake-019.png",
+      "imagen": "assets/images/catalogo/cake-019.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -1063,7 +996,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "Pastel elaborado con tÃ©cnica artesanal y materiales de primera calidad.",
-      "imagen": "assets/images/catalogo/cake-020.png",
+      "imagen": "assets/images/catalogo/cake-020.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -1150,7 +1083,7 @@
       "categoria": "artesanal",
       "coleccion": "vintage",
       "descripcion": "Textura perfecta y sabor inconfundible en cada porciÃ³n.",
-      "imagen": "assets/images/catalogo/cake-021.png",
+      "imagen": "assets/images/catalogo/cake-021.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "vintage"
@@ -1189,7 +1122,7 @@
       "categoria": "artesanal",
       "coleccion": "infantiles",
       "descripcion": "Hecho a mano con los mejores ingredientes disponibles en PanamÃ¡.",
-      "imagen": "assets/images/catalogo/cake-022.png",
+      "imagen": "assets/images/catalogo/cake-022.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "infantiles"
@@ -1240,7 +1173,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "DecoraciÃ³n artesanal Ãºnica para cada ocasiÃ³n.",
-      "imagen": "assets/images/catalogo/cake-023.png",
+      "imagen": "assets/images/catalogo/cake-023.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -1279,7 +1212,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "DiseÃ±o versÃ¡til para cualquier tipo de celebraciÃ³n.",
-      "imagen": "assets/images/catalogo/cake-024.png",
+      "imagen": "assets/images/catalogo/cake-024.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -1312,7 +1245,7 @@
       "categoria": "artesanal",
       "coleccion": "rectangulares",
       "descripcion": "ClÃ¡sico y delicioso, ideal para cualquier celebraciÃ³n.",
-      "imagen": "assets/images/catalogo/cake-025.png",
+      "imagen": "assets/images/catalogo/cake-025.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "rectangulares"
@@ -1436,7 +1369,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "ArtesanÃ­a y sabor en cada porciÃ³n.",
-      "imagen": "assets/images/catalogo/cake-029.png",
+      "imagen": "assets/images/catalogo/cake-029.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -1487,7 +1420,7 @@
       "categoria": "artesanal",
       "coleccion": "dos-pisos",
       "descripcion": "Formato rectangular ideal para grupos grandes, prÃ¡ctico y elegante.",
-      "imagen": "assets/images/catalogo/cake-030.png",
+      "imagen": "assets/images/catalogo/cake-030.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "dos-pisos"
@@ -1538,7 +1471,7 @@
       "categoria": "artesanal",
       "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-031.png",
+      "imagen": "assets/images/catalogo/cake-031.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -1601,7 +1534,7 @@
       "categoria": "artesanal",
       "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-032.png",
+      "imagen": "assets/images/catalogo/cake-032.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "vintage"
@@ -1640,7 +1573,7 @@
       "categoria": "artesanal",
       "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-033.png",
+      "imagen": "assets/images/catalogo/cake-033.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -1679,7 +1612,7 @@
       "categoria": "artesanal",
       "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-034.png",
+      "imagen": "assets/images/catalogo/cake-034.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -1754,7 +1687,7 @@
       "categoria": "artesanal",
       "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-035.png",
+      "imagen": "assets/images/catalogo/cake-035.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "vintage"
@@ -1841,7 +1774,7 @@
       "categoria": "artesanal",
       "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-036.png",
+      "imagen": "assets/images/catalogo/cake-036.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "vintage"
@@ -1880,7 +1813,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-037.png",
+      "imagen": "assets/images/catalogo/cake-037.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -1925,7 +1858,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-038.png",
+      "imagen": "assets/images/catalogo/cake-038.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -2024,7 +1957,7 @@
       "categoria": "artesanal",
       "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-039.png",
+      "imagen": "assets/images/catalogo/cake-039.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -2057,7 +1990,7 @@
       "categoria": "artesanal",
       "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-040.png",
+      "imagen": "assets/images/catalogo/cake-040.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "vintage"
@@ -2096,7 +2029,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-041.png",
+      "imagen": "assets/images/catalogo/cake-041.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -2171,7 +2104,7 @@
       "categoria": "artesanal",
       "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-042.png",
+      "imagen": "assets/images/catalogo/cake-042.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -2252,7 +2185,7 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-043.png",
+      "imagen": "assets/images/catalogo/cake-043.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
@@ -2333,13 +2266,13 @@
       "categoria": "artesanal",
       "coleccion": "cumpleanos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-044.png",
+      "imagen": "assets/images/catalogo/cake-044.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "cumpleanos"
       ],
       "destacado": false,
-      "publicado": true,
+      "publicado": false,
       "forma": "redondo",
       "pisos": 1,
       "personalizable": true,
@@ -2408,7 +2341,7 @@
       "categoria": "artesanal",
       "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-045.png",
+      "imagen": "assets/images/catalogo/cake-045.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -2471,7 +2404,7 @@
       "categoria": "artesanal",
       "coleccion": "dos-pisos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-046.png",
+      "imagen": "assets/images/catalogo/cake-046.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "dos-pisos"
@@ -2522,7 +2455,7 @@
       "categoria": "artesanal",
       "coleccion": "vintage",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-047.png",
+      "imagen": "assets/images/catalogo/cake-047.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "vintage"
@@ -2561,7 +2494,7 @@
       "categoria": "artesanal",
       "coleccion": "florales",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-048.png",
+      "imagen": "assets/images/catalogo/cake-048.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "florales"
@@ -2636,7 +2569,7 @@
       "categoria": "artesanal",
       "coleccion": "dos-pisos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-049.png",
+      "imagen": "assets/images/catalogo/cake-049.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "dos-pisos"
@@ -2687,7 +2620,7 @@
       "categoria": "artesanal",
       "coleccion": "dos-pisos",
       "descripcion": "Pastel artesanal personalizable para tu celebración.",
-      "imagen": "assets/images/catalogo/cake-050.png",
+      "imagen": "assets/images/catalogo/cake-050.webp",
       "imagenesAdicionales": [],
       "etiquetas": [
         "dos-pisos"
