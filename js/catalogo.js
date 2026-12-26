@@ -17,7 +17,7 @@ const filters = {
   forma:     '',
   pisos:     '',
   busqueda:  '',
-  precioMax: 9999,
+  precioMax: Infinity,   // Infinity = sin límite de precio
   orden:     'default',
 };
 
@@ -78,13 +78,16 @@ function initFilters() {
   const resetBtn = document.getElementById('catalog-reset');
   if (resetBtn) resetBtn.addEventListener('click', resetFilters);
 
-  // Rango de precio
+  // Rango de precio: se calcula con los precios reales del catálogo
+  ajustarRangoPrecio();
+
   const priceRange = document.getElementById('filter-precio');
   const priceLabel = document.getElementById('filter-precio-label');
   if (priceRange) {
     priceRange.addEventListener('input', () => {
-      filters.precioMax = parseInt(priceRange.value, 10);
-      if (priceLabel) priceLabel.textContent = `Hasta $${filters.precioMax}`;
+      const valor = parseInt(priceRange.value, 10);
+      filters.precioMax = valor >= Number(priceRange.max) ? Infinity : valor;
+      if (priceLabel) priceLabel.textContent = `Hasta $${valor}`;
       applyFilters();
     });
   }
@@ -115,7 +118,7 @@ function resetFilters() {
   filters.forma     = '';
   filters.pisos     = '';
   filters.busqueda  = '';
-  filters.precioMax = 9999;
+  filters.precioMax = Infinity;
   filters.orden     = 'default';
 
   ['filter-coleccion','filter-forma','filter-pisos','filter-orden'].forEach(id => {
@@ -127,9 +130,32 @@ function resetFilters() {
   const priceRange = document.getElementById('filter-precio');
   if (priceRange) priceRange.value = priceRange.max;
   const priceLabel = document.getElementById('filter-precio-label');
-  if (priceLabel) priceLabel.textContent = `Hasta $${priceRange?.max || 9999}`;
+  if (priceLabel && priceRange) priceLabel.textContent = `Hasta $${priceRange.max}`;
 
   applyFilters();
+}
+
+function ajustarRangoPrecio() {
+  const range = document.getElementById('filter-precio');
+  if (!range) return;
+  const precios = CATALOG.productos
+    .filter(p => p.publicado !== false)
+    .map(getMinPrice)
+    .filter(p => p !== null);
+  if (!precios.length) return;
+
+  const paso = Number(range.step) || 5;
+  const min = Math.ceil(Math.min(...precios) / paso) * paso;
+  const max = Math.ceil(Math.max(...precios) / paso) * paso;
+  range.min = min;
+  range.max = max;
+  range.value = max;
+
+  const textos = { 'filter-precio-label': `Hasta $${max}`, 'filter-precio-min': `$${min}`, 'filter-precio-tope': `$${max}` };
+  Object.entries(textos).forEach(([id, texto]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = texto;
+  });
 }
 
 /* ── FILTRAR Y ORDENAR ───────────────────────────────────────────── */
@@ -152,7 +178,7 @@ function applyFilters() {
   }
 
   // Precio máximo (primer precio de variante)
-  if (filters.precioMax < 9999) {
+  if (Number.isFinite(filters.precioMax)) {
     productos = productos.filter(p => {
       const minPrice = getMinPrice(p);
       return minPrice === null || minPrice <= filters.precioMax;
@@ -451,9 +477,13 @@ function sendProductWhatsApp(producto, variant) {
 }
 
 /* ── HELPERS ─────────────────────────────────────────────────────── */
+// Valores internos sin tilde ni ñ que se muestran al público
+const ETIQUETAS = { cumpleanos: 'Cumpleaños' };
+
 function formatLabel(str) {
   if (str === null || str === undefined || str === '') return '';
   const s = String(str);
+  if (ETIQUETAS[s]) return ETIQUETAS[s];
   return s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
