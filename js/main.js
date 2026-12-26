@@ -5,20 +5,12 @@
 
 'use strict';
 
-/* ── ANALYTICS STUB ─────────────────────────────────────────────
-   Reemplaza GA_MEASUREMENT_ID con tu ID real de GA4.
-   Mientras no esté configurado, los eventos se registran en consola.
+/* ── ANALÍTICA ──────────────────────────────────────────────────
+   La medición comercial (GA4 / Ads / Meta) vive en js/medicion.js.
+   Este objeto se conserva porque cotizador.js lo invoca; no envía nada
+   para no contar dos veces la misma acción.
    ─────────────────────────────────────────────────────────────── */
-const GA_ID = 'G-XXXXXXXXXX'; // TODO: reemplazar con ID real
-const analytics = {
-  event(name, params = {}) {
-    if (typeof gtag === 'function') {
-      gtag('event', name, params);
-    } else {
-      // console.debug('[Analytics]', name, params);
-    }
-  }
-};
+const analytics = { event() {} };
 
 /* ── INIT ───────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {

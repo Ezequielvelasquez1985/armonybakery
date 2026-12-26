@@ -3823,3 +3823,15 @@ footer.footer {
   .visita-acciones .btn { flex: 1 1 100%; justify-content: center; }
   .visita-acciones .visita-link { margin: 0 auto; }
 }
+
+/* ── Selector de idioma ES / EN ─────────────────────────────── */
+.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; font-size: .78rem; font-weight: 600; letter-spacing: .12em; color: var(--forest); text-decoration: none; }
+.lang-switch:hover { color: var(--coral); }
+#navbar.nav-hero .lang-switch { color: #fff; text-shadow: 0 1px 10px rgba(45,31,27,.45); }
+.navbar-actions .lang-switch { margin-right: .35rem; }
+.lang-switch--movil { display: none; }
+@media (max-width: 768px) {
+  .lang-switch--movil { display: inline-flex; margin-left: auto; margin-right: .25rem; }
+}
+#menu-enlace { margin-top: 1.5rem; }
+@media (max-width: 400px) { html[lang="en"] .btn { white-space: normal; text-align: center; } }

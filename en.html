@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armony Bakery — Bakery & café in Panama City</title>
+  <meta name="description" content="Artisan bakery and café in Panama City: custom birthday cakes, coffee, breakfast and desserts. Sunset Strip, Vía Israel.">
+  <link rel="canonical" href="https://www.armonybakery.com/en.html">
+  <link rel="alternate" hreflang="es-PA" href="https://www.armonybakery.com/">
+  <link rel="alternate" hreflang="en" href="https://www.armonybakery.com/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.armonybakery.com/">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="assets/images/armony-bakery-logo.svg" type="image/svg+xml">
+  <link rel="icon" href="images/Armony Logo.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.armonybakery.com/en.html">
+  <meta property="og:title" content="Armony Bakery — Bakery & café in Panama City">
+  <meta property="og:description" content="Artisan bakery and café in Panama City: custom birthday cakes, coffee, breakfast and desserts. Sunset Strip, Vía Israel.">
+  <meta property="og:image" content="https://www.armonybakery.com/assets/images/og/armony-bakery-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Armony Bakery — Bakery & café in Panama City">
+  <meta name="twitter:description" content="Artisan bakery and café in Panama City: custom birthday cakes, coffee, breakfast and desserts. Sunset Strip, Vía Israel.">
+  <meta name="twitter:image" content="https://www.armonybakery.com/assets/images/og/armony-bakery-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["Bakery","CafeOrCoffeeShop"],"@id":"https://www.armonybakery.com/#negocio","name":"Armony Bakery","description":"Artisan bakery and café in Panama City: birthday cakes, coffee, breakfast and desserts.","url":"https://www.armonybakery.com/","telephone":"+50760602689","image":"https://www.armonybakery.com/assets/images/og/armony-bakery-og.jpg","logo":"https://www.armonybakery.com/assets/images/armony-bakery-logo.svg","priceRange":"$","servesCuisine":["Bakery","Café","Breakfast"],"menu":"https://armony-bakery-menu.ezekiel85-ev.chatgpt.site/#inicio","hasMap":"https://www.google.com/maps?cid=1431132198111987048","address":{"@type":"PostalAddress","streetAddress":"Sunset Strip Plaza, planta baja, local 26, Vía Israel","addressLocality":"Ciudad de Panamá","addressCountry":"PA"},"geo":{"@type":"GeoCoordinates","latitude":8.9796077,"longitude":-79.5157854},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"15:00"}],"sameAs":["https://www.instagram.com/armonybakery","https://www.facebook.com/armonybakery"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap"></noscript>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=28">
+  <!-- Preload del video hero con prioridad alta — reduce latencia de inicio en móvil -->
+  <link rel="preload" as="video" href="assets/videos/video-hero-web-opt.mp4" type="video/mp4">
+</head>
+<body>
+
+<div id="progress-bar" class="progress-bar" aria-hidden="true"></div>
+
+<nav id="navbar" class="navbar nav-hero" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <a href="#hero" class="navbar-logo" aria-label="Armony Bakery — Home">
+      <img src="assets/images/armony-bakery-logo.svg?v=3" alt="Armony Bakery" class="navbar-logo-img logo-claro">
+      <img src="assets/images/armony-bakery-logo-oscuro.svg" alt="" aria-hidden="true" class="navbar-logo-img logo-oscuro">
+    </a>
+    <!-- Navegación Fase 4A. Las secciones existentes (Colecciones, Lo más pedido, Postres, FAQ) se conservan
+         como submenú. Destinos con data-destino="pendiente": página aún no construida, sin URL inventada. -->
+    <ul class="navbar-links" role="list">
+      <li class="has-sub">
+        <a href="#colecciones" class="navbar-link">Cakes</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="#colecciones">Collections</a></li>
+          <li><a href="#catalogo">Best sellers</a></li>
+          <li><a href="#personalizado">Made to order</a></li>
+          <li><a href="catalogo-en.html">Full catalog</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="#cafeteria" class="navbar-link">Café</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="#cafeteria">Our café</a></li>
+          <li><a href="#postres">Desserts</a></li>
+        </ul>
+      </li>
+      <li><a href="https://armony-bakery-menu.ezekiel85-ev.chatgpt.site/#inicio" target="_blank" rel="noopener" data-track="menu" class="navbar-link">Menu</a></li>
+      <li class="has-sub">
+        <a href="#historia" class="navbar-link">About us</a>
+        <ul class="navbar-sub" role="list">
+          <li><a href="#historia">Our story</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </li>
+      <li><a href="#visitanos" class="navbar-link">Visit us</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a class="lang-switch" href="en.html" hreflang="es" lang="es" data-track="idioma" aria-label="Ver esta página en español">ES</a>
+      <button class="btn btn-primary btn-sm" data-open-cotizador aria-label="Open quote builder">Get a cake quote</button>
+    </div>
+    <a class="lang-switch lang-switch--movil" href="en.html" hreflang="es" lang="es" data-track="idioma" aria-label="Ver esta página en español">ES</a>
+    <button id="nav-hamburger" class="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu" class="mobile-menu" aria-label="Mobile menu">
+  <ul role="list">
+    <li>
+      <a href="#colecciones">Cakes</a>
+      <div class="mobile-sub"><a href="#colecciones">Collections</a><a href="#catalogo">Best sellers</a><a href="#personalizado">Made to order</a><a href="catalogo-en.html">Catalog</a></div>
+    </li>
+    <li>
+      <a href="#cafeteria">Café</a>
+      <div class="mobile-sub"><a href="#cafeteria">Our café</a><a href="#postres">Desserts</a></div>
+    </li>
+    <li><a href="https://armony-bakery-menu.ezekiel85-ev.chatgpt.site/#inicio" target="_blank" rel="noopener" data-track="menu">Menu</a></li>
+    <li>
+      <a href="#historia">About us</a>
+      <div class="mobile-sub"><a href="#historia">Our story</a><a href="#faq">Frequently asked questions</a></div>
+    </li>
+    <li><a href="#visitanos">Visit us</a></li>
+  </ul>
+  <button class="btn btn-primary" data-open-cotizador>Quote my cake</button>
+  <div class="mobile-menu-social">
+    <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="https://wa.me/50760602689?text=Hi%20Armony%20Bakery!%20I%20saw%20your%20website." target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+  </div>
+</div>
+
+<section id="hero" aria-label="Armony Bakery home">
+
+  <!-- ══ MEDIA DE FONDO ══════════════════════════════════════════ -->
+  <div class="hero-media" aria-hidden="true">
+    <!--
+      Video: assets/videos/video-hero-web-opt.mp4  (1.1 MB, H.264 720×1280, faststart)
+      Original preservado: assets/video/hero-armony.mp4  (2.7 MB, 1080×1920)
+      Poster: assets/video/hero-poster.webp
+      Punto focal: --hero-video-position-desktop / --hero-video-position-mobile
+    -->
+    <video class="hero-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           webkit-playsinline
+           preload="auto"
+           poster="assets/video/hero-poster.webp"
+           aria-hidden="true">
+      <source src="assets/videos/video-hero-web-opt.mp4" type="video/mp4">
+    </video>
+    <script>
+      /* Hero video — autoplay en móvil.
+         Los browsers móviles ignoran preload="auto" para <video>.
+         fetch() no está sujeto a esa restricción: descarga el video en memoria
+         y lo asigna como blob URL para garantizar reproducción inmediata. */
+      (function () {
+        'use strict';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var v = document.querySelector('.hero-video');
+        if (!v) return;
+        v.muted = true;
+
+        var srcEl  = v.querySelector('source');
+        var rawSrc = srcEl ? (srcEl.getAttribute('src') || '') : (v.getAttribute('src') || '');
+        var srcUrl = rawSrc ? new URL(rawSrc, document.baseURI).href : null;
+        if (!srcUrl) return;
+
+        fetch(srcUrl)
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            var blobUrl = URL.createObjectURL(blob);
+            while (v.firstChild) v.removeChild(v.firstChild);
+            v.removeAttribute('src');
+            v.src = blobUrl;
+            v.load();
+            v.addEventListener('canplay', function () {
+              v.play().catch(function () {});
+            }, { once: true });
+            /* Fade-in al primer frame reproducido */
+            v.addEventListener('playing', function () {
+              v.classList.add('hero-video--playing');
+            }, { once: true });
+          })
+          .catch(function () {
+            /* Si fetch falla, mostrar el poster sin fade */
+            v.classList.add('hero-video--playing');
+            v.play().catch(function () {});
+          });
+      }());
+    </script>
+  </div>
+
+  <!-- ══ OVERLAY DE LEGIBILIDAD ══════════════════════════════════ -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- ══ CONTENIDO ═══════════════════════════════════════════════ -->
+  <div class="hero-copy">
+    <div class="hero-copy-inner">
+
+        <p class="hero-label">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          Artisan bakery · Café · Panama
+        </p>
+
+        <h1 class="hero-title">
+          The best moments<br>
+          deserve something<br>
+          <em class="hero-title-em">delicious.</em>
+        </h1>
+
+        <p class="hero-body">
+          From the cake of your dreams to your favorite coffee. We create special moments to celebrate and enjoy every day.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-open-cotizador>
+            <i data-lucide="calculator" aria-hidden="true"></i>
+            Quote my cake
+          </button>
+          <a href="#cafeteria" class="btn btn-outline-hero btn-lg">
+            Discover our café
+          </a>
+        </div>
+
+        <p class="hero-craft">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          Sunset Strip · Vía Israel · Panama City
+        </p>
+
+    </div>
+  </div>
+
+  <!-- ══ INDICADOR DE SCROLL ══════════════════════════════════════ -->
+  <a href="#experiencias" class="hero-scroll-hint" aria-label="Discover Armony">
+    <i data-lucide="chevron-down" aria-hidden="true"></i>
+  </a>
+
+</section>
+
+<!-- ═══ DOS EXPERIENCIAS (Fase 4A) ═══════════════════════════════════
+     Celebra (pastelería) y Disfruta (cafetería) con el mismo peso.
+     Foto de pastelería: fotografía real existente (cake-001, ya publicada).
+     Foto de cafetería: 01-disfruta-armony (real). -->
+<section id="experiencias" class="experiencias" aria-label="Celebrate or enjoy with Armony">
+  <div class="experiencias-grid">
+
+    <article id="celebra-armony" class="experiencia reveal">
+      <a href="#colecciones" class="experiencia-foto" tabindex="-1" aria-hidden="true">
+        <img src="assets/images/catalogo/cake-001.webp"
+             srcset="assets/images/catalogo/cake-001-480.webp 480w, assets/images/catalogo/cake-001-800.webp 800w"
+             sizes="(max-width: 768px) 92vw, 46vw"
+             alt="" loading="lazy" width="800" height="1000" style="object-position: center 18%;">
+      </a>
+      <div class="experiencia-texto">
+        <span class="section-eyebrow">Celebrate with Armony</span>
+        <h2 class="experiencia-titulo">Custom cakes for unforgettable <em>moments.</em></h2>
+        <a href="#colecciones" class="experiencia-cta">Explore cakes <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+
+    <article id="disfruta-armony" class="experiencia reveal">
+      <a href="#cafeteria" class="experiencia-foto experiencia-foto--ambiente" tabindex="-1" aria-hidden="true">
+        <!-- 01-disfruta-armony (vista previa 551x826; sustituir por el original en alta). Autorización de imagen: PENDIENTE. -->
+        <img src="assets/images/cafeteria/01-disfruta-armony-v2-480.webp"
+             srcset="assets/images/cafeteria/01-disfruta-armony-v2-480.webp 480w, assets/images/cafeteria/01-disfruta-armony-v2-551.webp 551w"
+             sizes="(max-width: 768px) 92vw, 38vw"
+             alt="" loading="lazy" width="551" height="826">
+      </a>
+      <div class="experiencia-texto">
+        <span class="section-eyebrow">Enjoy Armony</span>
+        <h2 class="experiencia-titulo">Coffee, breakfast and desserts to enjoy <em>every day.</em></h2>
+        <a href="#cafeteria" class="experiencia-cta">Meet our café <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ═══ CAFETERÍA (Fase 4B) ═══ Fotografías reales de Armony. Autorización de personas: ver informe. -->
+<section id="cafeteria" class="cafeteria" aria-labelledby="cafeteria-titulo">
+  <div class="cafe-wrap">
+    <header class="cafe-intro reveal">
+      <h2 id="cafeteria-titulo" class="section-title cafe-titulo">Little moments deserve to be <em>celebrated too.</em></h2>
+      <p class="cafe-desc">At Armony you will find much more than cakes: great coffee, delicious breakfasts, artisan desserts and a place to enjoy, share and take a break.</p>
+    </header>
+    <div class="cafe-grid">
+      <article class="cafe-item cafe-item--pausa reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/02-tu-pausa-favorita-800.webp"
+             srcset="assets/images/cafeteria/02-tu-pausa-favorita-480.webp 480w, assets/images/cafeteria/02-tu-pausa-favorita-800.webp 800w, assets/images/cafeteria/02-tu-pausa-favorita-1200.webp 1200w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="Latte art and a breakfast bagel on the Armony terrace" loading="lazy" width="800" height="1200">
+        </div>
+        <h3 class="cafe-item-titulo">Your favorite break</h3>
+        <p class="cafe-item-texto">From your first coffee of the morning to a refreshing afternoon drink. There is always a good reason to visit.</p>
+      </article>
+      <article class="cafe-item cafe-item--mananas reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/03-mananas-con-armony-800.webp"
+             srcset="assets/images/cafeteria/03-mananas-con-armony-480.webp 480w, assets/images/cafeteria/03-mananas-con-armony-800.webp 800w, assets/images/cafeteria/03-mananas-con-armony-1028.webp 1028w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="French toast with berries and bacon" loading="lazy" width="800" height="1191">
+        </div>
+        <h3 class="cafe-item-titulo">Mornings at Armony</h3>
+        <p class="cafe-item-texto">Start the day with something delicious and discover our special weekend breakfasts.</p>
+      </article>
+      <article class="cafe-item cafe-item--antojo reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/04-antojo-irresistible-551.webp"
+             srcset="assets/images/cafeteria/04-antojo-irresistible-480.webp 480w, assets/images/cafeteria/04-antojo-irresistible-551.webp 551w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="Four hands sharing Armony artisan desserts" loading="lazy" width="551" height="826">
+        </div>
+        <h3 class="cafe-item-titulo">An irresistible treat</h3>
+        <p class="cafe-item-texto">Artisan desserts, flavors to fall for and small indulgences that make any day special.</p>
+      </article>
+      <article class="cafe-item cafe-item--lugar reveal">
+        <div class="cafe-foto">
+        <img src="assets/images/cafeteria/05-nuestro-espacio-v2-800.webp"
+             srcset="assets/images/cafeteria/05-nuestro-espacio-v2-480.webp 480w, assets/images/cafeteria/05-nuestro-espacio-v2-800.webp 800w, assets/images/cafeteria/05-nuestro-espacio-v2-1024.webp 1024w"
+             sizes="(max-width: 768px) 92vw, 42vw"
+             alt="Armony Bakery terrace with tables among plants" loading="lazy" width="800" height="1199">
+        </div>
+        <h3 class="cafe-item-titulo">Your new favorite spot</h3>
+        <p class="cafe-item-texto">Meet friends, enjoy a moment to yourself or simply treat yourself.</p>
+      </article>
+    </div>
+  </div>
+
+  <div id="menu" class="menu-teaser">
+    <div class="menu-teaser-inner">
+      <div class="menu-teaser-foto reveal">
+        <img src="assets/images/cafeteria/06-descubre-el-menu-800.webp"
+             srcset="assets/images/cafeteria/06-descubre-el-menu-480.webp 480w, assets/images/cafeteria/06-descubre-el-menu-800.webp 800w, assets/images/cafeteria/06-descubre-el-menu-1200.webp 1200w"
+             sizes="(max-width: 768px) 92vw, 34vw"
+             alt="Table with bagels, a savory croissant and cold drinks seen from above" loading="lazy" width="800" height="1200">
+      </div>
+      <div class="menu-teaser-texto reveal">
+        <h2 class="section-title">What are you craving <em>today?</em></h2>
+        <p class="cafe-desc">Discover all the flavors we have for you.</p>
+        <!-- Menú digital bilingüe (proyecto independiente) -->
+        <div id="menu-enlace"><a href="https://armony-bakery-menu.ezekiel85-ev.chatgpt.site/#inicio" target="_blank" rel="noopener" data-track="menu" class="btn btn-primary btn-lg">View the menu <i data-lucide="arrow-right" aria-hidden="true"></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VISÍTANOS (Fase 4C) ══════════════════════════════════════
+     data-i18n: claves para la futura versión en inglés (aún no implementada).
+     Fotos: vistas previas 551x826 (sustituir por originales en alta). Autorización de imagen: PENDIENTE. -->
+<section id="visitanos" class="visita" aria-labelledby="visita-titulo">
+  <div class="visita-wrap">
+    <div class="visita-principal">
+      <figure class="visita-foto reveal">
+        <img src="assets/images/visitanos/07-visitanos-551.webp" srcset="assets/images/visitanos/07-visitanos-480.webp 480w, assets/images/visitanos/07-visitanos-551.webp 551w"
+             sizes="(max-width: 768px) 92vw, 34vw" width="551" height="826" loading="lazy"
+             alt="Two friends taking a photo with the F&amp;F Tower behind them">
+      </figure>
+      <div class="visita-info reveal">
+        <p class="visita-eyebrow" data-i18n="visit.eyebrow">Café in Panama City</p>
+        <h2 id="visita-titulo" class="section-title" data-i18n="visit.title">Your next delicious stop in <em>Panama.</em></h2>
+        <p class="cafe-desc" data-i18n="visit.description">In the heart of the city, close to the iconic F&amp;F Tower (“El Tornillo”), great coffee, artisan baking and little moments come together.</p>
+
+        <dl class="visita-datos">
+          <div>
+            <dt data-i18n="visit.location">Location</dt>
+            <dd><address>Sunset Strip, Vía Israel.<br>Ground floor, unit 26.<br>Panama City, Panama.</address></dd>
+          </div>
+          <div>
+            <dt data-i18n="visit.hours">Opening hours</dt>
+            <dd><span class="visita-dia" data-i18n="visit.weekdays">Monday to Saturday</span>7:00 a.m. – 8:00 p.m.</dd>
+            <dd><span class="visita-dia" data-i18n="visit.sunday">Sunday</span>7:00 a.m. – 3:00 p.m.</dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Quiero%20visitarlos." target="_blank" rel="noopener">+507 6060-2689</a></dd>
+          </div>
+        </dl>
+
+        <div class="visita-acciones">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Armony%20Bakery%2C%20Sunset%20Strip%20Plaza%2C%20Panam%C3%A1&amp;destination_place_id=ChIJP8LgMviprI8RaMUW1yZn3BM" target="_blank" rel="noopener" data-i18n="visit.directions">Get directions</a>
+          <a class="btn btn-outline" href="#como-llegar" data-ver-video data-i18n="visit.watch">Watch how to get here</a>
+          <a class="visita-link" href="https://wa.me/50760602689?text=Hola%20Armony!%20Quiero%20visitarlos." target="_blank" rel="noopener" data-i18n="visit.write">Message us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="visita-llegada">
+      <figure id="como-llegar" class="visita-video reveal">
+        <video controls playsinline preload="none" width="720" height="1280"
+               poster="assets/images/visitanos/11-como-llegar-poster-720.webp" aria-label="Video: how to get to Armony Bakery along Vía Israel">
+          <source src="assets/video/11-como-llegar.mp4" type="video/mp4">
+        </video>
+        <figcaption data-i18n="visit.videoCaption">Along Vía Israel to Sunset Strip Plaza, in 18 seconds.</figcaption>
+      </figure>
+
+      <div class="visita-extra">
+        <figure class="visita-experiencia reveal">
+          <img src="assets/images/visitanos/08-experiencia-armony-551.webp" srcset="assets/images/visitanos/08-experiencia-armony-480.webp 480w, assets/images/visitanos/08-experiencia-armony-551.webp 551w"
+               sizes="(max-width: 768px) 92vw, 30vw" width="551" height="826" loading="lazy"
+               alt="Guests enjoying Armony drinks at a terrace table">
+        </figure>
+        <p class="visita-seo" data-i18n="visit.seo">Artisan bakery, coffee and breakfast in Panama, steps from the F&amp;F Tower, known as El Tornillo.</p>
+        <div class="visita-mapa" data-mapa="https://maps.google.com/maps?cid=1431132198111987048&amp;hl=es&amp;z=17&amp;output=embed">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <p>Armony Bakery · Sunset Strip Plaza, ground floor, unit 26</p>
+          <div class="visita-mapa-acciones">
+            <button type="button" class="btn btn-outline btn-sm" data-cargar-mapa>Show map</button>
+            <a class="visita-link" href="https://www.google.com/maps?cid=1431132198111987048" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colecciones" class="colecciones section">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-eyebrow">Our collections</span>
+      <h2 class="section-title">Designed for every story</h2>
+      <p class="section-subtitle">From birthdays to special events, every collection has its own personality.</p>
+    </header>
+    <div class="colecciones-grid">
+      <a href="catalogo-en.html?coleccion=cumpleanos" class="coleccion-card reveal-scale">
+        <div class="coleccion-card__img-wrap"><img src="assets/images/catalogo/cake-001.webp" srcset="assets/images/catalogo/cake-001-480.webp 480w, assets/images/catalogo/cake-001-800.webp 800w, assets/images/catalogo/cake-001.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Citrus Talavera Cake — Birthday collection" loading="lazy" width="380" height="460" style="object-position: center 15%;"></div>
+        <div class="coleccion-card__overlay"><h3 class="coleccion-card__name">Birthday</h3><span class="coleccion-card__desde">From $28</span><span class="coleccion-card__link">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span></div>
+      </a>
+      <a href="catalogo-en.html?coleccion=vintage" class="coleccion-card reveal-scale">
+        <div class="coleccion-card__img-wrap"><img src="assets/images/catalogo/cake-035.webp" srcset="assets/images/catalogo/cake-035-480.webp 480w, assets/images/catalogo/cake-035-800.webp 800w, assets/images/catalogo/cake-035.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Vintage collection" loading="lazy" width="380" height="460"></div>
+        <div class="coleccion-card__overlay"><h3 class="coleccion-card__name">Vintage</h3><span class="coleccion-card__desde">From $32</span><span class="coleccion-card__link">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span></div>
+      </a>
+      <a href="catalogo-en.html?coleccion=infantiles" class="coleccion-card reveal-scale">
+        <div class="coleccion-card__img-wrap"><img src="assets/images/catalogo/cake-010.webp" srcset="assets/images/catalogo/cake-010-480.webp 480w, assets/images/catalogo/cake-010-800.webp 800w, assets/images/catalogo/cake-010.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Kids collection" loading="lazy" width="380" height="460"></div>
+        <div class="coleccion-card__overlay"><h3 class="coleccion-card__name">Kids</h3><span class="coleccion-card__desde">From $30</span><span class="coleccion-card__link">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span></div>
+      </a>
+      <a href="catalogo-en.html?coleccion=florales" class="coleccion-card reveal-scale">
+        <div class="coleccion-card__img-wrap"><img src="assets/images/catalogo/cake-007.webp" srcset="assets/images/catalogo/cake-007-480.webp 480w, assets/images/catalogo/cake-007-800.webp 800w, assets/images/catalogo/cake-007.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Floral collection" loading="lazy" width="380" height="460"></div>
+        <div class="coleccion-card__overlay"><h3 class="coleccion-card__name">Floral</h3><span class="coleccion-card__desde">From $30</span><span class="coleccion-card__link">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span></div>
+      </a>
+      <a href="catalogo-en.html?coleccion=hombres" class="coleccion-card reveal-scale">
+        <div class="coleccion-card__img-wrap"><img src="assets/images/catalogo/cake-004.webp" srcset="assets/images/catalogo/cake-004-480.webp 480w, assets/images/catalogo/cake-004-800.webp 800w, assets/images/catalogo/cake-004.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="For him collection" loading="lazy" width="380" height="460"></div>
+        <div class="coleccion-card__overlay"><h3 class="coleccion-card__name">For him</h3><span class="coleccion-card__desde">From $65</span><span class="coleccion-card__link">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span></div>
+      </a>
+      <a href="catalogo-en.html?coleccion=dos-pisos" class="coleccion-card reveal-scale">
+        <div class="coleccion-card__img-wrap"><img src="assets/images/catalogo/cake-046.webp" srcset="assets/images/catalogo/cake-046-480.webp 480w, assets/images/catalogo/cake-046-800.webp 800w, assets/images/catalogo/cake-046.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Two-tier collection" loading="lazy" width="380" height="460"></div>
+        <div class="coleccion-card__overlay"><h3 class="coleccion-card__name">Two tiers</h3><span class="coleccion-card__desde">From $70</span><span class="coleccion-card__link">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span></div>
+      </a>
+      <a href="catalogo-en.html?coleccion=rectangulares" class="coleccion-card reveal-scale">
+        <div class="coleccion-card__img-wrap"><img src="assets/images/catalogo/cake-017.webp" srcset="assets/images/catalogo/cake-017-480.webp 480w, assets/images/catalogo/cake-017-800.webp 800w, assets/images/catalogo/cake-017.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Sheet cake collection" loading="lazy" width="380" height="460"></div>
+        <div class="coleccion-card__overlay"><h3 class="coleccion-card__name">Sheet cakes</h3><span class="coleccion-card__desde">From $50</span><span class="coleccion-card__link">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span></div>
+      </a>
+      <a href="catalogo-en.html" class="coleccion-card coleccion-card--cta reveal-scale">
+        <div class="coleccion-card__cta-inner">
+          <i data-lucide="grid" aria-hidden="true"></i>
+          <h3>See the full catalog</h3>
+          <p>50+ designs available</p>
+          <span class="btn btn-outline">Explore <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo" class="section bg-ivory">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-eyebrow">Featured cakes</span>
+      <h2 class="section-title">Best sellers</h2>
+      <p class="section-subtitle">A selection of our most loved designs, ready to inspire yours.</p>
+    </header>
+    <div class="productos-grid">
+      <article class="producto-card">
+        <div class="producto-card__img-wrap"><img src="assets/images/catalogo/cake-004.webp" srcset="assets/images/catalogo/cake-004-480.webp 480w, assets/images/catalogo/cake-004-800.webp 800w, assets/images/catalogo/cake-004.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Emerald Blackberry Cake" loading="lazy" width="400" height="400"><span class="producto-card__tag">For him</span></div>
+        <div class="producto-card__body"><h3 class="producto-card__name">Emerald Blackberry Cake</h3><div class="producto-card__footer"><span class="producto-card__price">From $65</span><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20interesa%20el%20Pastel%20Esmeralda%20con%20Moras." class="btn btn-sm btn-primary" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Get a quote</a></div></div>
+      </article>
+      <article class="producto-card">
+        <div class="producto-card__img-wrap"><img src="assets/images/catalogo/cake-035.webp" srcset="assets/images/catalogo/cake-035-480.webp 480w, assets/images/catalogo/cake-035-800.webp 800w, assets/images/catalogo/cake-035.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Vintage Raspberry Cake" loading="lazy" width="400" height="400"><span class="producto-card__tag">Vintage</span></div>
+        <div class="producto-card__body"><h3 class="producto-card__name">Vintage Raspberry Cake</h3><div class="producto-card__footer"><span class="producto-card__price">From $32</span><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20interesa%20el%20Pastel%20Frambuesas%20Velas%20Doradas." class="btn btn-sm btn-primary" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Get a quote</a></div></div>
+      </article>
+      <article class="producto-card">
+        <div class="producto-card__img-wrap"><img src="assets/images/catalogo/cake-034.webp" srcset="assets/images/catalogo/cake-034-480.webp 480w, assets/images/catalogo/cake-034-800.webp 800w, assets/images/catalogo/cake-034.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Crimson Petals Birthday Cake" loading="lazy" width="400" height="400"><span class="producto-card__tag">Floral</span></div>
+        <div class="producto-card__body"><h3 class="producto-card__name">Crimson Petals Birthday Cake</h3><div class="producto-card__footer"><span class="producto-card__price">From $32</span><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20interesa%20el%20Pastel%20P%C3%A9talos%20Carmes%C3%AD." class="btn btn-sm btn-primary" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Get a quote</a></div></div>
+      </article>
+      <article class="producto-card">
+        <div class="producto-card__img-wrap"><img src="assets/images/catalogo/cake-040.webp" srcset="assets/images/catalogo/cake-040-480.webp 480w, assets/images/catalogo/cake-040-800.webp 800w, assets/images/catalogo/cake-040.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Royal Black Crown Cake" loading="lazy" width="400" height="400"><span class="producto-card__tag">Vintage</span></div>
+        <div class="producto-card__body"><h3 class="producto-card__name">Royal Black Crown Cake</h3><div class="producto-card__footer"><span class="producto-card__price">From $55</span><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20interesa%20el%20Pastel%20Corona%20Negra%20Realeza." class="btn btn-sm btn-primary" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Get a quote</a></div></div>
+      </article>
+      <article class="producto-card">
+        <div class="producto-card__img-wrap"><img src="assets/images/catalogo/cake-007.webp" srcset="assets/images/catalogo/cake-007-480.webp 480w, assets/images/catalogo/cake-007-800.webp 800w, assets/images/catalogo/cake-007.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Pink Flowers Cake" loading="lazy" width="400" height="400"><span class="producto-card__tag">Floral</span></div>
+        <div class="producto-card__body"><h3 class="producto-card__name">Pink Flowers Cake</h3><div class="producto-card__footer"><span class="producto-card__price">From $44</span><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20interesa%20el%20Pastel%20Flores%20Rosadas." class="btn btn-sm btn-primary" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Get a quote</a></div></div>
+      </article>
+      <article class="producto-card">
+        <div class="producto-card__img-wrap"><img src="assets/images/catalogo/cake-023.webp" srcset="assets/images/catalogo/cake-023-480.webp 480w, assets/images/catalogo/cake-023-800.webp 800w, assets/images/catalogo/cake-023.webp 1122w" sizes="(max-width: 900px) 50vw, 25vw" alt="Gold Script Birthday Cake" loading="lazy" width="400" height="400"><span class="producto-card__tag">Birthday</span></div>
+        <div class="producto-card__body"><h3 class="producto-card__name">Gold Script Birthday Cake</h3><div class="producto-card__footer"><span class="producto-card__price">From $42</span><a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20interesa%20el%20Pastel%20Happy%20Birthday%20Cursiva%20Dorada." class="btn btn-sm btn-primary" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> Get a quote</a></div></div>
+      </article>
+    </div>
+    <div class="section-cta reveal">
+      <a href="catalogo-en.html" class="btn btn-outline btn-lg">See the full catalog <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<section id="personalizado" class="personalizado section">
+  <div class="personalizado-inner container">
+    <div class="personalizado-text reveal-left">
+      <span class="section-eyebrow">Made to order</span>
+      <h2 class="section-title">Your idea, <em>our creation</em></h2>
+      <p class="personalizado-body">Do you have a vision in mind? Tell us. We work with you to bring the design you imagined to life: colors, figures, characters, flowers, textures and more.</p>
+      <ul class="personalizado-features" aria-label="What is included">
+        <li><i data-lucide="check-circle" aria-hidden="true"></i> Design consultation included</li>
+        <li><i data-lucide="check-circle" aria-hidden="true"></i> Your choice of colors</li>
+        <li><i data-lucide="check-circle" aria-hidden="true"></i> Figures, lettering and 3D details</li>
+        <li><i data-lucide="check-circle" aria-hidden="true"></i> Edible photos available</li>
+        <li><i data-lucide="check-circle" aria-hidden="true"></i> Delivery or pickup by arrangement</li>
+      </ul>
+      <div class="personalizado-ctas">
+        <button class="btn btn-primary btn-lg" data-open-cotizador>
+          <i data-lucide="image" aria-hidden="true"></i> Upload photo
+        </button>
+        <p class="personalizado-hint">Looking for a different design? Send us a reference photo.</p>
+        <a href="https://wa.me/50760602689?text=Hola%20Armony!%20Me%20gustar%C3%ADa%20consultar%20un%20dise%C3%B1o%20personalizado." class="btn btn-gold btn-lg" target="_blank" rel="noopener">
+          <i data-lucide="message-circle" aria-hidden="true"></i> Ask about my design
+        </a>
+      </div>
+    </div>
+    <div class="personalizado-video reveal-right">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/video/pastel-a-tu-medida-poster.webp"
+        aria-label="Artisan baking and decorating of an Armony Bakery cake"
+        data-atm-video
+      >
+        <source src="assets/video/pastel-a-tu-medida-opt.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="postres" class="postres section">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-eyebrow">More than cakes</span>
+      <h2 class="section-title">Artisan desserts</h2>
+      <p class="section-subtitle">Complete your celebration with handmade desserts. Available in three sizes.</p>
+    </header>
+    <div class="postres-grid">
+
+      <!-- ABP-001 Pie de Limón -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-001-pie-limon.webp" alt="Armony Bakery artisan lemon pie" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-001</p>
+          <h3 class="postre-card__name">Lemon Pie</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Lim%C3%B3n%20de%206%22%20(%2425).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$25</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Lim%C3%B3n%20de%208%22%20(%2435).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$35</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Lim%C3%B3n%20de%2010%22%20(%2442).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$42</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABP-002 Pie de Maracuyá -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-002-pie-maracuya.webp" alt="Armony Bakery artisan passion fruit pie" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-002</p>
+          <h3 class="postre-card__name">Passion Fruit Pie</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Maracuy%C3%A1%20de%206%22%20(%2425).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$25</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Maracuy%C3%A1%20de%208%22%20(%2435).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$35</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Maracuy%C3%A1%20de%2010%22%20(%2442).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$42</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABP-003 Pie de Manzana -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-003-pie-manzana.webp" alt="Armony Bakery artisan apple pie" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-003</p>
+          <h3 class="postre-card__name">Apple Pie</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Manzana%20de%206%22%20(%2425).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$25</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Manzana%20de%208%22%20(%2435).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$35</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Pie%20de%20Manzana%20de%2010%22%20(%2442).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$42</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABP-004 Flan Caramelizado -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-004-flan-caramelizado.webp" alt="Armony Bakery artisan caramel flan" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-004</p>
+          <h3 class="postre-card__name">Caramel Flan</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Flan%20Caramelizado%20de%206%22%20(%2420).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$20</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Flan%20Caramelizado%20de%208%22%20(%2428).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$28</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Flan%20Caramelizado%20de%2010%22%20(%2435).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$35</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABP-005 Cake de Limón con Bluberries -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-005-cake-limon-bluberries.webp" alt="Armony Bakery lemon blueberry cake" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-005</p>
+          <h3 class="postre-card__name">Lemon Blueberry Cake</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cake%20de%20Lim%C3%B3n%20con%20Bluberries%20de%206%22%20(%2430).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$30</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cake%20de%20Lim%C3%B3n%20con%20Bluberries%20de%208%22%20(%2442).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$42</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cake%20de%20Lim%C3%B3n%20con%20Bluberries%20de%2010%22%20(%2455).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$55</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABP-006 Cheesecake de frutos rojos -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-006-cheesecake-frutos-rojos.webp" alt="Armony Bakery red berry cheesecake" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-006</p>
+          <h3 class="postre-card__name">Red Berry Cheesecake</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cheesecake%20de%20frutos%20rojos%20de%206%22%20(%2430).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$30</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cheesecake%20de%20frutos%20rojos%20de%208%22%20(%2442).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$42</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cheesecake%20de%20frutos%20rojos%20de%2010%22%20(%2455).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$55</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABP-007 Cheesecake de maracuyá -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-007-cheesecake-maracuya.webp" alt="Armony Bakery passion fruit cheesecake" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-007</p>
+          <h3 class="postre-card__name">Passion Fruit Cheesecake</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cheesecake%20de%20maracuy%C3%A1%20de%206%22%20(%2430).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$30</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cheesecake%20de%20maracuy%C3%A1%20de%208%22%20(%2442).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$42</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cheesecake%20de%20maracuy%C3%A1%20de%2010%22%20(%2455).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$55</strong></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ABP-008 Cake de zanahoria -->
+      <article class="postre-card reveal-scale">
+        <div class="postre-card__img">
+          <img src="assets/images/postres/abp-008-cake-zanahoria.webp" alt="Armony Bakery carrot cake" loading="lazy" decoding="async" width="900" height="1188">
+        </div>
+        <div class="postre-card__body">
+          <p class="postre-card__code">ABP-008</p>
+          <h3 class="postre-card__name">Carrot Cake</h3>
+          <div class="postre-card__tallas">
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cake%20de%20zanahoria%20de%206%22%20(%2430).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>6&quot;</span><strong>$30</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cake%20de%20zanahoria%20de%208%22%20(%2442).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>8&quot;</span><strong>$42</strong></a>
+            <a href="https://wa.me/50760602689?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20Cake%20de%20zanahoria%20de%2010%22%20(%2455).%20%C2%BFC%C3%B3mo%20confirmo%20mi%20pedido%3F" class="postre-talla" target="_blank" rel="noopener"><span>10&quot;</span><strong>$55</strong></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div class="section-cta reveal">
+      <a href="https://wa.me/50760602689?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20postres%20de%20Armony%20Bakery%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n." class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+        <i data-lucide="message-circle" aria-hidden="true"></i> Ask about desserts
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="historia" class="historia section bg-ivory">
+  <div class="historia-inner container">
+    <div class="historia-imgs reveal-left">
+      <img
+        src="assets/images/nuestra-historia/armony-bakery-nuestra-historia.webp"
+        alt="The Armony Bakery team making artisan cakes in Panama"
+        class="historia-img-main"
+        loading="lazy"
+        decoding="async"
+        width="1800"
+        height="2700"
+      >
+      <div class="historia-badge"><i data-lucide="heart" aria-hidden="true"></i> Made with love<br>in Panama</div>
+    </div>
+    <div class="historia-text reveal-right">
+      <span class="section-eyebrow">Our story</span>
+      <h2 class="section-title">Born from a <em>genuine passion</em></h2>
+      <p>Armony Bakery was born from a deep love of baking and the wish to make every celebration truly memorable. Every cake is handmade with carefully selected ingredients.</p>
+      <p>We believe a cake is much more than dessert: it is the center of the table, the first memory you photograph and the one that shows up in your stories. That is why we put our whole heart into each creation.</p>
+      <div class="historia-values" aria-label="Our values">
+        <div class="historia-value"><i data-lucide="leaf" aria-hidden="true"></i><span>Fresh ingredients</span></div>
+        <div class="historia-value"><i data-lucide="clock" aria-hidden="true"></i><span>On-time delivery</span></div>
+        <div class="historia-value"><i data-lucide="star" aria-hidden="true"></i><span>Guaranteed quality</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios" class="testimonios section">
+  <div class="container">
+    <header class="section-header reveal">
+      <span class="section-eyebrow">What people say</span>
+      <h2 class="section-title">Customers who choose us <em>again and again</em></h2>
+    </header>
+    <div class="testimonios-grid">
+      <blockquote class="testimonio-card reveal">
+        <div class="testimonio-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonio-text">"My daughter’s birthday cake turned out amazing. Vanilla with dulce de leche was everyone’s favorite. We have already ordered next year’s!"</p>
+        <footer class="testimonio-footer"><span class="testimonio-author">María González</span><span class="testimonio-via">via Instagram</span></footer>
+      </blockquote>
+      <blockquote class="testimonio-card reveal">
+        <div class="testimonio-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonio-text">"I ordered a Red Velvet cake for the office and it was a total hit. Very professional coordination and delivery was right on time."</p>
+        <footer class="testimonio-footer"><span class="testimonio-author">Carlos Ruiz</span><span class="testimonio-via">via WhatsApp</span></footer>
+      </blockquote>
+      <blockquote class="testimonio-card reveal">
+        <div class="testimonio-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonio-text">"The custom design exceeded my expectations. They sent a photo before delivery and I was speechless. I recommend them 100%."</p>
+        <footer class="testimonio-footer"><span class="testimonio-author">Sofía Martínez</span><span class="testimonio-via">via Facebook</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq section bg-ivory">
+  <div class="container faq-container">
+    <header class="section-header reveal">
+      <span class="section-eyebrow">Frequently asked questions</span>
+      <h2 class="section-title">Everything you need to know</h2>
+    </header>
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false"><span class="faq-question-text">How far in advance should I order?</span><span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span></button>
+        <div class="faq-answer"><p>We recommend at least 48 hours’ notice for standard cakes. For complex custom designs or large events, 4–5 days is ideal.</p></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false"><span class="faq-question-text">Do you deliver?</span><span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span></button>
+        <div class="faq-answer"><p>Yes, we arrange deliveries. The cost depends on the area in Panama. Ask us on WhatsApp when you order.</p></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false"><span class="faq-question-text">Which cake flavors are available?</span><span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span></button>
+        <div class="faq-answer"><p>We offer: vanilla, chocolate, marble, carrot, lemon, lemon blueberry, orange and red velvet. Use our quote builder to see every combination.</p></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false"><span class="faq-question-text">How does the quote builder work?</span><span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span></button>
+        <div class="faq-answer"><p>Choose your cake, filling, frosting and size to get an estimated price. Then we take you straight to WhatsApp with everything ready.</p></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false"><span class="faq-question-text">Can I send a reference photo?</span><span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span></button>
+        <div class="faq-answer"><p>Of course! Send references on WhatsApp: photos, sketches or screenshots from Instagram and Pinterest. That helps us make a more precise proposal.</p></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false"><span class="faq-question-text">Which payment methods do you accept?</span><span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span></button>
+        <div class="faq-answer"><p>We arrange payment on WhatsApp when we confirm your order. Contact us and we will gladly share the options.</p></div>
+      </div>
+    </div>
+    <div class="faq-cta reveal">
+      <p>Have another question?</p>
+      <a href="https://wa.me/50760602689?text=Hola%20Armony!%20Tengo%20una%20pregunta." class="btn btn-primary" target="_blank" rel="noopener">
+        <i data-lucide="message-circle" aria-hidden="true"></i> Message us on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <img src="images/Armony Logo-240.webp" alt="Armony Bakery" class="footer-logo" width="120" height="40" loading="lazy">
+      <p class="footer-tagline">Artisan cakes that tell stories.</p>
+      <div class="footer-social" aria-label="Social media">
+        <a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://www.facebook.com/armonybakery" target="_blank" rel="noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://wa.me/50760602689?text=Hi%20Armony%20Bakery!%20I%20saw%20your%20website." target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <h4 class="footer-nav-title">Explore</h4>
+      <ul role="list">
+        <li><a href="#colecciones">Collections</a></li>
+        <li><a href="catalogo-en.html">Full catalog</a></li>
+        <li><a href="#cafeteria">Café</a></li>
+        <li><a href="https://armony-bakery-menu.ezekiel85-ev.chatgpt.site/#inicio" target="_blank" rel="noopener" data-track="menu">Menu</a></li>
+        <li><a href="#visitanos">Visit us</a></li>
+        <li><a href="#postres">Desserts</a></li>
+        <li><a href="#historia">Our story</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="footer-contact">
+      <h4 class="footer-nav-title">Contact</h4>
+      <ul role="list">
+        <li><a href="https://wa.me/50760602689?text=Hi%20Armony%20Bakery!%20I%20saw%20your%20website." target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i> +507 6060-2689</a></li>
+        <li><a href="https://www.instagram.com/armonybakery" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> @armonybakery</a></li>
+        <li class="footer-visita"><i data-lucide="map-pin" aria-hidden="true"></i><span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Armony%20Bakery%2C%20Sunset%20Strip%20Plaza%2C%20Panam%C3%A1&amp;destination_place_id=ChIJP8LgMviprI8RaMUW1yZn3BM" target="_blank" rel="noopener">Sunset Strip, Vía Israel. Ground floor, unit 26.<br>Panama City, Panama.</a></span></li>
+        <li class="footer-visita"><i data-lucide="clock" aria-hidden="true"></i><span>Mon to Sat: 7:00 a.m. – 8:00 p.m.<br>Sunday: 7:00 a.m. – 3:00 p.m.</span></li>
+      </ul>
+      <button class="btn btn-primary footer-cta" data-open-cotizador>Get a quote</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Armony Bakery. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- COTIZADOR MODAL -->
+<div id="cotizador-overlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Cake quote builder">
+  <div id="cotizador-modal" class="modal cotizador-modal">
+    <button id="cotizador-close" class="modal-close" aria-label="Close quote builder"><i data-lucide="x" aria-hidden="true"></i></button>
+    <div class="cotizador-header">
+      <h2 class="cotizador-title">Quote your cake</h2>
+      <p class="cotizador-subtitle">Price guide. The final price is confirmed on WhatsApp.</p>
+      <div class="cot-steps" aria-label="Quote builder steps">
+        <div class="cot-step-indicator pending" aria-label="Step 1: Cake"></div>
+        <div class="cot-step-indicator pending" aria-label="Step 2: Filling"></div>
+        <div class="cot-step-indicator pending" aria-label="Step 3: Frosting"></div>
+        <div class="cot-step-indicator pending" aria-label="Step 4: Size"></div>
+        <div class="cot-step-indicator pending" aria-label="Step 5: Summary"></div>
+      </div>
+      <p id="cot-step-label" class="cot-step-label" aria-live="polite">Step 1 of 5 — Cake</p>
+    </div>
+    <div id="cot-body" class="cotizador-body"></div>
+    <div class="cotizador-nav">
+      <button id="cot-prev" class="btn btn-outline" disabled><i data-lucide="chevron-left" aria-hidden="true"></i> Back</button>
+      <button id="cot-next" class="btn btn-primary">Next <i data-lucide="chevron-right" aria-hidden="true"></i></button>
+      <button id="cot-whatsapp" class="btn btn-primary" style="display:none"><i data-lucide="message-circle" aria-hidden="true"></i> Send on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/50760602689?text=Hi%20Armony%20Bakery!%20I%20saw%20your%20website." class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
+  <i data-lucide="message-circle" aria-hidden="true"></i>
+</a>
+
+<script src="js/setup.js"></script>
+<script src="js/i18n-en.js" defer></script>
+<script src="js/medicion.js" defer></script>
+<script src="js/analytics.js"></script>
+<script src="js/main.js?v=27" defer></script>
+<script src="js/cotizador.js" defer></script>
+
+<!-- Video "A tu medida": play al entrar en viewport, pausa al salir, respeta reduced-motion -->
+<script>
+(function () {
+  var vid = document.querySelector('[data-atm-video]');
+  if (!vid) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vid.removeAttribute('autoplay');
+    vid.pause();
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { vid.play(); } else { vid.pause(); }
+    });
+  }, { threshold: 0.25 });
+  io.observe(vid);
+}());
+</script>
+</body>
+</html>

@@ -1226,7 +1226,7 @@ function renderResumenCustom(body) {
       ` : ''}
       <dl class="cot-resumen-list">
         ${rows.map(r => r.value ? `
-          <div class="cot-resumen-row"><dt>${r.label}</dt><dd>${r.value}</dd></div>
+          <div class="cot-resumen-row"><dt>${r.label}</dt><dd>${esc(r.value)}</dd></div>
         ` : '').join('')}
       </dl>
       ${specialNote}
