@@ -3954,3 +3954,6 @@ footer.footer {
 .aviso-privacidad button { min-height: 2.5rem; min-width: 6.5rem; padding: .4rem 1rem; border: 1px solid var(--forest); border-radius: var(--r-sm); background: transparent; color: var(--forest); font: 600 .78rem var(--sans); cursor: pointer; }
 .aviso-privacidad button[data-consent="si"] { background: var(--forest); color: #fff; }
 .footer-bottom a { color: inherit; text-decoration: underline; }
+
+/* Teléfonos bajos: que la portada no quede bajo el logo */
+@media (max-width: 768px) and (max-height: 700px) { #hero { min-height: 660px; } .hero-copy { bottom: 2rem; } }
