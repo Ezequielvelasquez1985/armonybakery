@@ -145,7 +145,7 @@ function ajustarRangoPrecio() {
   if (!precios.length) return;
 
   const paso = Number(range.step) || 5;
-  const min = Math.ceil(Math.min(...precios) / paso) * paso;
+  const min = Math.floor(Math.min(...precios) / paso) * paso;   // nunca por encima del más barato
   const max = Math.ceil(Math.max(...precios) / paso) * paso;
   range.min = min;
   range.max = max;
