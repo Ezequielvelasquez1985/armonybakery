@@ -3078,6 +3078,7 @@ footer.footer {
   cursor: pointer;
 }
 .filter-range-labels {
+  align-self: stretch;   /* sin esto, en escritorio los dos precios se juntan */
   display: flex;
   justify-content: space-between;
   font-size: .7rem;

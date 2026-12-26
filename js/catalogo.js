@@ -123,7 +123,7 @@ function resetFilters() {
 
   ['filter-coleccion','filter-forma','filter-pisos','filter-orden'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.value = '';
+    if (el) el.selectedIndex = 0;   // primera opción: "Todas" / "Por defecto"
   });
   const searchInput = document.getElementById('catalog-search');
   if (searchInput) searchInput.value = '';
