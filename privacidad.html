@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacidad — Armony Bakery</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="assets/images/armony-bakery-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=30">
+  <style>main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 6rem;font-family:var(--sans);line-height:1.7;color:var(--forest)}h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:2.2rem}h2{font-size:1.4rem;margin-top:2rem}ul{padding-left:1.2rem;list-style:disc}a{color:inherit;text-decoration:underline}.acciones{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}</style>
+</head>
+<body data-sin-aviso>
+<main>
+  <p><a href="index.html">← Armony Bakery</a></p>
+  <h1>Privacidad</h1>
+  <p>Esta página explica qué información recoge armonybakery.com.</p>
+  <h2>Google Analytics</h2>
+  <p>Solo si lo aceptas, usamos Google Analytics para conocer las visitas, de dónde llegan, el tipo de dispositivo, el idioma y los botones más usados. Utiliza cookies. No le enviamos nombres, teléfonos, correos, fotografías ni el contenido de tus cotizaciones. La publicidad personalizada está desactivada.</p>
+  <h2>Catálogo y cotizador</h2>
+  <ul>
+    <li>Registramos de forma anónima qué pasteles se consultan y las cotizaciones que se inician.</li>
+    <li>Si preparas una solicitud de diseño, guardamos lo que elijas, las notas y la foto de referencia que subas, para poder cotizarte.</li>
+    <li>La conversación continúa en WhatsApp, que tiene sus propias condiciones.</li>
+  </ul>
+  <h2>Contacto</h2>
+  <p>Para consultar o pedir que borremos tus datos, escríbenos por <a href="https://wa.me/50760602689">WhatsApp +507 6060-2689</a>.</p>
+  <h2>Tu elección sobre las cookies</h2>
+  <div class="acciones">
+    <button type="button" class="btn btn-primary" data-consent="si">Aceptar analítica</button>
+    <button type="button" class="btn btn-outline" data-consent="no">Rechazar analítica</button>
+  </div>
+  <p id="estado" role="status"></p>
+
+  <hr style="margin:3rem 0">
+  <section lang="en" id="en">
+    <h2>Privacy (English)</h2>
+    <p>Only if you accept, we use Google Analytics cookies to measure visits, traffic sources, device type, language and button clicks. We do not send names, phone numbers, emails, photos or quote contents to it, and ad personalization is off. The catalog records anonymously which cakes are viewed. If you prepare a design request, we store your choices, notes and reference photo to quote you. To ask about or delete your data, message us on WhatsApp +507 6060-2689.</p>
+  </section>
+</main>
+<script src="js/medicion.js"></script>
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consent]');
+    if (b) document.getElementById('estado').textContent = b.getAttribute('data-consent') === 'si' ? 'Guardado: analítica aceptada.' : 'Guardado: analítica rechazada.';
+  });
+</script>
+</body>
+</html>

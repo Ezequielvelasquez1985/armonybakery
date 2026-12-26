@@ -2339,7 +2339,7 @@
         "cumpleanos"
       ],
       "destacado": false,
-      "publicado": true,
+      "publicado": false,
       "forma": "redondo",
       "pisos": 1,
       "personalizable": true,

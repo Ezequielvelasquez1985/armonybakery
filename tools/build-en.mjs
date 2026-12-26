@@ -62,6 +62,7 @@ for (const p of PAGINAS) {
 
   html = html.replace('<html lang="es">', '<html lang="en">')
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${p.urlEn}">`)
+    .replace(/href="privacidad\.html"/g, 'href="privacidad.html#en"')
     .replace(/href="index\.html(#[^"]*)?"/g, (m, h) => `href="en.html${h || ''}"`)
     .replace(/(<a (?!class="lang-switch)[^>]*?)href="catalogo\.html(\?[^"]*)?"/g, (m, a, q) => `${a}href="catalogo-en.html${q || ''}"`)
     .replace(/href="https:\/\/wa\.me\/50760602689"/g, 'href="https://wa.me/50760602689?text=Hi%20Armony%20Bakery!%20I%20saw%20your%20website."')
