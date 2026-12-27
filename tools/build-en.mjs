@@ -11,11 +11,14 @@ const { tr, textos } = ctx.AB_I18N;
 const W = 'https://www.armonybakery.com/';
 const PAGINAS = [
   { es: 'index.html', en: 'en.html', urlEs: W, urlEn: W + 'en.html',
-    title: 'Armony Bakery — Bakery & café in Panama City',
-    desc: 'Artisan bakery and café in Panama City: custom birthday cakes, coffee, breakfast and desserts. Sunset Strip, Vía Israel.' },
+    title: 'Armony Bakery — Café &amp; bakery on Vía Israel, Panama City',
+    desc: 'Café with terrace on Vía Israel and artisan bakery: custom birthday cakes, pistachio Basque cheesecake and weekend breakfast in Panama City.' },
   { es: 'catalogo.html', en: 'catalogo-en.html', urlEs: W + 'catalogo.html', urlEn: W + 'catalogo-en.html',
     title: 'Birthday cakes in Panama City — Catalog | Armony Bakery',
-    desc: 'Birthday and celebration cakes in Panama City. Handmade, customizable designs: filter by collection, shape and price.' },
+    desc: 'Birthday and celebration cakes from our bakery on Vía Israel, Panama City. Handmade, customizable designs: filter by collection, shape and price.' },
+  { es: 'desayunos-brunch.html', en: 'breakfast-brunch-en.html', urlEs: W + 'desayunos-brunch.html', urlEn: W + 'breakfast-brunch-en.html',
+    title: 'Weekend Breakfast &amp; Brunch in Panama City | Armony Bakery',
+    desc: 'Panamanian breakfast and weekend brunch on Vía Israel: breakfast skillet and El Chiricano on Saturdays and Sundays. Café with terrace near F&amp;F Tower.' },
 ];
 const dec = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&nbsp;/g, '\u00a0');
 const enc = s => s.replace(/&(?![a-z#0-9]+;)/gi, '&amp;');
@@ -53,13 +56,25 @@ for (const p of PAGINAS) {
               .replace(/aria-label="[^"]*"/, 'aria-label="ES · Ver esta página en español"').replace(/>EN<\/a>/, '>ES</a>');
     if (t.includes('application/ld+json')) {
       const json = JSON.parse(t.replace(/^<script[^>]*>|<\/script>$/g, ''));
+      const ld = () => `<script type="application/ld+json">${JSON.stringify(json)}</script>`;
       if (json['@type'] === 'BreadcrumbList') {
-        json.itemListElement[1].name = 'Cake catalog';
-        json.itemListElement[1].item = 'https://www.armonybakery.com/catalogo-en.html';
-        return `<script type="application/ld+json">${JSON.stringify(json)}</script>`;
+        json.itemListElement[1].name = traducir(json.itemListElement[1].name);
+        json.itemListElement[1].item = p.urlEn;
+        return ld();
       }
-      json.description = 'Artisan bakery and café in Panama City: birthday cakes, coffee, breakfast and desserts.';
-      json.servesCuisine = ['Bakery', 'Café', 'Breakfast'];
+      if (json['@type'] === 'Menu') {
+        const recorrer = o => { for (const k in o) {
+          if ((k === 'name' || k === 'description') && typeof o[k] === 'string') o[k] = dec(traducir(o[k]));
+          else if (o[k] && typeof o[k] === 'object') recorrer(o[k]);
+        } };
+        recorrer(json);
+        json.inLanguage = 'en';
+        json.url = p.urlEn;
+        return ld();
+      }
+      json.description = 'Café with terrace on Vía Israel and artisan bakery in Panama City: birthday cakes, coffee, Basque cheesecake and weekend breakfast.';
+      json.servesCuisine = ['Bakery', 'Café', 'Breakfast', 'Brunch', 'Panamanian breakfast'];
+      json.amenityFeature[0].name = 'Terrace';
       return `<script type="application/ld+json">${JSON.stringify(json)}</script>`;
     }
     return t;
@@ -68,6 +83,7 @@ for (const p of PAGINAS) {
   html = html.replace('<html lang="es">', '<html lang="en">')
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${p.urlEn}">`)
     .replace(/href="privacidad\.html"/g, 'href="privacidad.html#en"')
+    .replace(/(<a (?!class="lang-switch)[^>]*?)href="desayunos-brunch\.html"/g, '$1href="breakfast-brunch-en.html"')
     .replace(/href="index\.html(#[^"]*)?"/g, (m, h) => `href="en.html${h || ''}"`)
     .replace(/(<a (?!class="lang-switch)[^>]*?)href="catalogo\.html(\?[^"]*)?"/g, (m, a, q) => `${a}href="catalogo-en.html${q || ''}"`)
     .replace(/href="https:\/\/wa\.me\/50760602689"/g, 'href="https://wa.me/50760602689?text=Hi%20Armony%20Bakery!%20I%20saw%20your%20website."')
