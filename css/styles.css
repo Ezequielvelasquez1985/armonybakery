@@ -3973,4 +3973,5 @@ footer.footer {
 .brunch-platos h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; color: var(--forest); }
 .brunch-precio { font-weight: 600; color: var(--forest); }
 .brunch-platos p { grid-column: 1 / -1; font-size: .9rem; line-height: 1.7; color: var(--muted); margin-top: .35rem; }
+.brunch-terraza { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); margin: 1.25rem 0; }
 .brunch-nota { font-family: var(--sans); font-size: .8rem; color: var(--muted); }
