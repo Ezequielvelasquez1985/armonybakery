@@ -12,13 +12,13 @@ const W = 'https://www.armonybakery.com/';
 const PAGINAS = [
   { es: 'index.html', en: 'en.html', urlEs: W, urlEn: W + 'en.html',
     title: 'Armony Bakery — Café &amp; bakery on Vía Israel, Panama City',
-    desc: 'Café with terrace on Vía Israel and artisan bakery: custom birthday cakes, pistachio Basque cheesecake and weekend breakfast in Panama City.' },
+    desc: 'Café with terrace on Vía Israel and artisan bakery: custom birthday cakes, pistachio Basque cheesecake and daily Panamanian breakfast in Panama City.' },
   { es: 'catalogo.html', en: 'catalogo-en.html', urlEs: W + 'catalogo.html', urlEn: W + 'catalogo-en.html',
     title: 'Birthday cakes in Panama City — Catalog | Armony Bakery',
     desc: 'Birthday and celebration cakes from our bakery on Vía Israel, Panama City. Handmade, customizable designs: filter by collection, shape and price.' },
   { es: 'desayunos-brunch.html', en: 'breakfast-brunch-en.html', urlEs: W + 'desayunos-brunch.html', urlEn: W + 'breakfast-brunch-en.html',
-    title: 'Weekend Breakfast &amp; Brunch in Panama City | Armony Bakery',
-    desc: 'Panamanian breakfast and weekend brunch on Vía Israel: breakfast skillet and El Chiricano on Saturdays and Sundays. Café with terrace near F&amp;F Tower.' },
+    title: 'Breakfast &amp; Brunch in Panama City, Daily | Armony Bakery',
+    desc: 'Traditional Panamanian breakfast and brunch daily on Vía Israel, near El Tornillo. Terrace, bilingual menu and free first hour of parking.' },
 ];
 const dec = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&nbsp;/g, '\u00a0');
 const enc = s => s.replace(/&(?![a-z#0-9]+;)/gi, '&amp;');
@@ -72,7 +72,7 @@ for (const p of PAGINAS) {
         json.url = p.urlEn;
         return ld();
       }
-      json.description = 'Café with terrace on Vía Israel and artisan bakery in Panama City: birthday cakes, coffee, Basque cheesecake and weekend breakfast.';
+      json.description = 'Café with terrace on Vía Israel and artisan bakery in Panama City: birthday cakes, coffee, Basque cheesecake and daily Panamanian breakfast.';
       json.servesCuisine = ['Bakery', 'Café', 'Breakfast', 'Brunch', 'Panamanian breakfast'];
       json.amenityFeature[0].name = 'Terrace';
       return `<script type="application/ld+json">${JSON.stringify(json)}</script>`;
