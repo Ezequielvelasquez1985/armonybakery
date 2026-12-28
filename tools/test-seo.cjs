@@ -46,11 +46,11 @@ for (const par of PARES) {
 }
 assert.strictEqual(lugares.size, 1, 'un único place_id de Google Maps: ' + [...lugares]);
 
-// Encabezados pedidos y platos de fin de semana siempre con su condición.
-assert.match(leer('desayunos-brunch.html'), /<h1[^>]*>Desayunos &amp; Brunch de fin de semana<\/h1>/);
-assert.match(leer('breakfast-brunch-en.html'), /<h1[^>]*>Weekend Breakfast &amp; Brunch in Panama City<\/h1>/);
-assert.match(leer('desayunos-brunch.html'), /Solo sábados y domingos[\s\S]*Cazuelita Panameña[\s\S]*El Chiricano[\s\S]*Más de nuestra carta/);
-assert.match(leer('breakfast-brunch-en.html'), /Saturdays &amp; Sundays only|Saturdays & Sundays only/);
+// Encabezados pedidos y desayunos y brunch todos los días: sin límites de fin de semana.
+assert.match(leer('desayunos-brunch.html'), /<h1[^>]*>Desayunos &amp; Brunch todos los días<\/h1>/);
+assert.match(leer('breakfast-brunch-en.html'), /<h1[^>]*>Breakfast &amp; Brunch in Panama City, Every Day<\/h1>/);
+assert.match(leer('desayunos-brunch.html'), /Desayunos tradicionales panameños[\s\S]*Cazuelita Panameña[\s\S]*El Chiricano[\s\S]*Más de nuestra carta/);
+for (const f of PARES.flat()) assert.doesNotMatch(leer(f), /fin de semana|weekend|sábados? y domingo|saturdays? (and|&|&amp;) sunday/i, f);
 
 // La página nueva conserva el horario regular y carga el aviso temporal y la medición.
 for (const f of ['desayunos-brunch.html', 'breakfast-brunch-en.html']) {
