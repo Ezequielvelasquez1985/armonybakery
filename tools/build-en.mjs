@@ -19,6 +19,9 @@ const PAGINAS = [
   { es: 'desayunos-brunch.html', en: 'breakfast-brunch-en.html', urlEs: W + 'desayunos-brunch.html', urlEn: W + 'breakfast-brunch-en.html',
     title: 'Breakfast &amp; Brunch in Panama City, Daily | Armony Bakery',
     desc: 'Traditional Panamanian breakfast and brunch daily on Vía Israel, near El Tornillo. Terrace, bilingual menu and free first hour of parking.' },
+  { es: 'catering-corporativo.html', en: 'corporate-catering-en.html', urlEs: W + 'catering-corporativo.html', urlEn: W + 'corporate-catering-en.html',
+    title: 'Corporate &amp; Event Catering in Panama City | Armony Bakery',
+    desc: 'Catering for companies and events, especially mini desserts. Request your quote on WhatsApp from Armony Bakery on Vía Israel, Panama City.' },
 ];
 const dec = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&nbsp;/g, '\u00a0');
 const enc = s => s.replace(/&(?![a-z#0-9]+;)/gi, '&amp;');
@@ -85,6 +88,8 @@ for (const p of PAGINAS) {
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${p.urlEn}">`)
     .replace(/href="privacidad\.html"/g, 'href="privacidad.html#en"')
     .replace(/(<a (?!class="lang-switch)[^>]*?)href="desayunos-brunch\.html"/g, '$1href="breakfast-brunch-en.html"')
+    .replace(/(<a (?!class="lang-switch)[^>]*?)href="catering-corporativo\.html"/g, '$1href="corporate-catering-en.html"')
+    .replace(/href="https:\/\/wa\.me\/50760602689\?text=Hola%20Armony%21%20Quisiera%20una%20cotizaci%C3%B3n%20de%20catering\.%0AFecha%3A%0AN%C3%BAmero%20de%20personas%3A%0ALo%20que%20tengo%20en%20mente%3A%0ADelivery%20\(zona\)%2C%20si%20lo%20necesito%3A"/g, 'href="https://wa.me/50760602689?text=' + encodeURIComponent('Hi Armony! I would like a catering quote.\nDate:\nNumber of people:\nWhat I have in mind:\nDelivery (area), if I need it:').replace(/!/g, '%21') + '"')
     .replace(/href="index\.html(#[^"]*)?"/g, (m, h) => `href="en.html${h || ''}"`)
     .replace(/(<a (?!class="lang-switch)[^>]*?)href="catalogo\.html(\?[^"]*)?"/g, (m, a, q) => `${a}href="catalogo-en.html${q || ''}"`)
     .replace(/href="https:\/\/wa\.me\/50760602689"/g, 'href="https://wa.me/50760602689?text=Hi%20Armony%20Bakery!%20I%20saw%20your%20website."')

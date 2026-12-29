@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 
 const W = 'https://www.armonybakery.com/';
-const PARES = [['index.html', 'en.html'], ['catalogo.html', 'catalogo-en.html'], ['desayunos-brunch.html', 'breakfast-brunch-en.html']];
+const PARES = [['index.html', 'en.html'], ['catalogo.html', 'catalogo-en.html'], ['desayunos-brunch.html', 'breakfast-brunch-en.html'], ['catering-corporativo.html', 'corporate-catering-en.html']];
 const url = f => W + (f === 'index.html' ? '' : f);
 const leer = f => fs.readFileSync(f, 'utf8');
 const sitemap = leer('sitemap.xml');
@@ -57,5 +57,16 @@ for (const f of ['desayunos-brunch.html', 'breakfast-brunch-en.html']) {
   const h = leer(f);
   assert.match(h, /7:00 a\. ?m\. – 8:00 p\. ?m\./, f);
   assert.ok(h.includes('js/horarios-especiales.js') && h.includes('js/medicion.js') && h.includes('data-i18n="visit.sunday"'), f);
+}
+// Catering: botón de cotización por idioma, 16 precios, condiciones y enlace desde portadas y catálogos.
+for (const [f, saludo, destino] of [['catering-corporativo.html', 'Hola', 'catering-corporativo.html'], ['corporate-catering-en.html', 'Hi', 'corporate-catering-en.html']]) {
+  const h = leer(f);
+  const textos = [...h.matchAll(/href="https:\/\/wa\.me\/50760602689\?text=([^"]*catering[^"]*)"/g)].map(m => decodeURIComponent(m[1]));
+  assert.ok(textos.length === 2 && textos.every(t => t.startsWith(saludo)), f + ': botón de cotización');
+  const cuerpo = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+  assert.strictEqual([...cuerpo.matchAll(/<strong>\$\d+\.\d\d<\/strong>/g)].length, 16, f + ': 16 mini postres con precio');
+  assert.ok(['US$75', '50%'].every(t => cuerpo.includes(t)), f + ': condiciones');
+  assert.match(cuerpo, f.endsWith('-en.html') ? /do not offer table setup/ : /No ofrecemos montaje de mesas/, f);
+  for (const o of destino.endsWith('-en.html') ? ['en.html', 'catalogo-en.html'] : ['index.html', 'catalogo.html']) assert.ok(leer(o).includes(`href="${destino}"`), o + ': enlace a catering');
 }
 console.log('OK SEO');
