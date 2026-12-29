@@ -4005,3 +4005,31 @@ footer.footer {
   .catering-plato { width: calc((100% - .75rem) / 2); }
   .catering-plato h3 { font-size: 1.1rem; }
 }
+
+/* Catering visible: entrada en el menú y sección en la portada */
+.navbar-link { white-space: nowrap; }
+.navbar-link[aria-current="page"] { opacity: 1; font-weight: 500; }
+@media (min-width: 1025px) and (max-width: 1400px) {
+  .navbar-links { gap: 1.1rem; }
+  .navbar-link { font-size: .7rem; letter-spacing: .06em; }
+}
+.portada-catering { background: var(--cream); padding: 4.5rem var(--page-gutter); scroll-margin-top: 90px; }
+.portada-catering-caja { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 3rem; align-items: center; }
+.portada-catering-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.portada-catering-texto p { font-family: var(--sans); color: var(--muted); }
+.portada-catering-fotos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.portada-catering-fotos img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: #fff; }
+@media (max-width: 900px) {
+  .portada-catering { padding: 3.25rem var(--page-gutter); }
+  .portada-catering-caja { grid-template-columns: 1fr; gap: 1.75rem; }
+  .portada-catering-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+}
+
+/* Menú móvil con seis entradas: en pantallas bajas se compacta y, si hace falta, se desplaza */
+@media (max-width: 1024px) and (max-height: 760px) {
+  .mobile-menu { justify-content: safe center; overflow-y: auto; padding-top: 5.5rem; padding-bottom: 2rem; gap: 1.25rem; }
+  .mobile-menu > * { flex-shrink: 0; }
+  .mobile-menu ul { gap: .7rem; }
+  .mobile-menu > ul > li > a { font-size: 1.6rem; }
+}
+.portada-catering .experiencia-titulo { font-size: clamp(1.9rem, 2.8vw, 2.5rem); line-height: 1.15; color: var(--forest); }
