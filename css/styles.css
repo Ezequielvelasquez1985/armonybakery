@@ -3976,19 +3976,32 @@ footer.footer {
 .brunch-terraza { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); margin: 1.25rem 0; }
 .brunch-nota { font-family: var(--sans); font-size: .8rem; color: var(--muted); }
 
-.catering-foto { margin: 2.5rem auto 0; max-width: 26rem; }
-.catering-foto img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); }
-.catering-foto figcaption { margin-top: .5rem; text-align: center; }
 .catering section { scroll-margin-top: 90px; }
 .catering-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem; margin-top: 1.5rem; font-family: var(--sans); }
 .catering-grupo h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; color: var(--forest); }
 .catering-grupo ul { list-style: none; margin: .5rem 0 0; padding: 0; }
 .catering-grupo li { border-top: 1px solid rgba(56,43,39,.12); padding: .6rem 0; font-size: .9rem; color: var(--muted); }
-.catering-pendientes { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; font-family: var(--sans); }
-.catering-pendiente { aspect-ratio: 4 / 3; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .35rem; text-align: center; padding: .75rem; border: 1.5px dashed rgba(56,43,39,.35); border-radius: var(--r-sm); color: var(--muted); font-size: .8rem; }
 .catering-datos { margin: .75rem 0 0; padding-left: 1.2rem; font-family: var(--sans); color: var(--muted); line-height: 1.9; }
 .catering .brunch-acciones .btn { max-width: 100%; white-space: normal; text-align: center; justify-content: center; }
 .catering-grupo li { display: flex; justify-content: space-between; gap: .75rem; }
 .catering-grupo li strong { color: var(--forest); font-weight: 600; white-space: nowrap; }
 .catering-grupo p { font-size: .75rem; color: var(--muted); }
 .catering-nota { margin-top: .75rem; }
+
+/* Catering: vitrina de fotografías, fondos claros y tonos cacao */
+.brunch.catering { max-width: 68rem; }
+.catering > header, .catering > section:not(.catering-vitrina) { max-width: 48rem; margin-left: auto; margin-right: auto; }
+.catering > header { text-align: center; }
+.catering > header .breadcrumb, .catering > header .brunch-acciones { justify-content: center; }
+.catering-vitrina .section-title { text-align: center; }
+.catering-platos { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 1.25rem; }
+.catering-plato { width: calc((100% - 2.5rem) / 3); text-align: center; }
+.catering-plato img { display: block; width: 100%; height: auto; border: 1px solid rgba(56,43,39,.1); border-radius: var(--r-md); background: #fff; }
+.catering-plato h3 { margin-top: .85rem; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.25; color: var(--forest); }
+.catering-plato p { font-family: var(--sans); font-size: .85rem; color: var(--muted); }
+#condiciones { background: var(--beige-rose); border-radius: var(--r-lg); padding: 2rem clamp(1.25rem, 4vw, 2.5rem); }
+@media (max-width: 700px) {
+  .catering-platos { gap: 1.5rem .75rem; }
+  .catering-plato { width: calc((100% - .75rem) / 2); }
+  .catering-plato h3 { font-size: 1.1rem; }
+}

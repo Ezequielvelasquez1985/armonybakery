@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap"></noscript>
   <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=33">
+  <link rel="stylesheet" href="css/styles.css?v=34">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Armony Bakery","item":"https://www.armonybakery.com/"},{"@type":"ListItem","position":2,"name":"Desayunos & Brunch","item":"https://www.armonybakery.com/desayunos-brunch.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Menu","name":"Desayunos & Brunch","inLanguage":"es","url":"https://www.armonybakery.com/desayunos-brunch.html","hasMenuSection":[{"@type":"MenuSection","name":"Desayunos tradicionales panameños","hasMenuItem":[{"@type":"MenuItem","name":"Cazuelita Panameña","description":"Desayuno panameño: bistec picado, mini hojaldre, mini tortilla, mini carimañola, queso blanco y huevos revueltos.","offers":{"@type":"Offer","price":"12.95","priceCurrency":"USD"}},{"@type":"MenuItem","name":"El Chiricano","description":"Pork belly crujiente, dos huevos revueltos, dos acompañamientos a elegir y queso blanco.","offers":{"@type":"Offer","price":"12.95","priceCurrency":"USD"}}]},{"@type":"MenuSection","name":"Carta de desayunos","hasMenuItem":[{"@type":"MenuItem","name":"Tostadas Francesas Blueberry","description":"Tostadas francesas con salsa de blueberries, blueberries frescos, bacon y huevos revueltos.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"USD"}},{"@type":"MenuItem","name":"Waffles con Huevos y Bacon","description":"Waffles bañados con salsa de frutos rojos y miel, acompañados de huevos revueltos y bacon.","offers":{"@type":"Offer","price":"12.95","priceCurrency":"USD"}},{"@type":"MenuItem","name":"Croissant de Jamón y Queso con Café","description":"Croissant de jamón y queso.","offers":{"@type":"Offer","price":"10.50","priceCurrency":"USD"}},{"@type":"MenuItem","name":"Bagel de Desayuno","description":"Huevos revueltos, bacon, queso crema y cebolla caramelizada.","offers":{"@type":"Offer","price":"10.50","priceCurrency":"USD"}},{"@type":"MenuItem","name":"Tostada de Masa Madre con Aguacate","description":"Tostada de pan de masa madre con aguacate, huevos revueltos y bacon.","offers":{"@type":"Offer","price":"10.50","priceCurrency":"USD"}},{"@type":"MenuItem","name":"Parfait","offers":{"@type":"Offer","price":"8.00","priceCurrency":"USD"}}]}]}</script>
 </head>
@@ -117,13 +117,40 @@
     </div>
   </header>
 
-  <figure class="catering-foto">
-    <img src="assets/images/cafeteria/04-antojo-irresistible-551.webp" srcset="assets/images/cafeteria/04-antojo-irresistible-480.webp 480w, assets/images/cafeteria/04-antojo-irresistible-551.webp 551w" sizes="(max-width: 768px) 92vw, 30rem" alt="Cuatro manos con postres individuales de Armony Bakery" width="551" height="826">
-    <figcaption class="brunch-nota">Postres individuales de Armony.</figcaption>
-  </figure>
 
-  <section id="mini-postres" aria-labelledby="mini-titulo">
-    <h2 id="mini-titulo" class="section-title">Nuestros mini postres</h2>
+  <section id="mini-postres" class="catering-vitrina" aria-labelledby="vitrina-titulo">
+    <h2 id="vitrina-titulo" class="section-title">Hechos para compartir</h2>
+    <ul class="catering-platos" role="list">
+      <li class="catering-plato">
+        <img src="assets/images/catering/mini-cheesecake-frutos-rojos-800.webp" srcset="assets/images/catering/mini-cheesecake-frutos-rojos-480.webp 480w, assets/images/catering/mini-cheesecake-frutos-rojos-800.webp 800w, assets/images/catering/mini-cheesecake-frutos-rojos-1122.webp 1122w" sizes="(max-width: 700px) 45vw, 20rem" alt="Mini cheesecake de frutos rojos con fresa, frambuesa y lámina dorada, de Armony Bakery en Panamá" width="800" height="1000" fetchpriority="high">
+        <h3>Mini Cheesecake de Frutos Rojos</h3>
+        <p><span>$18.00</span> <span>por docena</span></p>
+      </li>
+      <li class="catering-plato">
+        <img src="assets/images/catering/mini-cake-chocolate-800.webp" srcset="assets/images/catering/mini-cake-chocolate-480.webp 480w, assets/images/catering/mini-cake-chocolate-800.webp 800w, assets/images/catering/mini-cake-chocolate-1122.webp 1122w" sizes="(max-width: 700px) 45vw, 20rem" alt="Mini cake de chocolate con crema, flor comestible y lazos de chocolate, postre para eventos de Armony Bakery" width="800" height="1000" fetchpriority="high">
+        <h3>Mini Cake de Chocolate</h3>
+        <p><span>$15.00</span> <span>por docena</span></p>
+      </li>
+      <li class="catering-plato">
+        <img src="assets/images/catering/mini-pie-limon-800.webp" srcset="assets/images/catering/mini-pie-limon-480.webp 480w, assets/images/catering/mini-pie-limon-800.webp 800w, assets/images/catering/mini-pie-limon-1122.webp 1122w" sizes="(max-width: 700px) 45vw, 20rem" alt="Mini pie de limón con merengue dorado y lima, postre para catering de Armony Bakery" width="800" height="1000" fetchpriority="high">
+        <h3>Mini Pie de Limón</h3>
+        <p><span>$15.00</span> <span>por docena</span></p>
+      </li>
+      <li class="catering-plato">
+        <img src="assets/images/catering/mini-pavlova-800.webp" srcset="assets/images/catering/mini-pavlova-480.webp 480w, assets/images/catering/mini-pavlova-800.webp 800w, assets/images/catering/mini-pavlova-1122.webp 1122w" sizes="(max-width: 700px) 45vw, 20rem" alt="Mini pavlova de merengue con kiwi, fresa y arándanos, mini postre de Armony Bakery" width="800" height="1000" loading="lazy">
+        <h3>Mini Pavlova</h3>
+        <p><span>$15.00</span> <span>por docena</span></p>
+      </li>
+      <li class="catering-plato">
+        <img src="assets/images/catering/mini-tres-leches-800.webp" srcset="assets/images/catering/mini-tres-leches-480.webp 480w, assets/images/catering/mini-tres-leches-800.webp 800w, assets/images/catering/mini-tres-leches-1122.webp 1122w" sizes="(max-width: 700px) 45vw, 20rem" alt="Mini tres leches en vaso con fresa, merengue y chocolate, postre para empresas de Armony Bakery" width="800" height="1000" loading="lazy">
+        <h3>Mini Tres Leches</h3>
+        <p><span>$18.00</span> <span>por docena</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="catalogo-mini" aria-labelledby="mini-titulo">
+    <h2 id="mini-titulo" class="section-title">Los 16 mini postres</h2>
     <p class="cafe-desc">Elige los que te gustan y menciónalos al pedir tu cotización.</p>
     <div class="catering-grupos">
       <div class="catering-grupo">
@@ -162,12 +189,6 @@
       </div>
     </div>
     <p class="brunch-nota catering-nota">Precios en dólares, sujetos a cambio sin previo aviso.</p>
-    <ul class="catering-pendientes" role="list">
-      <li class="catering-pendiente"><strong>Foto pendiente</strong><span>Surtido de mini postres</span></li>
-      <li class="catering-pendiente"><strong>Foto pendiente</strong><span>Mini cheesecakes y mini pies</span></li>
-      <li class="catering-pendiente"><strong>Foto pendiente</strong><span>Cake pops, cupcakes y galletas</span></li>
-      <li class="catering-pendiente"><strong>Foto pendiente</strong><span>Mini postres servidos en un evento</span></li>
-    </ul>
   </section>
 
   <section id="condiciones" aria-labelledby="condiciones-titulo">

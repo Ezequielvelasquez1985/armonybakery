@@ -67,6 +67,8 @@ for (const [f, saludo, destino] of [['catering-corporativo.html', 'Hola', 'cater
   assert.strictEqual([...cuerpo.matchAll(/<strong>\$\d+\.\d\d<\/strong>/g)].length, 16, f + ': 16 mini postres con precio');
   assert.ok(['US$75', '50%'].every(t => cuerpo.includes(t)), f + ': condiciones');
   assert.match(cuerpo, f.endsWith('-en.html') ? /do not offer table setup/ : /No ofrecemos montaje de mesas/, f);
+  const fotos = [...cuerpo.matchAll(/<img src="(assets\/images\/catering\/[^"]+)"[^>]*? alt="([^"]{30,})"/g)];
+  assert.ok(fotos.length === 5 && fotos.every(m => fs.existsSync(m[1])) && !/Foto pendiente|Photo pending/.test(cuerpo), f + ': 5 fotos con texto alternativo y sin huecos');
   for (const o of destino.endsWith('-en.html') ? ['en.html', 'catalogo-en.html'] : ['index.html', 'catalogo.html']) assert.ok(leer(o).includes(`href="${destino}"`), o + ': enlace a catering');
 }
 console.log('OK SEO');
