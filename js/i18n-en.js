@@ -196,7 +196,7 @@
     /* Catering corporativo y eventos */
     'Catering y Eventos': 'Catering & Events', 'Explorar mini postres': 'Explore mini desserts',
     'Mini postres para empresas y': 'Mini desserts for companies and', 'eventos.': 'events.',
-    'Cuéntanos qué estás planeando y pide tu cotización por WhatsApp.': 'Tell us what you are planning and request your quote on WhatsApp.',
+    'Una selección de mini postres artesanales para reuniones corporativas, celebraciones y ocasiones especiales.': 'A selection of artisan mini desserts for corporate meetings, celebrations and special occasions.',
     'Hechos para compartir': 'Made to share',
     'Los 16 mini postres': 'All 16 mini desserts',
     'por docena': 'per dozen',
