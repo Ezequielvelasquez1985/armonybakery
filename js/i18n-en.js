@@ -218,7 +218,7 @@
     'Pastel de la colección Rectangulares de Armony Bakery': 'Armony Bakery cake from the Sheet cake collection',
     'Pasteles de cumpleaños y personalizados': 'Birthday and custom cakes',
     'Diseños únicos para celebraciones únicas. Todos los pasteles son 100% artesanales y personalizables. Pastelería y cafetería en Vía Israel, Ciudad de Panamá.': 'Unique designs for unique celebrations. Every cake is 100% handmade and customizable. Bakery and café on Vía Israel, Panama City.',
-    'Cafetería en Vía Israel con terraza, en Sunset Strip Plaza, cerca de la F&F Tower (El Tornillo). Vive la experiencia del desayuno tradicional panameño, todos los días, con la Cazuelita Panameña y El Chiricano. Menú en español e inglés y estacionamiento gratis la primera hora.': 'Café with a terrace on Vía Israel, in Sunset Strip Plaza, near the F&F Tower (“El Tornillo”). Experience a traditional Panamanian breakfast, every day, with the Panamanian Breakfast Skillet and El Chiricano. Menu in Spanish and English, and your first hour of parking is free.',
+    'Cafetería en Vía Israel con terraza, en Sunset Strip Plaza, cerca de la F&F Tower (El Tornillo). Vive la experiencia del desayuno tradicional panameño, todos los días, con la Cazuelita Panameña y El Chiricano. Menú en español e inglés y estacionamiento gratis la primera hora.': 'Coffee shop with a terrace on Vía Israel, in Sunset Strip Plaza, near the F&F Tower (“El Tornillo”). Experience a traditional Panamanian breakfast, every day, with the Panamanian Breakfast Skillet and El Chiricano. Menu in Spanish and English, and your first hour of parking is free.',
     'Desayunos tradicionales panameños': 'Traditional Panamanian Breakfasts',
     'Estamos cerca de El Tornillo, con terraza, menú en español e inglés y estacionamiento gratis la primera hora.': 'We are near El Tornillo, with a terrace, a menu in Spanish and English and free parking for the first hour.',
     'Más de nuestra carta de desayunos': 'More from our breakfast menu',
@@ -244,6 +244,29 @@
     'Acompaña tu visita con un espresso, un capuchino o un latte, y prueba nuestra tarta vasca de pistacho (Basque cheesecake).': 'Enjoy an espresso, cappuccino or latte, and try our pistachio Basque cheesecake.',
     '¿Celebras algo? Diseñamos pasteles de cumpleaños personalizados.': 'Celebrating something? We design custom birthday cakes.',
     'Nuestro menú digital está en español e inglés.': 'Our digital menu is in English and Spanish.',
+
+    /* SEO fase 3 */
+    'Café y postres con terraza': 'Coffee and desserts on our terrace',
+    'Cafetería en Vía Israel para celebrar los': 'A coffee shop on Vía Israel to celebrate the',
+    'pequeños momentos.': 'little moments.',
+    'Tarta vasca de pistacho': 'Pistachio Basque cheesecake',
+    'Nuestra tarta vasca de pistacho (Basque cheesecake) es uno de los postres artesanales de Armony. Acompáñala con un espresso, un capuchino o un latte en nuestra cafetería con terraza en Vía Israel.': 'Our pistachio Basque cheesecake is one of Armony’s artisan desserts. Enjoy it with an espresso, cappuccino or latte at our coffee shop with a terrace on Vía Israel.',
+    'Ver pasteles personalizados en el catálogo': 'See custom cakes in the catalog',
+    'Café y tarta vasca de pistacho': 'Coffee and pistachio Basque cheesecake',
+    'Preguntas sobre desayunos y brunch': 'Breakfast and brunch questions',
+    '¿Qué días hay desayunos y brunch?': 'Which days do you serve breakfast and brunch?',
+    'Servimos desayunos y brunch todos los días.': 'We serve breakfast and brunch every day.',
+    '¿Tienen terraza?': 'Do you have a terrace?',
+    'Sí, nuestra cafetería tiene terraza.': 'Yes, our coffee shop has a terrace.',
+    '¿Dónde queda la cafetería?': 'Where is the coffee shop?',
+    'En Sunset Strip Plaza, Vía Israel, planta baja, local 26, cerca de la F&F Tower (El Tornillo).': 'At Sunset Strip Plaza, Vía Israel, ground floor, unit 26, near the F&F Tower (“El Tornillo”).',
+    '¿El menú está en inglés?': 'Is the menu in English?',
+    'Sí, nuestro menú digital está en español e inglés.': 'Yes, our digital menu is in English and Spanish.',
+    'Pasteles personalizados por colección': 'Custom cakes by collection',
+    'Pasteles de cumpleaños': 'Birthday cakes', 'Pasteles personalizados para celebrar otro año de vida.': 'Custom cakes to celebrate another year.',
+    'Pasteles infantiles': 'Kids’ cakes', 'Personajes y colores vibrantes para los más pequeños.': 'Characters and bright colors for little ones.',
+    'Pasteles para él': 'Cakes for him', 'Temáticas deportivas, musicales, profesionales y personalizadas.': 'Sports, music, professional and custom themes.',
+    'Pasteles rectangulares': 'Sheet cakes', 'Perfectos para grupos grandes con presentación impecable.': 'Perfect for large groups, beautifully presented.',
 
     /* Catálogo: colecciones */
     'Vintage & Clásicos': 'Vintage & Classics', 'Elegantes & Florales': 'Elegant & Floral', 'Diseños para él': 'Designs for him', 'Postres Artesanales': 'Artisan Desserts'

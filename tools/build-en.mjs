@@ -14,7 +14,7 @@ const PAGINAS = [
     title: 'Armony Bakery — Café &amp; bakery on Vía Israel, Panama City',
     desc: 'Café with terrace on Vía Israel and artisan bakery: custom birthday cakes, pistachio Basque cheesecake and daily Panamanian breakfast in Panama City.' },
   { es: 'catalogo.html', en: 'catalogo-en.html', urlEs: W + 'catalogo.html', urlEn: W + 'catalogo-en.html',
-    title: 'Birthday cakes in Panama City — Catalog | Armony Bakery',
+    title: 'Custom Birthday Cakes in Panama City | Armony Bakery',
     desc: 'Birthday and celebration cakes from our bakery on Vía Israel, Panama City. Handmade, customizable designs: filter by collection, shape and price.' },
   { es: 'desayunos-brunch.html', en: 'breakfast-brunch-en.html', urlEs: W + 'desayunos-brunch.html', urlEn: W + 'breakfast-brunch-en.html',
     title: 'Breakfast &amp; Brunch in Panama City, Daily | Armony Bakery',
@@ -58,6 +58,7 @@ for (const p of PAGINAS) {
       const json = JSON.parse(t.replace(/^<script[^>]*>|<\/script>$/g, ''));
       const ld = () => `<script type="application/ld+json">${JSON.stringify(json)}</script>`;
       if (json['@type'] === 'BreadcrumbList') {
+        json.itemListElement[0].item = W + 'en.html';
         json.itemListElement[1].name = traducir(json.itemListElement[1].name);
         json.itemListElement[1].item = p.urlEn;
         return ld();
